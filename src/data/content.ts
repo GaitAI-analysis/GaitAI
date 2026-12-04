@@ -57,7 +57,22 @@ export const navLinks: readonly NavItem[] = [
       {
         label: "Product Overview",
         href: "/products",
-        description: "Movement intelligence & personal health records",
+        description: "Modules, applications and the GaitAI Core Engine",
+      },
+      {
+        label: "MotionSense",
+        href: "/products/motionsense/",
+        description: "Embedded movement sensing and acquisition",
+      },
+      {
+        label: "Clinical Studio",
+        href: "/products/clinical-studio/",
+        description: "Video-based pediatric gait assessment",
+      },
+      {
+        label: "GaitCompare",
+        href: "/products/gaitcompare/",
+        description: "Examiner-led forensic gait comparison",
       },
       {
         label: "MobilityCare",
@@ -120,8 +135,8 @@ export const navLinks: readonly NavItem[] = [
      titles, the social cards and the RSS title. Opening Blog lands on
      "GaitAI Insights · Ideas in motion." Neither word replaces the other.
 
-     Keep the original reading paths in order, with the technical Wiki
-     appended after Archive. */
+     Keep the original reading paths in order. The technical Wiki is a
+     private, sign-in service and is not linked from public navigation. */
   {
     label: "Blog",
     href: "/insights",
@@ -143,11 +158,6 @@ export const navLinks: readonly NavItem[] = [
         label: "Archive",
         href: "/insights/archive",
         description: "Everything GaitAI has published",
-      },
-      {
-        label: "Wiki",
-        href: "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki",
-        description: "Product architecture and technical documentation",
       },
     ],
   },
@@ -175,16 +185,17 @@ export const navLinks: readonly NavItem[] = [
 ];
 
 /**
- * The four CTA families the whole site draws from.
+ * The CTA families the whole site draws from.
  *
  * Every conversion surface belongs to exactly one of these, so a visitor meets
- * four consistent asks instead of eight near-synonyms — "Book a demo", "Talk
- * to us", "Pilot with us", "Start a conversation", "Get in touch", "Discuss a
- * study" were all in use at once. Labels live here so they cannot drift apart
- * again, and each call site imports the family that matches its job:
+ * a small set of consistent commercial asks instead of near-synonyms. Labels
+ * live here so they cannot drift apart, and each call site imports the family
+ * that matches its job:
  *
- *   demo      commercial interest — product, vertical and insight surfaces
- *   pilot     deployment interest — products, use cases, the deploy flow
+ *   demo      product enquiry — product, vertical and insight surfaces
+ *             (the key keeps its historical name; the label is commercial)
+ *   pilot     deployment and integration — products, use cases, deploy flow
+ *   licensing commercial licensing and partnerships
  *   research  research or clinical collaboration — research, publications
  *   investor  investment interest — the investors route only
  *
@@ -193,11 +204,12 @@ export const navLinks: readonly NavItem[] = [
  * `/#contact` and not a page-relative `#contact` that resolves to nothing
  * on any other route.
  */
-export type CtaFamily = "demo" | "pilot" | "research" | "investor";
+export type CtaFamily = "demo" | "pilot" | "licensing" | "research" | "investor";
 
 export const ctas: Record<CtaFamily, { label: string; href: string }> = {
-  demo: { label: "Request a demo", href: "/#contact" },
-  pilot: { label: "Discuss a pilot", href: "/#contact" },
+  demo: { label: "Product enquiry", href: "/#contact" },
+  pilot: { label: "Discuss deployment", href: "/#contact" },
+  licensing: { label: "Commercial licensing", href: "/#contact" },
   research: { label: "Research collaboration", href: "/#contact" },
   investor: { label: "Investor enquiries", href: "/#contact" },
 };

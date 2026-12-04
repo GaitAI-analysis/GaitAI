@@ -298,7 +298,7 @@ async function main() {
   const taxonomy = await load("data/taxonomy.ts");
   const content = await load("data/content.ts");
   const facets = await load("data/usecase-facets.ts");
-  const samples = await load("data/sample-outputs.ts");
+  const portfolio = await load("data/portfolio.ts");
   const experimentsMod = await load("data/experiments.ts");
   const labsMod = await load("data/labs.ts");
   const talks = await load("data/talks.ts");
@@ -361,7 +361,7 @@ async function main() {
     const chain = taxonomy.taxonomyChainFor(product.id);
     const status = evidenceStatus.evidenceStatusFor(product.id);
     const papersFor = evidence.publicationsForProduct(product.id);
-    const sample = samples.sampleOutputFor(product.id);
+    const implementing = portfolio.applicationForModule(product.id);
 
     const parentId = `product:${product.id}`;
     const productUrl = route(`/${product.vertical}/${product.id}`);
@@ -457,10 +457,10 @@ async function main() {
           (r) => `${r.label} — ${evidenceStatus.EVIDENCE_STATE_LABEL[r.state]}`,
         ),
       ),
-      sample &&
+      implementing &&
         para(
-          "Illustrative sample output (example values, not a measured result)",
-          sample.tabs.flatMap((t) => t.metrics?.map((m) => `${m.label} ${m.value}`) ?? []),
+          "Implemented application",
+          `${implementing.name}: ${implementing.overview} Scope: ${implementing.scope}`,
         ),
       maturity,
     );
@@ -1093,7 +1093,7 @@ async function main() {
         "Deployment steps",
         trust.deploymentSteps.map((s) => `${s.title} — ${s.desc}`),
       ),
-      para("Pilot scope", trust.PILOT_SCOPE),
+      para("Deployment scope", trust.PILOT_SCOPE),
       para("How to start", `${content.ctas.pilot.label} at ${route(content.ctas.pilot.href.replace(/\/#.*/, ""))}#contact`),
     ),
     keywords: [
@@ -1400,6 +1400,52 @@ async function main() {
   // Where things live. Derived from navLinks and the canonical counters, so a
   // renamed section renames itself here too.
   const nav = [
+    /* THE APPLICATIONS AND THE CORE ENGINE — derived from data/portfolio.ts,
+       the record the application pages, the portfolio grid and the Core
+       Engine map render. */
+    ...portfolio.applicationPages.map((app) => ({
+      url: `/products/${app.id}`,
+      title: app.name,
+      category: "Application",
+      summary: app.summary,
+      content: block(
+        app.overview,
+        para("Capabilities", app.capabilities),
+        para("Underlying technology", app.technology),
+        para("Industry applications", app.industries),
+        para("Analytical outputs and deliverables", app.deliverables),
+        para("Integration and deployment", app.deployment),
+        app.implements && para("Product modules", app.implements.note),
+        app.engineering &&
+          para(
+            "Engineering verification (internal test records, with their conditions)",
+            app.engineering.map((r) => `${r.label}: ${r.value}. ${r.conditions}`),
+          ),
+        para("Intended use and interpretation", app.scope),
+      ),
+      keywords: [app.name, app.short, "application", portfolio.portfolioFamilies[app.family].label, ...app.highlights],
+    })),
+    {
+      id: "page:core-engine",
+      url: "/products",
+      title: "GaitAI Core Engine and applications",
+      category: "Platform",
+      summary: "The shared GaitAI Core Engine and the engineered applications built on it.",
+      content: block(
+        para(
+          "Applications",
+          portfolio.portfolioApplications.map((app) => `${app.name} (${portfolio.portfolioFamilies[app.family].label}) — ${app.summary}`),
+        ),
+        para(
+          "Core Engine capabilities",
+          portfolio.coreEngine.map(
+            (c) => `${c.title} — ${c.description} ${c.status === "implemented" ? `Implemented in ${c.in.join(", ")}.` : `Platform architecture; implemented so far in ${c.in.join(", ")}.`}`,
+          ),
+        ),
+        "An application that implements a catalogue module is presented with that module and is not counted as an additional module.",
+      ),
+      keywords: ["core engine", "applications", "portfolio", "technology", "platform", "motionsense", "clinical studio", "gaitcompare", "forensicsearch", "gaitai care"],
+    },
     {
       url: "/",
       title: "GaitAI",
@@ -1417,7 +1463,7 @@ async function main() {
           "How movement becomes intelligence",
           products.workflowStages.map((s) => `${s.title} — ${s.desc ?? s.description ?? ""}`),
         ),
-        para("Request a demo, a pilot or a research collaboration", "/#contact"),
+        para("Product enquiries, deployment, commercial licensing or research collaboration", "/#contact"),
       ),
       keywords: ["gaitai", "what is gaitai", "platform", "movement intelligence", "overview", "about"],
       /* The company is an entity too, and it points at its founder — so "who
@@ -1807,18 +1853,29 @@ async function main() {
       keywords: ["investors", "investment", "funding"],
     },
     {
-      url: "/#contact",
-      title: "Contact, demo and pilot requests",
+      url: "/book-demo",
+      title: "Schedule a product consultation",
       category: "Contact",
-      summary: "The single contact form for demo, pilot, research and investor enquiries.",
+      summary: "Book a 15-minute introduction or a 30-minute product and technical consultation with GaitAI.",
+      content: block(
+        "Meetings are booked in the page through Cal.com: a 15-minute introduction for initial conversations, and a 30-minute product and technical consultation covering requirements, integration and deployment.",
+        "The contact form at /#contact and contact@gaitai.in remain available as written routes.",
+      ),
+      keywords: ["demo", "book a demo", "meeting", "book a meeting", "consultation", "schedule", "call", "product walkthrough"],
+    },
+    {
+      url: "/#contact",
+      title: "Product enquiries, deployment and licensing",
+      category: "Contact",
+      summary: "The single contact form for product enquiries, deployment and integration, commercial licensing, research and investor enquiries. The official contact channel is contact@gaitai.in.",
       content: block(
         para(
           "Calls to action",
           Object.values(content.ctas).map((c) => `${c.label} → ${c.href}`),
         ),
-        "All four routes lead to the contact form at /#contact.",
+        "Every route leads to the contact form at /#contact; the official email channel is contact@gaitai.in.",
       ),
-      keywords: ["demo", "contact", "request a demo", "book", "trial", "get in touch", "pilot", "talk to"],
+      keywords: ["demo", "contact", "product enquiry", "enquiry", "sales", "licensing", "commercial", "deployment", "book", "trial", "get in touch", "pilot", "talk to"],
     },
   ];
 

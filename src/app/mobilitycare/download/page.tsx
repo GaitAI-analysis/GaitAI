@@ -5,8 +5,8 @@ import { SITE_URL, SOCIAL_IMAGES, socialCard } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const app = productApps.mobilitycare;
-const TITLE = "GaitAI MobilityCare for Android — Download the APK";
-const DESCRIPTION = "Download the GaitAI MobilityCare Android app free: WalkScan gait analysis and RehabTrack comparisons from a phone video, analysed on the device. Version, file size and SHA-256 of the signed APK.";
+const TITLE = "GaitAI MobilityCare for Android — Release Information";
+const DESCRIPTION = "The GaitAI MobilityCare Android app: WalkScan gait analysis and RehabTrack comparisons from a phone video, analysed on the device. Release details and how customers and partners request access.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -127,7 +127,7 @@ export default function CareLaunchPage() {
         <LaunchActions />
 
         <p className={styles.signoff}><strong>GaitAI Research Labs</strong><br /><em>Technology designed to make information more useful, accessible, and meaningful.</em><br />Official launch date: <time dateTime={care.launchDate}>13 October 2026</time><br />Published: <time dateTime={story.date}>13 October 2026</time> · Updated: <time dateTime={story.updated}>13 October 2026</time></p>
-        <div className={styles.legalLinks}><a href={care.privacy}>Product privacy notice</a><Link href={care.download}>Android early access</Link><Link href={care.documentation}>Technical documentation</Link><Link href="/insights/archive/">Blog archive</Link></div>
+        <div className={styles.legalLinks}><a href={care.privacy}>Product privacy notice</a><Link href={care.download}>Android early access</Link><Link href="/insights/archive/">Blog archive</Link></div>
       </article>
     </div>
   </div>;

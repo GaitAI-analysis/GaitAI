@@ -78,7 +78,7 @@ export default function PrivacyPage() {
       <dl className="mt-6 border-t border-white/[0.08]">
         <div className="border-b border-white/[0.08] py-5">
           <dt className="text-sm font-semibold text-soft-white">
-            Demo and contact requests
+            Product enquiries and contact requests
           </dt>
           <dd className="mt-1.5 text-[13.5px] leading-relaxed text-soft-gray">
             The form asks for your area of interest, name, work email,

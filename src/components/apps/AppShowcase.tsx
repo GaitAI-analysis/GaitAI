@@ -48,20 +48,14 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
           <div className={styles.aside}>
             <span className={styles.status}>{app.release.status.toUpperCase()} · ANDROID</span>
             <div className={styles.actions}>
-              <Link href={app.downloadHref} className={styles.primary}>
-                Download Android App <span aria-hidden="true">↓</span>
-              </Link>
-              <Link href={ctas.demo.href} className={styles.secondary}>
+              <Link href={ctas.demo.href} className={styles.primary}>
                 {ctas.demo.label} <span aria-hidden="true">→</span>
+              </Link>
+              <Link href={app.downloadHref} className={styles.secondary}>
+                Release information
               </Link>
             </div>
             <p className={styles.small}>{SUBSCRIPTION_NOTE}</p>
-            {app.webDemo && (
-              <Link href={app.webDemo.href} className={styles.textLink}>
-                {app.webDemo.label} <span aria-hidden="true">→</span>
-              </Link>
-            )}
-            {app.webDemo && <p className={styles.small}>{app.webDemo.note}</p>}
           </div>
         </div>
 
@@ -69,7 +63,7 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
 
         <div className={styles.facts}>
           <div className={styles.fact}>
-            <h3>What the subscription includes</h3>
+            <h3>What the app analyses</h3>
             <ul>
               {app.analyses.map((a) => (
                 <li key={a.name}>
@@ -81,9 +75,6 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
                 </li>
               ))}
             </ul>
-            <p className={styles.soon}>
-              <strong>Coming soon, visible but not startable:</strong> {app.comingSoon.join(" · ")}.
-            </p>
           </div>
 
           <div className={styles.fact}>
@@ -99,15 +90,15 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
             <h3>Release status</h3>
             <p>{app.release.detail}</p>
             <div className={styles.actions}>
-              <Link href={app.downloadHref} className={styles.primary}>
-                Download Android App
-              </Link>
-              <Link href={ctas.demo.href} className={styles.secondary}>
+              <Link href={ctas.demo.href} className={styles.primary}>
                 {ctas.demo.label}
+              </Link>
+              <Link href={app.downloadHref} className={styles.secondary}>
+                Release information
               </Link>
             </div>
             <p className={styles.small}>
-              Version {app.release.version} (build {app.release.build}) · {app.android} · free download.
+              Version {app.release.version} (build {app.release.build}) · {app.android} · signed GaitAI release.
             </p>
           </div>
         </div>

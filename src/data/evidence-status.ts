@@ -16,8 +16,10 @@
 //                         That join already exists; this only reads it.
 //   product module        DERIVED. True when the module has a detail record,
 //                         i.e. a documented page describing what it does.
-//   interactive demo      DERIVED. True when a sample output exists
-//                         for the module in sample-outputs.ts.
+//   implementation        DERIVED. True when an engineered application
+//                         implements the module: a portfolio application
+//                         that names it in `implements` (portfolio.ts), or an
+//                         analysis a released GaitAI app runs (product-apps.ts).
 //   product validation    ALWAYS "not-published". No study in this repository
 //                         evaluates any module's output for an intended use.
 //   commercial case study ALWAYS "not-published". No customer, pilot or
@@ -39,7 +41,8 @@ import { allProducts } from "@/data/products";
 import { allProductDetails } from "@/data/product-details";
 import { researchAreas, type ResearchArea } from "@/data/evidence";
 import type { Publication } from "@/data/publications";
-import { hasSampleOutput } from "@/data/sample-outputs";
+import { portfolioApplications } from "@/data/portfolio";
+import { productApps } from "@/data/product-apps";
 
 /**
  * An unclaimed regulatory status is distinct from unpublished evidence.
@@ -60,7 +63,7 @@ export const EVIDENCE_STATE_LABEL: Record<EvidenceState, string> = {
 export interface EvidenceSource {
   label: string;
   href: string;
-  kind: "publication" | "specification" | "prototype" | "context";
+  kind: "publication" | "specification" | "implementation" | "context";
 }
 
 export interface EvidenceRow {
@@ -98,15 +101,29 @@ const PRODUCT_VALIDATION: Omit<EvidenceRow, "state"> = {
 
 const CASE_STUDY: Omit<EvidenceRow, "state"> = {
   id: "case-study",
-  label: "Pilot & deployment evidence",
+  label: "Deployment case studies",
   detail:
-    "No named pilot, deployment result or customer outcome is documented.",
+    "No named deployment result or customer outcome is published.",
   sources: [{ label: "Trust Center", href: "/trust/", kind: "context" }],
   applicability: "Pilot and deployment evidence is assessed separately from research.",
   limitation: "Use-case journeys describe intended workflows, not customer results.",
 };
 
 const detailSlugs = new Set(allProductDetails.map((d) => d.slug));
+
+/** Engineered applications that implement a module, as evidence sources. */
+export function implementationSourcesFor(productId: string): EvidenceSource[] {
+  const product = allProducts.find((item) => item.id === productId);
+  const sources: EvidenceSource[] = portfolioApplications
+    .filter((app) => app.implements?.moduleIds.includes(productId))
+    .map((app) => ({ label: app.name, href: app.href, kind: "implementation" as const }));
+  for (const app of Object.values(productApps)) {
+    if (product && app.analyses.some((analysis) => analysis.name === product.short)) {
+      sources.push({ label: `${app.name} Android app`, href: `${app.productHref}#${app.anchor}`, kind: "implementation" });
+    }
+  }
+  return sources;
+}
 
 /** Distinct publications across a set of research areas, newest first. */
 function publicationsIn(areas: ResearchArea[]): Publication[] {
@@ -142,7 +159,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
   const hasFoundation = directPapers.length > 0;
   const hasArchitectural = architecturalPapers.length > 0;
   const hasDetail = detailSlugs.has(productId);
-  const hasDemo = hasSampleOutput(productId);
+  const implementation = implementationSourcesFor(productId);
   const product = allProducts.find((item) => item.id === productId);
   const productHref = product ? `/${product.vertical}/${productId}/` : "/products/";
 
@@ -194,23 +211,14 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
     },
     {
       id: "product-implementation",
-      label: "Product implementation evidence",
-      state: "not-published",
-      detail: "No module-specific release or deployment record is published here.",
-      sources: [{ label: "Product and deployment context", href: "/trust/", kind: "context" }],
-      applicability: "Production implementation is distinct from this website's interactive prototypes.",
-      limitation: "The browser pose explorer is not the full clinical or operational product pipeline.",
-    },
-    {
-      id: "interactive-demo",
-      label: "Interactive demo",
-      state: hasDemo ? "available" : "not-published",
-      detail: hasDemo
-        ? "A sample output is available to explore. Illustrative demo — example values, not a measured result."
-        : "No sample output has been built for this module yet.",
-      sources: hasDemo ? [{ label: "Explore illustrative output", href: `${productHref}#sample`, kind: "prototype" }] : [],
-      applicability: "An interactive explanation of the intended output and workflow.",
-      limitation: "Sample outputs contain illustrative values and are not measurements of a visitor or product performance.",
+      label: "Product implementation",
+      state: implementation.length ? "available" : "not-published",
+      detail: implementation.length
+        ? `Implemented in ${implementation.map((source) => source.label).join(" and ")}.`
+        : "The module is documented as a specification; its engineered application is not presented here yet.",
+      sources: implementation,
+      applicability: "An engineered application that runs this module's workflow.",
+      limitation: "An implementation is engineering evidence, not clinical or operational validation.",
     },
     {
       id: "benchmark-validation",
@@ -219,7 +227,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       detail: "Validation pending publication. No product benchmark numbers are supplied.",
       sources: [{ label: "Research evidence inventory", href: "/research/evidence/", kind: "context" }],
       applicability: "A benchmark needs a defined dataset, sample count, environment, hardware and evaluation method.",
-      limitation: "Accuracy, sensitivity, specificity, latency and FPS cannot be inferred from a demonstration.",
+      limitation: "Accuracy, sensitivity, specificity, latency and FPS cannot be inferred from a product description.",
     },
     { ...PRODUCT_VALIDATION, state: "not-published" },
     { ...CASE_STUDY, state: "not-published" },
@@ -239,7 +247,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       detail: "No medical-device clearance, regulatory approval or compliance status is claimed.",
       sources: [{ label: "What GaitAI does not claim", href: "/trust/#not-claimed", kind: "context" }],
       applicability: "Regulatory applicability depends on the intended use and deployment jurisdiction.",
-      limitation: "Research publications, patents and prototypes are not regulatory clearances.",
+      limitation: "Research publications, patents and engineering builds are not regulatory clearances.",
     },
   ];
 
@@ -272,7 +280,7 @@ export const evidenceTotals = (() => {
     withResearchFoundation: count("research-foundation"),
     withArchitecturalResearch: count("architectural-research"),
     withSpecification: count("product-module"),
-    withDemo: count("interactive-demo"),
+    withImplementation: count("product-implementation"),
     withValidation: count("product-validation"),
     withCaseStudy: count("case-study"),
   };

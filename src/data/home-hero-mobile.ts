@@ -38,7 +38,7 @@ export type Crop = readonly [x0: number, y0: number, width: number];
 
 export const HERO_MOBILE = {
   /** The caption's one-line support, for a 2-3 second read on a phone. */
-  support: "One engine that reads human movement — for clinical care and safer public spaces.",
+  support: "Movement intelligence for healthcare, sports, forensic investigation and industrial safety.",
   /** Shown until the visitor has opened a scene once. */
   hint: "Tap a scene to explore",
   /** Scene tiles: 4:5, both themes. */

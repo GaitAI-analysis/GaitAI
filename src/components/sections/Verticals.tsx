@@ -4,8 +4,9 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Download, Smartphone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { ThemeImage, ThemeVideo } from "@/components/ui/ThemeMedia";
+import { ThemeImage } from "@/components/ui/ThemeMedia";
 import type { ThemeMediaKey } from "@/lib/theme-media";
+import portfolioStyles from "@/components/portfolio/portfolio.module.css";
 import { productApps, type ProductAppId } from "@/data/product-apps";
 import { SUBSCRIPTION_NOTE } from "@/data/subscriptions";
 import { capabilityIconById } from "@/components/icons/CapabilityIcons";
@@ -55,12 +56,9 @@ interface FlagshipPanelProps {
   appId: ProductAppId;
   /** Key into `lib/theme-media.ts` for the product wordmark. */
   brandKey: ThemeMediaKey;
-  /** Key into `lib/theme-media.ts` for the console footage. */
-  consoleKey: ThemeMediaKey;
+  /** Architecture view: what goes in, and what the team receives. */
+  architecture: { inputs: string[]; outputs: string[] };
   visualLabel: string;
-  /** Corner tag on the console surface. These are rendered demo footage,
-   *  not a live feed, so the tag must not say "Live". */
-  consoleTag: string;
   products: GaitProduct[];
   totalProducts: number;
   reduceMotion: boolean;
@@ -157,9 +155,8 @@ function FlagshipPanel({
   shortDescription,
   href,
   brandKey,
-  consoleKey,
+  architecture,
   visualLabel,
-  consoleTag,
   products,
   totalProducts,
   reduceMotion,
@@ -224,39 +221,48 @@ function FlagshipPanel({
         </div>
 
         <div
-          aria-hidden="true"
-          className={`product-visual-shell ${style.visual} relative -mx-5 mt-8 h-[17rem] overflow-hidden border-y sm:-mx-7 sm:mt-9 sm:h-[21rem] lg:-mx-8`}
+          className={`product-visual-shell ${style.visual} relative -mx-5 mt-8 min-h-[17rem] overflow-hidden border-y sm:-mx-7 sm:mt-9 sm:min-h-[21rem] lg:-mx-8`}
         >
-          <div className="ring-grid absolute inset-0 opacity-25" />
+          <div aria-hidden="true" className="ring-grid absolute inset-0 opacity-25" />
           <div className="absolute left-5 top-5 z-10 inline-flex items-center gap-2 sm:left-7 sm:top-6">
-            <span className={`h-1.5 w-1.5 rounded-full ${style.status}`} />
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${style.status}`} />
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-soft-mute">
               {visualLabel}
             </span>
           </div>
-          <div className="absolute right-5 top-4 z-10 rounded-md border border-white/10 bg-obsidian/70 px-2.5 py-1 font-mono text-[10px] text-soft-gray shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:right-7 sm:top-5 sm:text-[10px]">
-            {consoleTag}
+          {/* THE ARCHITECTURE VIEW. This panel used to play a cinematic
+              console film with example values, tagged "Demo". It now states
+              what the family actually takes in, the shared engine it runs on
+              and what the team receives — product architecture, not a
+              simulated dashboard. */}
+          <div className={`relative ${portfolioStyles.arch}`}>
+            <div className={portfolioStyles.archRow}>
+              <span className={portfolioStyles.archLabel}>Input</span>
+              <div className={portfolioStyles.archItems}>
+                {architecture.inputs.map((item) => (
+                  <span key={item} className="pill">{item}</span>
+                ))}
+              </div>
+            </div>
+            <div className={portfolioStyles.archRow}>
+              <span className={portfolioStyles.archLabel}>Engine</span>
+              <div className={portfolioStyles.archEngine}>
+                GaitAI Core Engine
+                <span className={portfolioStyles.archEngineSub}>
+                  Pose estimation · gait-cycle analysis · movement features · quality checks
+                </span>
+              </div>
+            </div>
+            <div className={portfolioStyles.archRow}>
+              <span className={portfolioStyles.archLabel}>Delivers</span>
+              <div className={portfolioStyles.archItems}>
+                {architecture.outputs.map((item) => (
+                  <span key={item} className="pill">{item}</span>
+                ))}
+              </div>
+            </div>
           </div>
-          {/* The console surface: the same cinematic render in both themes,
-              as two files. Dark plays the original; light plays the
-              companion rendered from the same frames — same walker, same
-              overlays, same timing — re-inked for paper (see
-              `lib/theme-media.ts`). `ThemeVideo` picks one before first paint
-              and keeps the playhead across a theme switch. The shell follows
-              the theme too (`.light .product-visual-shell`), so the panel is
-              a light instrument on a light page, not a dark hole in it.
-
-              Reduced motion gets the chosen film's own poster frame.
-
-              The disclosure is unchanged: the tag above says "Demo", and the
-              sr-only line below states in full that this is illustrative
-              footage with example values. */}
-          <ThemeVideo mediaKey={consoleKey} className="platform-console-video" />
         </div>
-        <p className="sr-only">
-          The console above is illustrative demo footage with example values,
-          not a live feed or a real deployment.
-        </p>
 
         <div className="mt-8 sm:mt-9">
           <div className="flex items-end justify-between gap-4 border-b border-white/8 pb-3">
@@ -388,9 +394,11 @@ export function Verticals() {
             shortDescription="Gait assessment, rehab tracking and fall-risk screening — every output structured for a clinician to review."
             href="/mobilitycare"
             brandKey="mobilityCareWordmark"
-            consoleKey="mobilityCareHome"
-            visualLabel="Clinical mobility console"
-            consoleTag="WalkScan · Demo"
+            architecture={{
+              inputs: ["Walking video", "Phone or clinic camera", "Wearable signals", "Embedded motion sensors"],
+              outputs: ["Gait and mobility measures", "Longitudinal progress", "Fall-risk indicators", "PDF reports"],
+            }}
+            visualLabel="Clinical mobility architecture"
             products={mobilityHighlights}
             totalProducts={mobilityProducts.length}
             reduceMotion={reduceMotion}
@@ -409,9 +417,11 @@ export function Verticals() {
             shortDescription="Anomaly detection, crowd flow and worker safety — privacy-first by design, lawful and auditable."
             href="/securevision"
             brandKey="secureVisionWordmark"
-            consoleKey="secureVisionHome"
-            visualLabel="Privacy-aware ops console"
-            consoleTag="SecureVision · Demo"
+            architecture={{
+              inputs: ["Existing CCTV", "Uploaded footage", "Authorised camera feeds"],
+              outputs: ["Movement anomaly events", "Crowd density and flow", "Safety alerts", "Investigation reports"],
+            }}
+            visualLabel="Privacy-aware architecture"
             products={secureHighlights}
             totalProducts={secureProducts.length}
             reduceMotion={reduceMotion}

@@ -10,7 +10,6 @@ export const gaitaiCare = {
   launch: "/gaitai-care/launch/",
   launchDate: "2026-10-13",
   privacy: "https://care.gaitai.in/privacy.html",
-  documentation: "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki/gaitai-care/",
   release: {
     version: "1.0.0",
     bytes: 4602976,

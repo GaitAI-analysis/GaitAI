@@ -7,12 +7,9 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductGrid } from "@/components/products/ProductGrid";
-import { ClinicalReportVisual } from "@/components/visuals/ClinicalReportVisual";
-import { SmartwatchVisual } from "@/components/visuals/SmartwatchVisual";
+import { PipelinePanel } from "@/components/portfolio/PipelinePanel";
 import { MobilityCareHero } from "@/components/sections/MobilityCareHero";
 import { MovementIntelligenceSection } from "@/components/sections/MovementIntelligenceSection";
-import { MobilityTimeMachine } from "@/components/analytics/MobilityTimeMachine";
-import { MovementXRay } from "@/components/visuals/MovementXRay";
 import { GaitAICareIntro } from "@/components/sections/GaitAICareIntro";
 import { AppShowcase } from "@/components/apps/AppShowcase";
 import {
@@ -250,11 +247,11 @@ export default function MobilityCarePage() {
                   href="/#contact"
                   className="mt-8 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-300 transition-colors hover:text-teal-200"
                 >
-                  Pilot WalkScan in your clinic
+                  Discuss WalkScan for your clinic
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <ClinicalReportVisual />
+              <PipelinePanel productId="walkscan" />
             </div>
           </div>
         </section>
@@ -267,70 +264,12 @@ export default function MobilityCarePage() {
           stated plainly (data/product-apps.ts). */}
       <AppShowcase app="mobilitycare" />
 
-      {/* MOVEMENT X-RAY
-          Sits under WalkScan because that section shows the OUTPUT — a
-          report — and says nothing about where the numbers on it come from.
-          This is the missing middle: the same walk as a body and as the
-          channels a model reads off it. It was also the largest visual gap on
-          this page, which had no pose figure anywhere despite every module on
-          it being built on pose.
-
-          Full width and on its own, rather than squeezed beside the report
-          card: the whole instrument is a comparison, and a comparison in a
-          half-column is a thumbnail. */}
-      <section id="x-ray" className="section site-anchor-offset">
-        <div className="container-wide">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start">
-            <div>
-              <SectionHeading
-                eyebrow="Movement X-Ray"
-                title={
-                  <>
-                    What a person sees, and{" "}
-                    <span className="text-gradient">what the model reads.</span>
-                  </>
-                }
-                description="Five illustrative walking moments. Switch from recorded input to its estimated keypoints and an explanation of the same source."
-                align="left"
-              />
-            </div>
-            <MovementXRay
-              family="mobilitycare"
-
-
-              reads={[
-                {
-                  label: "Pose landmarks",
-                  detail:
-                    "Estimated body keypoints per frame. Visibility and capture quality limit the features that can be derived.",
-                },
-                {
-                  label: "Ground contact",
-                  detail:
-                    "Illustrative contact and lift-off annotations. Actual gait-event estimates require timed footage and validation.",
-                },
-                {
-                  label: "Joint trajectories",
-                  detail:
-                    "The path a landmark travels across the stride — the shape that step length and clearance are read from.",
-                },
-                {
-                  label: "Temporal channels",
-                  detail:
-                    "Landmark positions over time. Cadence, symmetry and variability are derived from these channels, never from appearance.",
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* WATCHCARE FLAGSHIP (mini-version) */}
       {watchcare && (
         <section id={watchcare.id} className="section bg-obsidian-300/40">
           <div className="container-wide">
             <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
-              <SmartwatchVisual score={86} trend="up" />
+              <PipelinePanel productId="watchcare" />
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/8 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">
                   GaitAI WatchCare
@@ -447,38 +386,11 @@ export default function MobilityCarePage() {
                   .
                 </p>
               </div>
-              <ClinicalReportVisual />
+              <PipelinePanel productId="fallrisk" />
             </div>
           </div>
         </section>
       )}
-
-      {/* MOBILITY TIME MACHINE
-          Placed here on purpose. The three sections above it each describe
-          ONE capture — a report, a watch feed, a screening category — and the
-          thing they have in common is that MobilityCare reads them again next
-          month. This is where that becomes visible, before the page moves on
-          to environments. It is one rail and three readings, not a fourth
-          deep product section: the instrument's job is to land a single idea
-          and hand off to the modules that actually do it. */}
-      <section id="time-machine" className="section site-anchor-offset">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="Mobility Time Machine"
-            title={
-              <>
-                One walk is a snapshot.{" "}
-                <span className="text-gradient">Five is a trajectory.</span>
-              </>
-            }
-            description="Scrub five illustrative sessions and watch the readings change. Nothing here is measured — the point is the shape a repeated record has, and what a single assessment cannot show."
-            align="left"
-          />
-          <div className="mt-12">
-            <MobilityTimeMachine />
-          </div>
-        </div>
-      </section>
 
       {/* GAITAI CARE: where people keep their own record (personal health-record app) */}
       <GaitAICareIntro />
@@ -561,7 +473,7 @@ export default function MobilityCarePage() {
                   MobilityCare for your clinic, hospital, academy or care home
                 </span>
                 <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-                  Pilot GaitAI with your team.
+                  Bring MobilityCare to your organisation.
                 </h2>
               </div>
               <div className="flex gap-3">
@@ -570,7 +482,7 @@ export default function MobilityCarePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/products#deploy" className="btn-ghost">
-                  How a pilot runs
+                  How deployment works
                 </Link>
               </div>
             </div>

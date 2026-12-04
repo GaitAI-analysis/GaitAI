@@ -185,7 +185,7 @@ export function openingFor(context: PageContext): Opening {
           "Which modules does this environment use?",
           "What does the workflow look like?",
           "What does this deployment produce?",
-          "What would a pilot involve?",
+          "What does a deployment involve?",
         ],
       };
 

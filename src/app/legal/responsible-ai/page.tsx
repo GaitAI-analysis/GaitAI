@@ -66,8 +66,8 @@ export default function ResponsibleAIPage() {
             No overclaiming.
           </span>{" "}
           GaitAI claims no compliance certification, clinical approval or
-          measured accuracy figure. Example values shown on product pages are
-          labelled as illustrative report values, and what the research record
+          measured accuracy figure. Product pages list the measurements a module
+          produces rather than example values, and what the research record
           does not cover is stated on the{" "}
           <Link
             className="text-cyan-300 transition-colors hover:text-cyan-200"

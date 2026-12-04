@@ -1,0 +1,417 @@
+/* ==========================================================================
+   PRODUCT PORTFOLIO — applications, the Core Engine and commercial enquiry
+   --------------------------------------------------------------------------
+   One stylesheet for the application pages, the portfolio grid (home and
+   /products), the Core Engine map and the commercial-enquiry panel. Every
+   value comes from the --ui-* tokens; global classes are composed, never
+   restyled. Dark is the default branch; light follows through the tokens.
+   ========================================================================== */
+
+/* ── Portfolio grid ── */
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  margin-top: 3rem;
+}
+
+.appCard {
+  composes: card from global;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.6rem;
+  height: 100%;
+}
+
+.appFamily {
+  font-family: var(--ui-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ui-label);
+}
+
+.appName {
+  font-family: var(--ui-font-display);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--ui-ink);
+}
+
+.appSummary {
+  color: var(--ui-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.chip {
+  composes: pill from global;
+}
+
+.implements {
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--ui-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Core Engine ── */
+
+.engine {
+  margin-top: 3rem;
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  border-top: 1px solid var(--ui-line);
+}
+
+.engineItem {
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.engineTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--ui-font-display);
+  font-size: 1rem;
+  color: var(--ui-ink);
+}
+
+.engineStatus {
+  flex-shrink: 0;
+  font-family: var(--ui-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+
+.engineStatusArchitecture {
+  composes: engineStatus;
+  color: var(--ui-muted);
+}
+
+.engineText {
+  margin-top: 0.4rem;
+  color: var(--ui-body);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.engineIn {
+  margin-top: 0.45rem;
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+}
+
+/* ── Application page ── */
+
+.hero {
+  padding-bottom: 3.5rem;
+}
+
+.heroEyebrow {
+  composes: eyebrow from global;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.primary {
+  composes: btn-primary from global;
+}
+
+.ghost {
+  composes: btn-ghost from global;
+}
+
+.body {
+  display: grid;
+  gap: 3.5rem;
+  padding-bottom: var(--ui-section-y);
+}
+
+.block {
+  border-top: 1px solid var(--ui-line);
+  padding-top: 2rem;
+}
+
+.blockTitle {
+  font-family: var(--ui-font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--ui-ink);
+}
+
+.blockLead {
+  margin-top: 0.75rem;
+  max-width: 46rem;
+  color: var(--ui-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.twoCol {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.list {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.listItem {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--ui-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.listItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-accent);
+}
+
+.capabilities {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.capability {
+  composes: card from global;
+  padding: 1.1rem 1.25rem;
+  color: var(--ui-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.capabilityIndex {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--ui-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: var(--ui-label);
+}
+
+.records {
+  display: grid;
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.recordValue {
+  font-family: var(--ui-font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--ui-ink);
+}
+
+.recordLabel {
+  margin-top: 0.4rem;
+  color: var(--ui-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.recordConditions {
+  margin-top: 0.35rem;
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.scope {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--ui-radius-inset);
+  background: var(--ui-surface-sunken);
+  border: 1px solid var(--ui-line);
+  color: var(--ui-body);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.inlineLink {
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-line-strong);
+  text-underline-offset: 4px;
+}
+
+/* ── Commercial enquiry ── */
+
+.enquiry {
+  composes: card from global;
+  padding: 2.25rem;
+}
+
+.enquiryTitle {
+  margin-top: 1rem;
+  font-family: var(--ui-font-display);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--ui-ink);
+}
+
+.enquiryText {
+  margin-top: 0.75rem;
+  max-width: 44rem;
+  color: var(--ui-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.routes {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.route {
+  display: block;
+  padding: 1rem 1.1rem;
+  border-radius: var(--ui-radius-inset);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-sunken);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.route:hover {
+  border-color: var(--ui-hover-line);
+  background: var(--ui-hover-bg);
+}
+
+.route:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+.routeTitle {
+  display: block;
+  color: var(--ui-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.routeText {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.enquiryFoot {
+  margin-top: 1.5rem;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+/* ── Architecture panel (home flagship panels) ── */
+
+.arch {
+  display: grid;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 3.25rem 1.5rem 1.5rem;
+  align-content: center;
+}
+
+.archRow {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.archLabel {
+  padding-top: 0.3rem;
+  font-family: var(--ui-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ui-label);
+}
+
+.archItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.archEngine {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--ui-radius-inset);
+  border: 1px solid var(--ui-line-strong);
+  background: var(--ui-surface-sunken);
+  color: var(--ui-ink);
+  font-family: var(--ui-font-display);
+  font-size: 0.9rem;
+}
+
+.archEngineSub {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ui-muted);
+  font-family: var(--ui-font-body);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 639px) {
+  .enquiry { padding: 1.5rem; }
+  .appCard { padding: 1.3rem; }
+  .arch { padding: 3rem 1rem 1rem; }
+  .archRow { grid-template-columns: 1fr; gap: 0.4rem; }
+}

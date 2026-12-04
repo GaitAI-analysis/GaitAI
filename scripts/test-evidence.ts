@@ -3,7 +3,7 @@ import { allModuleEvidence, EVIDENCE_REVIEWED_AT } from "../src/data/evidence-st
 import { allProducts } from "../src/data/products";
 import { allPublications } from "../src/data/publications";
 import { allProductDetails } from "../src/data/product-details";
-import { hasSampleOutput } from "../src/data/sample-outputs";
+import { implementationSourcesFor } from "../src/data/evidence-status";
 import { benchmarksByProduct } from "../src/data/benchmarks";
 
 const products = new Map(allProducts.map((product) => [product.id, product]));
@@ -20,7 +20,9 @@ for (const evidence of allModuleEvidence) {
   assert.equal(evidence.total, evidence.rows.length);
   const row = (id: string) => evidence.rows.find((entry) => entry.id === id);
   assert.equal(row("regulatory-status")?.state, "not-claimed", "No regulatory clearance has been published");
-  for (const id of ["product-implementation", "product-validation", "clinical-validation", "case-study"]) {
+  const implemented = implementationSourcesFor(evidence.productId).length > 0;
+  assert.equal(row("product-implementation")?.state, implemented ? "available" : "not-published", `${evidence.productId}: implementation follows the application registry`);
+  for (const id of ["product-validation", "clinical-validation", "case-study"]) {
     assert.equal(row(id)?.state, "not-published", `${evidence.productId}: ${id} has no published record`);
   }
   const direct = row("research-foundation");
@@ -36,7 +38,7 @@ for (const evidence of allModuleEvidence) {
     for (const source of entry.sources) {
       if (source.kind === "publication") assert.ok(publicationPaths.has(source.href), `Unknown publication: ${source.href}`);
       if (source.kind === "specification") assert.ok(details.has(evidence.productId));
-      if (source.kind === "prototype") assert.ok(hasSampleOutput(evidence.productId));
+      if (source.kind === "implementation") assert.ok(implemented, `${evidence.productId}: implementation source without an application`);
       assert.ok(source.href.startsWith("/"), "Evidence sources must use canonical local records");
     }
   }

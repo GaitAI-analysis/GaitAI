@@ -5,26 +5,28 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { TrustPillar } from "@/components/trust/TrustPillar";
 import { TrustEvidence } from "@/components/trust/TrustEvidence";
-import { TrustMatrix } from "@/components/trust/TrustMatrix";
-import { privacyControls, notClaimed } from "@/data/trust";
+import { BenchmarkPanel } from "@/components/trust/BenchmarkPanel";
+import { CommercialEnquiry } from "@/components/portfolio/CommercialEnquiry";
+import { notClaimed } from "@/data/trust";
 import { researchAreas } from "@/data/evidence";
-import { evidenceTotals } from "@/data/evidence-status";
+import { evidenceTotals, EVIDENCE_REVIEWED_AT } from "@/data/evidence-status";
 import { papers, patent } from "@/data/publications";
-import { productCount } from "@/data/products";
+import { allProducts } from "@/data/products";
+import { portfolioApplicationById } from "@/data/portfolio";
 import { RESPONSIBLE_USE_CONTROLS } from "@/data/responsible-use";
-import { ctas } from "@/data/content";
-import { contact, mailto } from "@/data/contact";
 import styles from "@/components/trust/trust.module.css";
+
+const DESCRIPTION =
+  "GaitAI's research and intellectual property, product engineering, engineering quality and testing, data protection, security and deployment, responsible AI and commercial engagement.";
 
 export const metadata: Metadata = {
   title: "GaitAI Trust Center",
-  description:
-    "How GaitAI states evidence, privacy, security and responsible deployment — the published record, the architectural controls, and what is explicitly not claimed.",
+  description: DESCRIPTION,
   alternates: { canonical: "/trust" },
-  openGraph: { images: [SOCIAL_IMAGES.default],
+  openGraph: {
+    images: [SOCIAL_IMAGES.default],
     title: "GaitAI Trust Center",
-    description:
-      "Trust through evidence, privacy and responsible deployment: the published research record, privacy-aware architecture, security controls and what GaitAI does not claim.",
+    description: DESCRIPTION,
     type: "website",
     url: "/trust",
   },
@@ -33,39 +35,33 @@ export const metadata: Metadata = {
 /**
  * The Trust Center.
  *
- * Not a new set of assurances — one place that collects the four things
- * already documented across the site and states them together: what the
- * research record establishes, how the pipeline treats identity, what the
- * architecture supports, and where a human stays in the loop.
+ * Seven sections, in the order a technical or procurement reviewer reads
+ * them: research and IP, product engineering, engineering quality and
+ * testing, data protection and privacy, security and deployment, responsible
+ * AI, and commercial engagement. The evidence-scope disclosures follow as
+ * their own section (`#not-claimed`, which other pages link to).
  *
- * EVERY FIGURE IS DERIVED. Counts come from publications.ts, products.ts and
- * evidence-status.ts, so the page cannot quote a number the underlying data
- * does not support. The `notClaimed` list from trust.ts is rendered as
- * prominently as the pillars, because saying plainly that there is no
- * certification, no compliance status and no measured performance figure is
- * the most useful thing this page does for a reviewer.
- *
- * Security rows are read straight out of `privacyControls`, which is already
- * phrased as architectural capability rather than running deployment — so this
- * page cannot accidentally state them more strongly than /legal/security does.
- *
- * Deliberately not in the primary navbar: linked from the footer, the security
- * and privacy pages, and the evidence-status panel on every module page.
+ * EVERY FIGURE IS DERIVED. Counts come from the registry (site-facts),
+ * publications.ts, evidence-status.ts and portfolio.ts. Engineering test
+ * figures come from portfolio.ts, where each carries its own test conditions,
+ * and are always shown with them. Internal engineering verification is stated
+ * as exactly that — never as clinical validation or independent evaluation.
  */
-
-/** The four control areas a security reviewer asks about first. */
-const SECURITY_TOPICS = [
-  "Processing location",
-  "Retention controls",
-  "Role-based access",
-  "Audit logs",
-];
-
 export default function TrustPage() {
-  const records = siteFacts.counts.researchRecords;
-  const securityRows = privacyControls
-    .filter((c) => SECURITY_TOPICS.includes(c.topic))
-    .map((c) => ({ label: c.topic, value: c.support }));
+  const { counts } = siteFacts;
+  const motionSense = portfolioApplicationById("motionsense");
+  const engineering = motionSense?.engineering ?? [];
+  const qualityRows = [
+    ...engineering.map((r) => ({ label: `${r.label} · ${r.value}`, value: r.conditions })),
+    {
+      label: "Software testing",
+      value: "Each application maintains automated unit and integration test suites, with browser-level workflow checks for the clinical, examiner and healthcare applications.",
+    },
+    {
+      label: "Quality gates in the product",
+      value: "Capture-quality and evidence-adequacy checks are part of the analysis itself: unsuitable input produces a re-capture prompt or an abstention, not a low-confidence number.",
+    },
+  ];
 
   return (
     <div className={styles.page}>
@@ -78,43 +74,53 @@ export default function TrustPage() {
               Trust Center
             </span>
             <h1 className="mt-6 font-display text-display-xl text-balance text-soft-white">
-              Trust through evidence, privacy and{" "}
-              <span className="text-gradient">responsible deployment.</span>
+              Engineered with rigour.{" "}
+              <span className="text-gradient">Built for responsible use.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-soft-gray sm:text-lg">
-              What the published record establishes, how the pipeline is
-              designed to treat identity, which controls the architecture
-              supports — and, just as plainly, what GaitAI does not claim.
+              The research and intellectual property behind GaitAI, how its
+              products are engineered and tested, how they protect data, how their
+              use is governed — and how to engage with us commercially.
             </p>
           </div>
 
           <TrustEvidence
-            records={records}
-            papers={papers.length}
-            patentNumber={patent.patentNumber ?? ""}
-            areas={researchAreas.length}
-            modules={productCount}
-            withFoundation={evidenceTotals.withResearchFoundation}
+            figures={[
+              {
+                value: `${counts.researchRecords}`,
+                label: "Research records",
+                note: `${papers.length} surfaced academic papers · granted patent ${patent.patentNumber ?? ""}`,
+              },
+              {
+                value: `${counts.productModules}`,
+                label: "Product modules",
+                note: `${counts.mobilitycare} MobilityCare · ${counts.securevision} SecureVision`,
+              },
+              {
+                value: `${counts.applications}`,
+                label: "Engineered applications",
+                note: "Embedded, clinical, forensic and personal-healthcare",
+              },
+              {
+                value: `${counts.coreCapabilitiesImplemented}`,
+                label: "Core Engine capabilities in use",
+                note: `Of ${counts.coreCapabilities} platform capabilities, running in at least one application`,
+              },
+            ]}
           />
         </div>
       </section>
 
-      {/* ── FOUR PILLARS ── */}
+      {/* ── SIX SECTIONS ── */}
       <section className="section border-t border-white/[0.07]">
         <div className="container-wide">
-          <TrustMatrix />
-          <details className="mb-8 rounded-xl border border-white/10 p-5 text-sm text-soft-gray">
-            <summary className="cursor-pointer font-semibold text-soft-white">Registry definitions and evidence scope</summary>
-            <p className="mt-4">{siteFacts.academicReferences.scope}</p>
-            <p className="mt-3">{siteFacts.counts.productValidationStudies} product-specific validation studies are published in the current evidence registry.</p>
-            <dl className="mt-4 space-y-3">{Object.entries(siteFacts.terminology).map(([term,definition]) => <div key={term}><dt className="font-semibold text-soft-white">{term.replace(/([A-Z])/g, " $1").toLowerCase()}</dt><dd>{definition}</dd></div>)}</dl>
-          </details>
           <div className={styles.pillars}>
             <Reveal>
               <TrustPillar
+                id="research-ip"
                 index="01"
-                title="Evidence"
-                lead="Research establishes the methodological foundation. Product-specific validation establishes fitness for a particular use. The two are stated separately everywhere on this site."
+                title="Research and Intellectual Property"
+                lead="GaitAI's products rest on published research in gait analysis, gait biometrics and privacy-preserving movement data, and on a granted patent for an optimised edge-inference pipeline."
                 rows={[
                   {
                     label: "Published record",
@@ -122,134 +128,188 @@ export default function TrustPage() {
                   },
                   {
                     label: "Research areas",
-                    value: `${researchAreas.length} areas, each resolved to the records that back it and the capabilities it informs.`,
+                    value: `${researchAreas.length} areas, each resolved to the records that back it and the product capabilities it informs.`,
                   },
                   {
-                    label: "Modules with a research foundation",
-                    value: `${evidenceTotals.withResearchFoundation} of ${evidenceTotals.modules} are directly informed: a published record addresses a capability they are built on. ${evidenceTotals.withArchitecturalResearch} more reach research only through shared platform capabilities, listed separately on each module page.`,
+                    label: "Research-informed modules",
+                    value: `${evidenceTotals.withResearchFoundation} of ${evidenceTotals.modules} modules are built on a capability a published record directly addresses; ${evidenceTotals.withArchitecturalResearch} more draw on research through shared platform capabilities.`,
                   },
                   {
-                    label: "Product-specific validation",
-                    value:
-                      "None. No study in the record evaluates a module's output for a particular intended use, and every module page says so.",
+                    label: "Academic engagement",
+                    value: `${counts.talksAndPresentations} academic talks and presentations.`,
                   },
                 ]}
                 links={[
-                  { href: "/research", label: "Research record" },
+                  { href: "/research", label: "Research" },
+                  { href: "/publications", label: "Publications and patent" },
                   { href: "/research/evidence", label: "Evidence explorer" },
-                  { href: "/publications", label: "Publications" },
                 ]}
               />
             </Reveal>
 
             <Reveal>
               <TrustPillar
+                id="engineering"
                 index="02"
-                title="Privacy"
-                lead="SecureVision leads with capabilities that do not require identity. Identity-related capabilities are a separate, smaller group, intended only for lawful, authorized deployments with appropriate governance, access control and auditability."
+                title="Product Engineering"
+                lead="GaitAI engineers its products end to end: computer vision and movement analytics, application software, embedded firmware and the hardware integration that connects them."
                 rows={[
                   {
-                    label: "Default posture",
-                    value:
-                      "Privacy-aware movement analytics — anomaly detection, crowd flow, worker safety and campus monitoring run on movement features rather than identity.",
+                    label: "Application software",
+                    value: "Clinical Studio, GaitCompare and the ForensicSearch application run locally on workstations; GaitAI Care runs on the web and Android; the MobilityCare and SecureVision Android apps analyse video on the phone.",
                   },
                   {
-                    label: "Data minimization",
-                    value:
-                      "Skeleton-only processing and face blur are designed as pipeline stages applied before analytics rather than after.",
+                    label: "Embedded systems",
+                    value: "MotionSense runs real-time firmware on embedded motion-sensing hardware, with on-device analytics, a device-served dashboard and local microSD recording.",
+                  },
+                  {
+                    label: "Computer vision and analytics",
+                    value: `Detection, segmentation, pose estimation, gait representation learning and temporal movement analysis: ${counts.coreCapabilitiesImplemented} of ${counts.coreCapabilities} Core Engine capabilities run in at least one application.`,
+                  },
+                  {
+                    label: "Application architecture",
+                    value: "Local-first processing: analysis runs where the data is captured — on the device, the phone or the workstation — unless a deployment chooses otherwise.",
+                  },
+                ]}
+                links={[
+                  { href: "/products/#applications", label: "Applications" },
+                  { href: "/products/#core-engine", label: "GaitAI Core Engine" },
+                ]}
+              />
+            </Reveal>
+
+            <Reveal>
+              <TrustPillar
+                id="quality"
+                index="03"
+                title="Engineering Quality and Testing"
+                lead="Every application is built with automated tests and functional verification before release. These are internal engineering checks of the build — distinct from clinical validation or independent performance evaluation."
+                rows={qualityRows}
+                links={[{ href: "/products/motionsense/", label: "MotionSense engineering verification" }]}
+              />
+            </Reveal>
+
+            <Reveal>
+              <TrustPillar
+                id="privacy"
+                index="04"
+                title="Data Protection and Privacy"
+                lead="Privacy is built into where processing runs and what is kept. Movement analytics lead with capabilities that do not require identity."
+                rows={[
+                  {
+                    label: "On-device and local processing",
+                    value: "The Android apps analyse video on the phone and upload none of it for processing; workstation applications process footage on the machine; MotionSense keeps recordings on the device's own storage.",
+                  },
+                  {
+                    label: "Data minimisation",
+                    value: "Analysed videos are deleted after analysis in the Android apps unless the user keeps them; MotionSense and the ForensicSearch gallery work with pseudonymous IDs.",
+                  },
+                  {
+                    label: "Access control",
+                    value: "Password-protected workstation applications with examiner accounts; GaitAI Care uses verified accounts, viewer and editor roles, encrypted document storage and expiring, PIN-protected sharing.",
                   },
                   {
                     label: "Lawful basis",
-                    value:
-                      "Privacy roles, lawful basis, consent and required assessments must be established for the actual deployment and parties involved.",
-                  },
-                  {
-                    label: "Anonymity",
-                    value:
-                      "Not guaranteed. Privacy-aware architecture is not a guarantee of anonymity, and the site does not claim one.",
+                    value: "Privacy roles, lawful basis, consent and required assessments are established for each deployment and the parties involved.",
                   },
                 ]}
                 links={[
                   { href: "/legal/privacy", label: "Privacy" },
-                  {
-                    href: "/securevision#privacy-aware",
-                    label: "Privacy-aware capability group",
-                  },
+                  { href: "/securevision#privacy-aware", label: "Privacy-aware capability group" },
                 ]}
               />
             </Reveal>
 
             <Reveal>
               <TrustPillar
-                index="03"
-                title="Security"
-                lead="These are architectural capabilities of the GaitAI pipeline rather than a description of a running deployment. What a given site enables is agreed with it."
-                rows={securityRows}
-                links={[
-                  {
-                    href: "/legal/security",
-                    label: "Control-by-control documentation",
-                  },
-                ]}
-              />
-            </Reveal>
-
-            <Reveal>
-              <TrustPillar
-                index="04"
-                title="Responsible AI"
-                lead="Every output is decision support. No module diagnoses, and none acts on its own."
+                id="security"
+                index="05"
+                title="Security and Deployment"
+                lead="GaitAI supports several processing architectures, and each deployment is configured for its environment, its users and its data."
                 rows={[
                   {
-                    label: "Human review",
-                    value:
-                      "A clinician, therapist or caregiver reviews clinical outputs; a trained operator reviews safety events.",
+                    label: "Processing architectures",
+                    value: "On-device (phones and embedded hardware), local workstation and server-side processing. Edge inference is the subject of the granted patent; which mode a site runs is agreed per deployment.",
                   },
                   {
-                    label: "Explainability",
-                    value:
-                      "An indicator surfaces the named signals that drove it rather than a confidence score, so a reviewer can sanity-check the call.",
+                    label: "Deployment models",
+                    value: "Standalone local installation, local-network operation for embedded devices, and web and mobile delivery for personal healthcare.",
                   },
                   {
-                    label: "Identity capabilities",
-                    value:
-                      "Intended only for lawful, authorized deployments with appropriate governance, access control and auditability. Candidates are for trained review — never proof of identity.",
+                    label: "Configuration",
+                    value: "Roles, retention periods, report formats, zones and alert thresholds are agreed and configured for each deployment.",
                   },
                   {
-                    label: "Shared responsible-use statement",
+                    label: "Operational safeguards",
+                    value: "Audit logging in the clinical and examiner applications, with a tamper-evident hash-chained audit trail in GaitCompare; embedded devices operate on the local network and are not exposed to the internet.",
+                  },
+                ]}
+                links={[{ href: "/legal/security", label: "Security controls" }]}
+              />
+            </Reveal>
+
+            <Reveal>
+              <TrustPillar
+                id="responsible-ai"
+                index="06"
+                title="Responsible AI"
+                lead="Every GaitAI output is decision support for a qualified person. No module diagnoses, and none acts on its own."
+                rows={[
+                  {
+                    label: "Professional review",
+                    value: "A clinician, therapist or caregiver reviews clinical outputs; a trained operator or examiner reviews safety and forensic results.",
+                  },
+                  {
+                    label: "Interpretation",
+                    value: "Outputs name the movement signals behind them. A gait similarity score is not an identity probability, and a ranked candidate is a lead for trained review, never an identification.",
+                  },
+                  {
+                    label: "Lawful use",
+                    value: "Identity-related capabilities are intended only for lawful, authorised deployments with appropriate governance, access control and auditability.",
+                  },
+                  {
+                    label: "Deployment governance",
                     value: RESPONSIBLE_USE_CONTROLS,
                   },
                 ]}
-                links={[
-                  { href: "/legal/responsible-ai", label: "Responsible AI" },
-                  {
-                    href: "/movement-lab",
-                    label: "Explainability in the Movement Intelligence Lab",
-                  },
-                ]}
+                links={[{ href: "/legal/responsible-ai", label: "Responsible AI" }]}
               />
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── WHAT IS NOT CLAIMED ──
-          As prominent as the pillars. For a security or clinical reviewer this
-          is the most useful section on the page. */}
-      <section id="not-claimed" className="section site-anchor-offset border-t border-white/[0.07] bg-obsidian-300/25">
+      {/* ── 07 COMMERCIAL ENGAGEMENT ── */}
+      <section id="commercial" className="section site-anchor-offset border-t border-white/[0.07]">
+        <div className="container-wide">
+          <CommercialEnquiry
+            id="commercial-enquiry"
+            product="GaitAI"
+            eyebrow="07 · Commercial Engagement"
+            title="Enterprise enquiries, licensing and deployment consultations."
+            text="Talk to us about product information, integration requirements, deployment architecture and commercial licensing for your organisation. Security and procurement questionnaires are welcome."
+          />
+        </div>
+      </section>
+
+      {/* ── EVIDENCE SCOPE AND DISCLOSURES ──
+          The necessary scientific, clinical, security and regulatory
+          disclosures, stated once and plainly. `#not-claimed` is linked from
+          module pages and the security page. */}
+      <section id="not-claimed" className="section site-anchor-offset border-t border-white/[0.07]">
         <div className="container-wide">
           <div className="max-w-3xl">
             <span className={styles.eyebrow}>
               <span aria-hidden="true" className={styles.eyebrowRule} />
-              Stated explicitly
+              Evidence scope
             </span>
             <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-              What GaitAI does{" "}
-              <span className="text-gradient">not claim.</span>
+              Disclosures and evidence scope
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-soft-gray">
-              The published record does not establish the following. Product
-              documentation and demonstrations should be read within that context.
+              Research establishes the methodological foundation and engineering
+              tests verify the build; product-specific validation is assessed for
+              each intended use. GaitAI does not claim the following.
             </p>
           </div>
 
@@ -264,47 +324,41 @@ export default function TrustPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
 
-      {/* ── CTA ── */}
-      <section className="section">
-        <div className="container-wide">
-          <div className={styles.cta}>
-            <h2 className="font-display text-display-md text-balance text-soft-white">
-              Reviewing GaitAI for an environment of your own?
-            </h2>
-            <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-soft-gray">
-              Deployment requirements depend on the applicable environment,
-              organization and jurisdiction. We would rather work through
-              yours than publish a blanket answer.
+          <details id="module-evidence" className={`mt-10 ${styles.inventory}`}>
+            <summary>Evidence index · all {evidenceTotals.modules} modules</summary>
+            <p>
+              Each module page states its research foundation, specification,
+              implementation, benchmark, validation and regulatory position.
+              Inventory reviewed <time dateTime={EVIDENCE_REVIEWED_AT}>{EVIDENCE_REVIEWED_AT}</time>.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={ctas.pilot.href} className="btn-primary">
-                {ctas.pilot.label}
-              </Link>
-              <Link href="/legal/security" className="btn-ghost">
-                Security &amp; privacy controls
-              </Link>
-            </div>
-
-            {/* A DIRECT ROUTE, ON THE ONE PAGE THAT NEEDS IT.
-                Someone reviewing GaitAI for procurement or compliance is the
-                most likely reader to want a person rather than a form, and
-                until now this page offered neither. A line rather than a
-                third button, and the only place outside the four legal pages
-                that prints the address — repeating it on every surface would
-                make it furniture rather than a contact. */}
-            <p className="mt-6 text-[0.875rem] leading-relaxed text-soft-mute">
-              Or write directly:{" "}
-              <a
-                className="text-cyan-300 transition-colors hover:text-cyan-200"
-                href={mailto(contact.security)}
-              >
-                {contact.security}
-              </a>
-            </p>
-          </div>
+            <ul className={styles.moduleLinks}>
+              {allProducts.map((product) => (
+                <li key={product.id}>
+                  <Link href={`/${product.vertical}/${product.id}/#evidence-status`}>
+                    {product.short}
+                    <span>{product.vertical === "mobilitycare" ? "MobilityCare" : "SecureVision"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <details className={styles.inventory}>
+            <summary>Registry definitions</summary>
+            <p>{siteFacts.academicReferences.scope}</p>
+            <dl className="space-y-3 pb-5 text-[0.8125rem] leading-relaxed text-soft-gray">
+              {Object.entries(siteFacts.terminology).map(([term, definition]) => (
+                <div key={term}>
+                  <dt className="font-semibold text-soft-white">{term.replace(/([A-Z])/g, " $1").toLowerCase()}</dt>
+                  <dd>{definition}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <details className={styles.inventory}>
+            <summary>Benchmark reporting standard</summary>
+            <BenchmarkPanel />
+          </details>
         </div>
       </section>
     </div>

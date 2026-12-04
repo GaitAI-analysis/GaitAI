@@ -144,8 +144,8 @@ const SCENE = {
 } as const;
 
 const METRICS = [
-  { label: "CROWD DENSITY", value: "0.84" },
-  { label: "FLOW RATE", value: "142 /min" },
+  { label: "CROWD DENSITY", value: "MONITORED" },
+  { label: "FLOW", value: "TRACKED" },
   { label: "ANOMALOUS MOVEMENT", value: "DETECTED", tone: "amber" },
   { label: "SAFETY EVENT", value: "REVIEW", tone: "amber" },
   { label: "PRIVACY MODE", value: "ON", tone: "green" },
@@ -281,7 +281,7 @@ function Hud() {
           <rect className={styles.warnIconInk} x="17" y="31" width="2" height="7" rx="1" />
           <circle className={styles.warnIconInk} cx="18" cy="41" r="1.2" />
           <text className={`${styles.cardTitle} ${styles.amber}`} x="40" y="35">ANOMALY DETECTED</text>
-          <text className={styles.cardLine} x="16" y="64">DEVIATION 2.60</text>
+          <text className={styles.cardLine} x="16" y="64">PATTERN DEVIATION</text>
           <text className={`${styles.cardLine} ${styles.muted}`} x="16" y="90">REVIEW EVENT</text>
         </g>
       </g>
@@ -305,10 +305,10 @@ function Hud() {
 
         {/* Identity match */}
         <path className={styles.check} d="M18 36 l5 5 9-10" />
-        <text className={`${styles.label} ${styles.green}`} x="38" y="41">IDENTITY MATCH</text>
-        <text className={styles.id} x="18" y="72">ID: GAI-7X92</text>
-        <text className={styles.label} x="18" y="98">MATCH CONFIDENCE</text>
-        <text className={styles.confidence} x="18" y="130">98.7%</text>
+        <text className={`${styles.label} ${styles.green}`} x="38" y="41">GAIT CANDIDATE</text>
+        <text className={styles.id} x="18" y="72">TRACK · 07</text>
+        <text className={styles.label} x="18" y="98">OUTCOME</text>
+        <text className={styles.confidence} x="18" y="130">REVIEW</text>
 
         {/* Gait signature: the subject's own skeleton, small */}
         <text className={styles.label} x={p.w - 18} y="62" textAnchor="end">GAIT SIGNATURE</text>

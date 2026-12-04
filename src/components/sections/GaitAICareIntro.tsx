@@ -62,11 +62,13 @@ const privacy = [
   "Export or delete any time",
 ];
 
+/* The record types GaitAI Care keeps — what each one holds, not example
+   entries with invented values. */
 const illustrative = [
-  { icon: FileText, kind: "Lab report", title: "Complete blood count", meta: "Reviewed · 3 values on the trend" },
-  { icon: Pill, kind: "Medicine course", title: "Antibiotic, 5 days", meta: "Prescribed · 5 of 5 doses recorded" },
-  { icon: BedDouble, kind: "Hospital stay", title: "Admission and discharge", meta: "Discharge summary attached" },
-  { icon: Syringe, kind: "Vaccination", title: "Booster dose", meta: "Given · next dose reminder set" },
+  { icon: FileText, kind: "Lab results", title: "Tracked as a series", meta: "Extracted from the original report, confirmed by you" },
+  { icon: Pill, kind: "Medicines", title: "Courses and doses given", meta: "With in-app and phone reminders" },
+  { icon: BedDouble, kind: "Hospital visits", title: "Admissions and discharges", meta: "Documents attached to the visit" },
+  { icon: Syringe, kind: "Vaccinations", title: "Against reference schedules", meta: "Due doses surfaced on the timeline" },
 ];
 
 export function GaitAICareIntro() {
@@ -190,7 +192,7 @@ export function GaitAICareIntro() {
                   </div>
                 </div>
                 <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-soft-mute">
-                  Illustrative
+                  Record types
                 </span>
               </div>
 

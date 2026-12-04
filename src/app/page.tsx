@@ -5,6 +5,7 @@ import { MissionVision } from "@/components/sections/about/MissionVision";
 import { MovementMeanings } from "@/components/home/MovementMeanings";
 import { Verticals } from "@/components/sections/Verticals";
 import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
+import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { CareFeature } from "@/components/care/Care";
 import { PrivacyPipeline } from "@/components/home/PrivacyPipeline";
 import { HowItWorks } from "@/components/sections/HowItWorks";
@@ -23,9 +24,9 @@ import { socialCard } from "@/lib/seo";
    brand twice in one results line. It names the three things people search
    for before they know the product names — gait analysis, video analytics,
    health records — and the brand once. */
-const HOME_TITLE = "GaitAI — AI Gait Analysis, Video Analytics & Health Records";
+const HOME_TITLE = "GaitAI — Human Movement Intelligence, Gait Analytics & Sensing";
 const HOME_DESCRIPTION =
-  "MobilityCare AI gait analysis and fall-risk screening for clinics and elderly care, SecureVision privacy-aware CCTV video analytics for security teams, and GaitAI Care personal health records.";
+  "GaitAI brings together AI, computer vision, gait analytics, embedded sensing and movement intelligence for healthcare, rehabilitation, sports, forensic investigation, industrial safety and enterprise.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -192,6 +193,7 @@ export default function HomePage() {
       <Hero />
       <Verticals />
       <FeaturedProducts />
+      <PortfolioSection />
       <CareFeature />
       <PrivacyPipeline />
       <HowItWorks />

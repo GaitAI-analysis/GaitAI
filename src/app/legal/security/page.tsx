@@ -89,7 +89,7 @@ export default function SecurityPage() {
           {
             topic: "Form submissions",
             detail:
-              "Demo and contact requests are delivered by Formspree, a third-party form processor. Fields are interest, name, work email, organization and message — no health or clinical data is requested.",
+              "Product enquiries and contact requests are delivered by Formspree, a third-party form processor. Fields are interest, name, work email, organization and message — no health or clinical data is requested.",
           },
           {
             topic: "Comments",
@@ -189,7 +189,7 @@ export default function SecurityPage() {
           >
             Deploy GaitAI
           </Link>{" "}
-          — inputs, outputs, integration and pilot shape.
+          — inputs, outputs, integration and deployment shape.
         </li>
       </ul>
 

@@ -5,7 +5,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SecureCapabilityGroups } from "@/components/products/SecureCapabilityGroups";
 import { MovementIntelligenceSection } from "@/components/sections/MovementIntelligenceSection";
-import { MovementXRay } from "@/components/visuals/MovementXRay";
 import { PrivacyLens } from "@/components/visuals/PrivacyLens";
 import { privacyGovernance } from "@/data/privacy-lens";
 import { industryUseCases, productById, secureProducts } from "@/data/products";
@@ -335,66 +334,7 @@ export default function SecureVisionPage() {
         </div>
       </section>
 
-      {/* MOVEMENT X-RAY
-          Placed immediately after the governance note, which has just used
-          the phrase "privacy-aware safety intelligence". That phrase is the
-          whole SecureVision proposition and, as text, it is unfalsifiable —
-          a reader has no way to check it. This shows it: the human view has a
-          person in it, the AI view has a skeleton, two trajectories and two
-          temporal channels, and nothing that distinguishes one walker from
-          another.
 
-          It is separated from the PrivacyGuard block further down the page on
-          purpose. This answers "what does the model read?"; the privacy lens
-          there answers "what is discarded, and at which step?" — different
-          questions, and adjacent they would read as one repeated visual. */}
-      <section id="x-ray" className="section site-anchor-offset">
-        <div className="container-wide">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start">
-            <div>
-              <SectionHeading
-                eyebrow="Movement X-Ray"
-                title={
-                  <>
-                    What the camera sees, and{" "}
-                    <span className="text-gradient-secure">
-                      what the model reads.
-                    </span>
-                  </>
-                }
-                description="Compare the source, its estimated pose and a feature-level explanation. Reducing appearance detail can support privacy-aware workflows; pose and movement may still carry identifying information."
-                align="left"
-              />
-            </div>
-            <MovementXRay
-              family="securevision"
-
-              reads={[
-                {
-                  label: "Pose geometry",
-                  detail:
-                    "Estimated body keypoints and their connections reduce appearance detail. They do not guarantee anonymity.",
-                },
-                {
-                  label: "Trajectory",
-                  detail:
-                    "Where movement goes. Direction, dwell and path shape are what crowd-flow and anomaly modules work from.",
-                },
-                {
-                  label: "Timing channels",
-                  detail:
-                    "Landmark positions over time — the signal a movement anomaly appears in, before any judgement is made about it.",
-                },
-                {
-                  label: "What is not here",
-                  detail:
-                    "No face, no clothing detail — identity is not required for this path. SecureVision's identity capabilities are a separate, governed group and are not part of this path.",
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* PRODUCT SUITE — split into privacy-aware and authorized-identity
           groups, because the two carry different governance requirements and

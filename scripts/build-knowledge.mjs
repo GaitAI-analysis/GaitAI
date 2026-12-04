@@ -1752,7 +1752,7 @@ async function main() {
               }.`,
           ),
         ),
-        "GaitAI Labs is not the Movement Intelligence Lab. The interactive experiments — Signal Inspector, Footage Check, Movement X-Ray, Privacy Lens, Fusion Sandbox, Mobility Time Machine and the GaitAI Atlas — are in the Movement Intelligence Lab at /movement-lab, listed after the analyzer.",
+        "GaitAI Labs is not the Movement Intelligence Lab. The interactive experiments — Signal Inspector, Footage Check, Movement X-Ray, Privacy Lens, Fusion Sandbox and the GaitAI Atlas — are in the Movement Intelligence Lab at /movement-lab, listed after the analyzer.",
       ),
       keywords: [
         "labs",

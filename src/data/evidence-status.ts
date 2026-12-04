@@ -105,7 +105,7 @@ const CASE_STUDY: Omit<EvidenceRow, "state"> = {
   detail:
     "No named deployment result or customer outcome is published.",
   sources: [{ label: "Trust Center", href: "/trust/", kind: "context" }],
-  applicability: "Pilot and deployment evidence is assessed separately from research.",
+  applicability: "Deployment evidence is assessed separately from research.",
   limitation: "Use-case journeys describe intended workflows, not customer results.",
 };
 

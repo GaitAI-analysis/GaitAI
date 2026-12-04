@@ -96,7 +96,7 @@ export function AndroidDownload({ product }: { product: ProductAppId }) {
               <li>You receive the signed release and installation guidance directly from GaitAI.</li>
             </ol>
             )}
-            {!payments.live ? <p className={styles.small}>{payments.statusLine}</p> : null}
+            {released && !payments.live ? <p className={styles.small}>{payments.statusLine}</p> : null}
             <div className={styles.legalLinks}>
               <Link href={app.productHref}>About {short}</Link>
               <Link href="/legal/privacy/">Privacy policy</Link>

@@ -56,7 +56,7 @@ export const HERO_MOBILE = {
     dark: { x0: 1352, x1: 1642, y0: 230, shift: 40, mirror: true },
   },
   ctas: {
-    primary: { href: "/#contact", label: "Request a demo" },
+    primary: { href: "/#contact", label: "Product enquiry" },
     secondary: { href: "/products", label: "Explore products" },
   },
 } as const;

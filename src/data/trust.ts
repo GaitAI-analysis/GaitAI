@@ -137,7 +137,7 @@ export const notClaimed: string[] = [
   "A specific guaranteed retention or deletion window",
   "Guaranteed encryption of data at rest",
   "Clinical approval, regulatory clearance or medical-device status",
-  "Validated accuracy, latency or performance figures for a module's intended use",
+  "Validated accuracy, latency or performance figures",
   "Replacement for clinician judgement or a standalone diagnosis",
   "Proof of identity from a movement match alone",
   "Guaranteed detection or prevention of safety incidents",

@@ -20,12 +20,12 @@ import styles from "@/components/trust/trust.module.css";
 export const metadata: Metadata = {
   title: "GaitAI Trust Center",
   description:
-    "How GaitAI states evidence, privacy, security and responsible deployment — the published record, the architectural controls, and what is explicitly not claimed.",
+    "How GaitAI approaches evidence, privacy, security and responsible deployment — the published research record, architectural controls and the scope of its claims.",
   alternates: { canonical: "/trust" },
   openGraph: { images: [SOCIAL_IMAGES.default],
     title: "GaitAI Trust Center",
     description:
-      "Trust through evidence, privacy and responsible deployment: the published research record, privacy-aware architecture, security controls and what GaitAI does not claim.",
+      "Trust through evidence, privacy and responsible deployment: the published research record, privacy-aware architecture, security controls and responsible-use scope.",
     type: "website",
     url: "/trust",
   },
@@ -85,7 +85,7 @@ export default function TrustPage() {
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-soft-gray sm:text-lg">
               What the published record establishes, how the pipeline is
               designed to treat identity, which controls the architecture
-              supports — and, just as plainly, what GaitAI does not claim.
+              supports for responsible deployment.
             </p>
           </div>
 
@@ -108,7 +108,7 @@ export default function TrustPage() {
           <details className="mb-8 rounded-xl border border-white/10 p-5 text-sm text-soft-gray">
             <summary className="cursor-pointer font-semibold text-soft-white">Registry definitions and evidence scope</summary>
             <p className="mt-4">{siteFacts.academicReferences.scope}</p>
-            <p className="mt-3">{siteFacts.counts.productValidationStudies === 0 ? "Product-specific validation studies are not yet published in the current evidence registry." : `${siteFacts.counts.productValidationStudies} product-specific validation studies are published in the current evidence registry.`}</p>
+            <p className="mt-3">{siteFacts.counts.productValidationStudies === 0 ? "Product-specific validation is reported separately from the research record." : `${siteFacts.counts.productValidationStudies} product-specific validation studies are published in the current evidence registry.`}</p>
             <dl className="mt-4 space-y-3">{Object.entries(siteFacts.terminology).map(([term,definition]) => <div key={term}><dt className="font-semibold text-soft-white">{term.replace(/([A-Z])/g, " $1").toLowerCase()}</dt><dd>{definition}</dd></div>)}</dl>
           </details>
           <div className={styles.pillars}>
@@ -133,7 +133,7 @@ export default function TrustPage() {
                   {
                     label: "Product-specific validation",
                     value:
-                      "None. No study in the record evaluates a module's output for a particular intended use, and every module page says so.",
+                      "Not yet published. Reported per module and intended use, separately from research.",
                   },
                 ]}
                 links={[
@@ -243,15 +243,15 @@ export default function TrustPage() {
           <div className="max-w-3xl">
             <span className={styles.eyebrow}>
               <span aria-hidden="true" className={styles.eyebrowRule} />
-              Stated explicitly
+              Responsible use
             </span>
             <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-              What GaitAI does{" "}
-              <span className="text-gradient">not claim.</span>
+              Scope of{" "}
+              <span className="text-gradient">current claims.</span>
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-soft-gray">
-              The published record does not establish the following. Product
-              documentation and demonstrations should be read within that context.
+              Certifications, clearances and guarantees outside the current scope.
+              Product documentation should be read within that context.
             </p>
           </div>
 

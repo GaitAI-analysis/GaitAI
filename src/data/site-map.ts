@@ -294,7 +294,7 @@ export const siteMap: AtlasNode = {
           id: "trust",
           label: "Trust",
           route: "/trust/",
-          description: "The controls, and what is not claimed",
+          description: "Controls and responsible-use scope",
           family: "research",
         },
       ],

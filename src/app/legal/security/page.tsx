@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/legal/security" },
   title: "Security & privacy controls",
   description:
-    "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.",
-  ...socialCard({ title: "Security & privacy controls | GaitAI", description: "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.", path: "/legal/security/" }),
+    "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance.",
+  ...socialCard({ title: "Security & privacy controls | GaitAI", description: "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance.", path: "/legal/security/" }),
 };
 
 /**

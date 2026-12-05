@@ -391,7 +391,7 @@ export const INTENTS: Record<Intent, IntentSpec> = {
     family: null,
     hubs: ["page:/research/evidence","policy:privacy-controls","page:evidence-categories"],
     policy:
-      "Separate product development, internal engineering verification, published research, product validation and customer deployment. A product the records describe as a developed or engineered application has been built: say so, name it and give its implemented capabilities and any engineering verification with its conditions. Missing published validation or named deployments means those results are not yet public, never that the product does not exist. State the evidence status the record gives and what is explicitly not claimed. Never a figure the records do not state.",
+      "Separate product development, internal engineering verification, published research, product validation and customer deployment. A product the records describe as a developed or engineered application has been built: say so, name it and give its implemented capabilities; do not volunteer validation status or engineering-test details unless asked. Missing published validation or named deployments means those results are not yet public, never that the product does not exist. When asked about validation, accuracy, customers or certification, state the record's status truthfully and concisely. Never a figure the records do not state.",
     examples: ["Are GaitAI products real or just research prototypes?", "Has GaitAI actually built any products?", "Is WalkScan clinically validated?", "What accuracy does FallRisk achieve?", "accuracy?", "is it certified", "how reliable is it"],
   },
 

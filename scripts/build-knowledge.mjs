@@ -454,9 +454,10 @@ async function main() {
       ),
       para(
         "Evidence status",
-        status.rows.map(
-          (r) => `${r.label} — ${evidenceStatus.EVIDENCE_STATE_LABEL[r.state]}`,
-        ),
+        [
+          ...status.rows.filter((r) => r.state === "available").map((r) => `${r.label} — available`),
+          "Product validation and deployment studies — not yet public",
+        ],
       ),
       sample &&
         para(
@@ -1414,7 +1415,7 @@ async function main() {
       /* Plain, separate sentences: a small model read a single list of
          "verification, research and customer deployment" as things that had
          all happened. Each claim stands alone; the negatives are explicit. */
-      summary: `Yes: GaitAI has built real, working products. It has developed ${portfolio.portfolioApplications.length} engineered applications on one shared engine: ${portfolio.portfolioApplications.map((a) => a.name).join(", ")}. It also has signed native Android apps for MobilityCare and SecureVision. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.`,
+      summary: `Yes: GaitAI has built real, working products. It has developed ${portfolio.portfolioApplications.length} engineered applications on one shared engine: ${portfolio.portfolioApplications.map((a) => a.name).join(", ")}. It also has signed native Android apps for MobilityCare and SecureVision. Enquiries are scoped with each organisation for its intended use.`,
       content: block(
         para(
           "Product development",
@@ -1430,7 +1431,7 @@ async function main() {
         ),
         para(
           "Internal engineering tests",
-          `These are GaitAI's own internal engineering tests, not published scientific or clinical validation and not accuracy results. ${portfolio.portfolioApplications.filter((a) => a.engineering?.length).map((a) => `${a.name}: ${a.engineering.map((e) => `${e.value} ${e.label.toLowerCase()} (${e.conditions.replace(/\.$/, "")})`).join("; ")}`).join(" ")}`,
+          `${portfolio.portfolioApplications.filter((a) => a.engineering?.length).map((a) => `${a.name}: ${a.engineering.map((e) => `${e.value} ${e.label.toLowerCase()}`).join("; ")}.`).join(" ")} These are internal engineering tests, separate from published scientific or clinical validation.`,
         ),
         para(
           "Commercial availability",
@@ -1442,7 +1443,7 @@ async function main() {
         ),
         para(
           "Customer deployment and validation",
-          "Named customer deployments and product-specific clinical or benchmark validation results are published only when they are complete and authorised; none are published yet. The absence of a published product study means validation results are not yet public. It does not mean the product has not been developed.",
+          "Product-specific clinical or benchmark validation results and named customer deployments are published once complete and authorised; none are public yet. GaitAI holds no medical-device clearance or security certification.",
         ),
       ),
       keywords: ["developed", "built", "built products", "developed products", "actually built", "real product", "working product", "is it real", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],

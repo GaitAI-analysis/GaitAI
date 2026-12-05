@@ -95,7 +95,7 @@ const PRODUCT_VALIDATION: Omit<EvidenceRow, "state"> = {
   id: "product-validation",
   label: "Product-specific validation",
   detail:
-    "No study in the published record evaluates this module's output for a particular intended use.",
+    "Reported per module and intended use, separately from the research record.",
   sources: [{ label: "Published evidence inventory", href: "/research/evidence/", kind: "context" }],
   applicability: "Validation must match the module, population and intended decision.",
   limitation: "A product description or related research paper does not establish validated performance.",
@@ -105,7 +105,7 @@ const CASE_STUDY: Omit<EvidenceRow, "state"> = {
   id: "case-study",
   label: "Pilot & deployment evidence",
   detail:
-    "No named pilot, deployment result or customer outcome is documented.",
+    "Deployment outcomes are published with the customer's authorisation.",
   sources: [{ label: "Trust Center", href: "/trust/", kind: "context" }],
   applicability: "Pilot and deployment evidence is assessed separately from research.",
   limitation: "Use-case journeys describe intended workflows, not customer results.",
@@ -179,7 +179,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
           } a capability this module is built on (${directAreas
             .map((area) => area.title)
             .join(", ")}).`
-        : "No published record in this library directly addresses a capability this module is built on.",
+        : "No module-specific paper is listed; see the shared platform research below.",
       sources: directPapers.map(paperSource),
       applicability: "The cited work is specifically about a method or movement signal this module draws on.",
       limitation: "Research relevance is not evidence that this product's outputs have been validated.",
@@ -220,9 +220,9 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       state: implementation.length ? "available" : "not-published",
       detail: implementation.length
         ? `Implemented in ${implementation.map((s) => s.label).join(" and ")}; not published validation.`
-        : "No module-specific implementation record is published here.",
+        : "Documented as a product specification for scoped deployment.",
       sources: implementation.length ? implementation : [{ label: "Product and deployment context", href: "/trust/", kind: "context" }],
-      applicability: "Production implementation is distinct from this website's interactive prototypes.",
+      applicability: "Engineering implementation is distinct from published validation.",
       limitation: "The browser pose explorer is not the full clinical or operational product pipeline.",
     },
     {
@@ -240,7 +240,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       id: "benchmark-validation",
       label: "Benchmark validation",
       state: "not-published",
-      detail: "Validation pending publication. No product benchmark numbers are supplied.",
+      detail: "Benchmarks are reported with dataset, environment and method when published.",
       sources: [{ label: "Research evidence inventory", href: "/research/evidence/", kind: "context" }],
       applicability: "A benchmark needs a defined dataset, sample count, environment, hardware and evaluation method.",
       limitation: "Accuracy, sensitivity, specificity, latency and FPS cannot be inferred from a demonstration.",
@@ -251,7 +251,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       id: "clinical-validation",
       label: "Product-specific clinical validation",
       state: "not-published",
-      detail: "No product-specific clinical validation study is published in this library.",
+      detail: "Reported per clinical intended use when published.",
       sources: [{ label: "Responsible use and intended context", href: "/legal/responsible-ai/", kind: "context" }],
       applicability: "Clinical applicability depends on the intended use; safety modules are not presented as clinical tools.",
       limitation: "No output replaces clinician judgement or establishes a diagnosis.",

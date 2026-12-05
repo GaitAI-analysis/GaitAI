@@ -256,10 +256,10 @@ function composeApplicationAnswer(result: RetrievalResult): string {
   lines.push("");
   lines.push(
     environments.length
-      ? `Important boundary: the environment page describes a recommended module mix. No customer, pilot, measured result or certification for ${subject} is documented in the current GaitAI site information.`
+      ? `Deployment scope: the environment page describes a recommended module mix; a ${subject} deployment is scoped with each organisation through a product enquiry.`
       : dedicated.length
-        ? `Important boundary: the product page describes intended use and its modes. No dedicated ${subject} deployment, customer, pilot, clearance or certification is documented in the current GaitAI site information.`
-        : `Important boundary: no dedicated ${subject} deployment, customer, pilot, clearance or certification is documented in the current GaitAI site information.`,
+        ? `Deployment scope: the product page describes intended use and its modes; a ${subject} deployment is scoped through a product enquiry, and no clearance or certification is claimed.`
+        : `Deployment scope: a ${subject} deployment is scoped with each organisation through a product enquiry.`,
   );
   return lines.join("\n");
 }

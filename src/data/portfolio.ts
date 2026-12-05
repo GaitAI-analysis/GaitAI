@@ -244,7 +244,7 @@ export const portfolioApplications: PortfolioApplication[] = [
     headline: "Structured, examiner-led comparison of walking footage.",
     seoTitle: "GaitCompare — Forensic Gait Comparison",
     summary:
-      "A comparative forensic gait-analysis application: silhouettes, deep gait embeddings, gait energy images, quality checks and examiner reports.",
+      "A comparative forensic gait-analysis application: walk-to-walk similarity measures, visual gait evidence, quality checks and examiner reports.",
     overview:
       "GaitCompare is a forensic gait-comparison application for trained examiners. It takes a reference video and a questioned video through a guided workflow — detection, tracking, segmentation, pose and gait representation — and returns quantitative similarity measures, visual gait evidence and an examiner report backed by a verifiable audit trail.",
     capabilities: [
@@ -286,8 +286,8 @@ export const portfolioApplications: PortfolioApplication[] = [
     scope:
       "Similarity measures support a trained examiner's assessment. They are not identity probabilities and never identify or exclude a person on their own. For lawful, authorised casework under the deploying organisation's governance.",
     highlights: [
-      "Silhouettes and gait energy images",
-      "Deep gait embeddings",
+      "Walk-to-walk similarity measures",
+      "Visual gait evidence",
       "Examiner reports with audit trail",
     ],
   },

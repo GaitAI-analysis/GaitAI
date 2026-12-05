@@ -140,7 +140,7 @@ export const RANKING_CASES: RankingCase[] = [
       "What GaitAI could contribute for military",
       "Defence & Armed Forces",
       "Relevant capabilities:",
-      "Important boundary",
+      "Deployment scope",
     ],
     answerLacks: ["Example Researcher", "Talks and presentations", "GaitAI Insights", "Patent 402202", "deployed", "customer:"],
   },
@@ -148,7 +148,7 @@ export const RANKING_CASES: RankingCase[] = [
     q: "What can GaitAI do for defence?",
     intent: "DOMAIN_APPLICATION",
     notTopTypes: ["person", "talk", "insight", "publication", "research"],
-    answerHas: ["Defence & Armed Forces", "Important boundary"],
+    answerHas: ["Defence & Armed Forces", "Deployment scope"],
     answerLacks: ["Example Researcher", "Talks and presentations"],
   },
   {

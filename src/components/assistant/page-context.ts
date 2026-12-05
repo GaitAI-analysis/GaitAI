@@ -304,7 +304,7 @@ export function openingFor(context: PageContext): Opening {
     case "legal":
       return {
         lead: "Evidence, privacy and responsible deployment.",
-        detail: "What the record establishes — and what GaitAI does not claim.",
+        detail: "What the published record establishes and how GaitAI deploys responsibly.",
         prompts: [
           "How does privacy-aware analysis work?",
           "What does GaitAI not claim?",

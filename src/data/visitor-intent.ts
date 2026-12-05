@@ -122,7 +122,7 @@ export const visitorIntentPaths: readonly VisitorIntentPath[] = [
     summary: "Architecture, coverage and the controls a deployment inherits.",
     sources: [],
     demo: { label: "Capability × environment coverage map", href: "/products/#coverage" },
-    evidence: { label: "Trust Center and what is not claimed", href: "/trust/" },
+    evidence: { label: "Trust Center and responsible use", href: "/trust/" },
     research: { label: "GaitScape: the whole landscape as a graph", href: "/gaitscape/" },
     useCase: { label: "Security and deployment controls", href: "/legal/security/" },
     cta: ctas.pilot,

@@ -120,10 +120,10 @@ export function implementationSourcesFor(productId: string): EvidenceSource[] {
   const href = `/${product.vertical}/${productId}/`;
   const sources: EvidenceSource[] = portfolioApplications
     .filter((app) => app.implements?.moduleIds.includes(productId))
-    .map((app) => ({ label: app.name, href, kind: "context" as const }));
+    .map((app) => ({ label: app.id.endsWith("-application") ? `${app.short} application` : app.short, href, kind: "context" as const }));
   for (const app of Object.values(productApps)) {
     if (app.analyses.some((analysis) => analysis.name === product.short)) {
-      sources.push({ label: `${app.name} Android app`, href: `${app.productHref}#${app.anchor}`, kind: "context" });
+      sources.push({ label: `${app.name.replace(/^GaitAI /, "")} app`, href: `${app.productHref}#${app.anchor}`, kind: "context" });
     }
   }
   return sources;
@@ -219,7 +219,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       label: "Product implementation evidence",
       state: implementation.length ? "available" : "not-published",
       detail: implementation.length
-        ? `Implemented in ${implementation.map((s) => s.label).join(" and ")}. Engineering implementation, not published validation.`
+        ? `Implemented in ${implementation.map((s) => s.label).join(" and ")}; not published validation.`
         : "No module-specific implementation record is published here.",
       sources: implementation.length ? implementation : [{ label: "Product and deployment context", href: "/trust/", kind: "context" }],
       applicability: "Production implementation is distinct from this website's interactive prototypes.",

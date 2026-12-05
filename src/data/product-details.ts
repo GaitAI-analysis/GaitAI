@@ -120,7 +120,7 @@ const mobilityDetailRecords: ProductDetail[] = [
   {
     slug: "walkscan",
     overview:
-      "WalkScan converts a short walking video into structured gait and mobility measurements. It is designed to give clinicians and movement professionals a measured layer of evidence alongside visual observation. It is implemented in GaitAI Clinical Studio — Pediatric, which measures gait timing and joint angles from video and produces structured PDF reports.",
+      "WalkScan converts a short walking video into structured gait and mobility measurements, implemented in Clinical Studio (joint angles, PDF reports) and the MobilityCare Android app (cadence, step timing).",
     glance: {
       input: "Walking video",
       analysis: "Gait AI",
@@ -1075,7 +1075,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "pediatricmotion",
     valueProp: "Longitudinal movement screening for growing children.",
     overview:
-      "PediatricMotion supports observation and tracking of children's gait development and movement changes — including toe-walking, gait asymmetry, developmental movement monitoring, orthopedic follow-up, cerebral-palsy rehabilitation monitoring and sports movement screening. It is implemented in GaitAI Clinical Studio — Pediatric: pose estimation, joint angles, gait-cycle timing and longitudinal PDF reports.",
+      "PediatricMotion tracks children's gait development and movement change — toe-walking, gait asymmetry, developmental monitoring, orthopedic follow-up, cerebral-palsy rehabilitation and sports screening — implemented in Clinical Studio with longitudinal PDF reports.",
     glance: {
       input: "Child's walking video",
       analysis: "Screening AI",

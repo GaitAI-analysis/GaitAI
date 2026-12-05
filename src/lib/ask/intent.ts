@@ -377,16 +377,22 @@ export const INTENTS: Record<Intent, IntentSpec> = {
 
   EVIDENCE: {
     description: "Whether something is validated, accurate, certified, proven — the evidence status.",
-    triggers: [/\b(validat\w*|accura\w*|proven|proof|evidence|certif\w*|regulat\w*|fda|ce\s+mark\w*|clinically|peer.?reviewed\s+(?:proof|evidence)|reliab\w*|how\s+(?:good|well)\s+does|does\s+it\s+(?:actually|really)\s+work|error\s+rates?|sensitivity|specificity|benchmark\w*|track\s+record|maturity)\b/i],
+    triggers: [/\b(validat\w*|accura\w*|proven|proof|evidence|certif\w*|regulat\w*|fda|ce\s+mark\w*|clinically|peer.?reviewed\s+(?:proof|evidence)|reliab\w*|how\s+(?:good|well)\s+does|does\s+it\s+(?:actually|really)\s+work|error\s+rates?|sensitivity|specificity|benchmark\w*|track\s+record|maturity)\b/i,
+      /* Product status: "is it real", "just a prototype", "has GaitAI built
+         anything". Without this, "research prototype" questions fell to
+         RESEARCH and the model refused because no research-area record was
+         about product development. */
+      /\b(prototypes?|vapou?rware|real\s+products?|(?:actually|really)\s+(?:built|developed|exists?)|(?:built|developed)\s+any|just\s+(?:a\s+)?(?:demo|research|concept|idea)|is\s+it\s+real|working\s+products?)\b/i,
+    ],
     topics: /^(?:accuracy|validation|evidence|certification|proof|reliability|benchmarks?)$/i,
     expand: ["evidence", "validation", "maturity", "not claimed"],
     prefer: { product: 1.5, policy: 2, research: 1.5, publication: 0.5, deployment: 0.5 },
     demote: { person: -4, talk: -4, insight: -2 },
     family: null,
-    hubs: ["page:/research/evidence","policy:privacy-controls"],
+    hubs: ["page:/research/evidence","policy:privacy-controls","page:evidence-categories"],
     policy:
-      "Separate published research, platform capability and product validation; state the evidence status the record gives and quote what is explicitly not claimed. Never a figure the records do not state.",
-    examples: ["Is WalkScan clinically validated?", "What accuracy does FallRisk achieve?", "accuracy?", "is it certified", "how reliable is it"],
+      "Separate product development, internal engineering verification, published research, product validation and customer deployment. A product the records describe as a developed or engineered application has been built: say so, name it and give its implemented capabilities and any engineering verification with its conditions. Missing published validation or named deployments means those results are not yet public, never that the product does not exist. State the evidence status the record gives and what is explicitly not claimed. Never a figure the records do not state.",
+    examples: ["Are GaitAI products real or just research prototypes?", "Has GaitAI actually built any products?", "Is WalkScan clinically validated?", "What accuracy does FallRisk achieve?", "accuracy?", "is it certified", "how reliable is it"],
   },
 
   UNSUPPORTED: {

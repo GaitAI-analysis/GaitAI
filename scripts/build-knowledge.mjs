@@ -1455,7 +1455,10 @@ async function main() {
       url: "/trust",
       title: "Product development, engineering verification, research and deployment at GaitAI",
       category: "Trust",
-      summary: `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications — ${portfolio.portfolioApplications.map((app) => app.name).join(", ")} — available for discussion through a product enquiry. Internal engineering verification, published research and customer deployment are reported separately: product-specific validation and named deployments are not yet published, which does not mean the products have not been developed.`,
+      /* Plain, separate sentences: a small model read a single list of
+         "verification, research and customer deployment" as things that had
+         all happened. Each claim stands alone; the negatives are explicit. */
+      summary: `Yes: GaitAI has built real, working products. It has developed ${portfolio.portfolioApplications.length} engineered applications on its Core Engine: ${portfolio.portfolioApplications.map((app) => app.name).join(", ")}. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.`,
       content: block(
         para(
           "Product development",

@@ -27,7 +27,7 @@ export function generateMetadata({
   /* The headline ends a sentence on the page; in a <title> that full stop
      would land before " | GaitAI". */
   /* The full value proposition when it fits a search result, else the family. */
-  const title = fitTitle(`${product.name} — ${searchTitle(productValueProp(product.id))}`, `${product.name} — SecureVision module`);
+  const title = fitTitle(`${product.name} — ${searchTitle(productValueProp(product.id))}`, `${product.name} — ${product.label}`, `${product.name} — SecureVision module`);
   const description = fitDescription(detail.overview);
   const path = `/securevision/${detail.slug}/`;
   return {

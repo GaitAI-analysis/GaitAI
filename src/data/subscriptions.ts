@@ -15,7 +15,7 @@ import type { ProductAppId } from "./product-apps";
 
 /** The only subscription copy the public site carries. */
 export const SUBSCRIPTION_NOTE =
-  "Provided to customers and partners on request. An active subscription is required to use the application's features. Plans and payment options are available inside the app.";
+  "Available on request. An active subscription is required to use the application's features. Plans and payment options are available inside the app.";
 
 /** Live collection switch, mirrored from the billing Worker. Flip only after the founder activates Razorpay live mode. */
 export const payments = {

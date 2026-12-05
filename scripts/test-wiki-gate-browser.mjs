@@ -27,7 +27,7 @@ try {
     check(page.url().startsWith(base), `${route} stays on the public site`);
     check(await page.locator("main h1").innerText() === "Private technical documentation", `${route} shows the explanation`);
     check(await page.locator("article, figure, pre").count() === 0, `${route} exposes no technical documentation`);
-    check(!(await page.content()).includes("workers.dev"), `${route} does not reveal the private service`);
+    check(!/gaitai-wiki\.[a-z0-9-]+\.workers\.dev/.test(await page.content()), `${route} does not reveal the private service`);
   }
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });

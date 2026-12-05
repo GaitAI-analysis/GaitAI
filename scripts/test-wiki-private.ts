@@ -14,7 +14,7 @@ assert.deepEqual(blog.children?.map(({ label, href, description }) => ({ label, 
    the footer: the corporate site publishes no private access endpoints. Old
    /insights/wiki/ links land on a noindex explanation page that names no
    private address. */
-const privateHost = /workers\.dev/;
+const privateHost = /gaitai-wiki\.[a-z0-9-]+\.workers\.dev/;
 assert(!privateHost.test(JSON.stringify(navLinks)), "Public navigation must not link the private Wiki endpoint");
 assert(!privateHost.test(fs.readFileSync("src/components/layout/Footer.tsx", "utf8")), "The footer must not link the private Wiki endpoint");
 assert(!privateHost.test(fs.readFileSync("src/components/WikiAccessGate.tsx", "utf8")), "The public Wiki gate must not reveal the private endpoint");

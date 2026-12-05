@@ -24,6 +24,8 @@ import {
  */
 
 const CARE_URL = "https://care.gaitai.in";
+/** Access requests go to GaitAI; the corporate site does not link the running application. */
+const CARE_ACCESS = "mailto:contact@gaitai.in?subject=GaitAI%20Care%20%C2%B7%20Access%20request";
 
 /**
  * Flip to true only after care.gaitai.in is deployed, verified and the owner has
@@ -146,13 +148,11 @@ export function GaitAICareIntro() {
               {CARE_IS_LIVE ? (
                 <>
                   <a
-                    href={CARE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={CARE_ACCESS}
                     /* GaitAI Care brand: navy on paper, gold at night; never the site's electric-blue primary. */
                     className="inline-flex items-center gap-2 rounded-full bg-[#0b1739] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#16264f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 dark:bg-[#c9a44c] dark:text-[#0b1739] dark:hover:bg-[#d8b765]"
                   >
-                    Access GaitAI Care
+                    Request access
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>
                   <a

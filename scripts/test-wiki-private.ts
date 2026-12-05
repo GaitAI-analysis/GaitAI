@@ -4,7 +4,6 @@ import routes from "../src/data/wiki-legacy-routes.json";
 import { navLinks } from "../src/data/content";
 import { siteRoutes } from "../src/data/site-map";
 
-const privateRoot = "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki";
 const blog = navLinks.find((item) => item.label === "Blog")!;
 assert.deepEqual(blog.children?.map(({ label, href, description }) => ({ label, href, description })), [
   { label: "Latest Stories", href: "/insights", description: "Recent articles, research notes and GaitAI updates" },
@@ -13,9 +12,12 @@ assert.deepEqual(blog.children?.map(({ label, href, description }) => ({ label, 
 ]);
 /* Since 2026-12-05 the private Wiki is not linked from public navigation or
    the footer: the corporate site publishes no private access endpoints. Old
-   /insights/wiki/ links still resolve through the noindex access gate. */
-assert(!JSON.stringify(navLinks).includes(privateRoot), "Public navigation must not link the private Wiki endpoint");
-assert(!fs.readFileSync("src/components/layout/Footer.tsx", "utf8").includes(privateRoot), "The footer must not link the private Wiki endpoint");
+   /insights/wiki/ links land on a noindex explanation page that names no
+   private address. */
+const privateHost = /workers\.dev/;
+assert(!privateHost.test(JSON.stringify(navLinks)), "Public navigation must not link the private Wiki endpoint");
+assert(!privateHost.test(fs.readFileSync("src/components/layout/Footer.tsx", "utf8")), "The footer must not link the private Wiki endpoint");
+assert(!privateHost.test(fs.readFileSync("src/components/WikiAccessGate.tsx", "utf8")), "The public Wiki gate must not reveal the private endpoint");
 assert.equal(routes.length, 49);
 assert.equal(new Set(routes).size, 49);
 assert(routes.every((route) => route.startsWith("/insights/wiki/") && route.endsWith("/")));

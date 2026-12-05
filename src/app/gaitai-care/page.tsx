@@ -38,7 +38,6 @@ const CARE_JSON_LD = {
   operatingSystem: "Web, Android 7.0 or later",
   softwareVersion: care.release.version,
   releaseNotes: `${SITE_URL}${care.download}`,
-  installUrl: care.web,
   screenshot: `${SITE_URL}${SOCIAL_IMAGES.care.url}`,
   featureList: [
     "Separate profiles for family members and people in your care",

@@ -1446,6 +1446,43 @@ async function main() {
       ),
       keywords: ["core engine", "applications", "portfolio", "technology", "platform", "motionsense", "clinical studio", "gaitcompare", "forensicsearch", "gaitai care"],
     },
+    /* Five kinds of evidence that must never be conflated: a product that has
+       been built, its commercial availability, internal engineering
+       verification, published research and customer deployment. Without this
+       record "no published validation study" was read as "no product". */
+    {
+      id: "page:evidence-categories",
+      url: "/trust",
+      title: "Product development, engineering verification, research and deployment at GaitAI",
+      category: "Trust",
+      summary:
+        "How GaitAI distinguishes developed products, commercial availability, internal engineering verification, published research and customer deployment.",
+      content: block(
+        para(
+          "Product development",
+          `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications on its Core Engine: ${portfolio.portfolioApplications.map((app) => app.name).join(", ")}. They are working software and hardware with implemented capabilities, alongside ${products.productCount} documented product modules and native Android apps for MobilityCare and SecureVision.`,
+        ),
+        para(
+          "Commercial availability",
+          "GaitAI products are offered commercially through a product enquiry. Deployment, integration and licensing are scoped with each organisation, and pricing is provided on request rather than published.",
+        ),
+        para(
+          "Internal engineering verification",
+          portfolio.portfolioApplications.flatMap((app) =>
+            (app.engineering ?? []).map((r) => `${app.name}: ${r.value} — ${r.label}. ${r.conditions}`),
+          ),
+        ),
+        para(
+          "Published research",
+          "GaitAI's published papers and granted patent establish the scientific foundation of its methods. They are research evidence, separate from product engineering and from product-specific validation.",
+        ),
+        para(
+          "Customer deployment and validation",
+          "Named customer deployments and product-specific clinical or benchmark validation results are published only when they are complete and authorised; none are published yet. The absence of a published product study means validation results are not yet public. It does not mean the product has not been developed.",
+        ),
+      ),
+      keywords: ["developed", "built", "real product", "working product", "is it real", "engineering verification", "tests", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
+    },
     {
       url: "/",
       title: "GaitAI",

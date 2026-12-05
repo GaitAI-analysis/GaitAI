@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
  */
 
 /** The site-wide disclosure label. Every surface with example values uses it. */
-export const DEMO_LABEL = "Illustrative demo";
+export const DEMO_LABEL = "Illustrative example";
 /** For captions under a single figure, where "demo" is already established. */
 export const EXAMPLE_VALUES_LABEL = "Example values";
 

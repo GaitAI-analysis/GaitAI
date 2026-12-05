@@ -190,7 +190,7 @@ export function MovementXRay({
             <button type="button" aria-pressed={channel === "wrist"} onClick={() => setChannel("wrist")}>Wrist swing</button>
           </div>
           <p>{channel === "ankle" ? family === "securevision" ? "The highlighted trajectory follows the ankle across five illustrated movement events. Its vertical position produces the ankle-height trace. This shows how a foot moves; detecting a fall or other safety event also requires temporal context and visibility checks." : "The highlighted trajectory follows the ankle across five illustrated gait events. Its vertical position produces the ankle-height trace. This can help explain when a foot rises; it does not measure stride length, diagnose gait or estimate fall risk." : "The highlighted trajectory follows the wrist across the same illustrated stride. Its horizontal position produces the wrist-swing trace. It shows how a joint changes position; a recording would also need camera-motion and visibility checks before interpretation."}</p>
-          <p className={styles.limitation}>Illustrative Demo · Pose estimates and segmentation from the displayed frames. {family === "securevision" ? "No identity or safety conclusion is generated here." : "No clinical, identity or safety conclusion is generated here."}</p>
+          <p className={styles.limitation}>Illustrative example · Pose estimates and segmentation from the displayed frames. {family === "securevision" ? "No identity or safety conclusion is generated here." : "No clinical, identity or safety conclusion is generated here."}</p>
         </section>
       )}
 

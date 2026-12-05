@@ -165,7 +165,7 @@ export const portfolioApplications: PortfolioApplication[] = [
       },
     ],
     scope:
-      "MotionSense is an engineering and research instrument. It is not a medical device, and its analytics have not been clinically validated. The current hardware build connects over wired Ethernet; wireless, battery operation and external pressure or joint sensors are not part of it.",
+      "MotionSense is built for engineering, research and movement-science work. It is not a medical device and its analytics are not clinically validated. The current hardware build connects over wired Ethernet.",
     highlights: [
       "100 Hz embedded acquisition",
       "Device-served live dashboard",
@@ -227,7 +227,7 @@ export const portfolioApplications: PortfolioApplication[] = [
       "Local records store with an audit log",
     ],
     scope:
-      "Clinical Studio supports professional assessment. It does not diagnose, score a condition or recommend treatment, and it is not a medical device. Joint angles are two-dimensional, measurements have not been validated in paediatric populations, and no paediatric reference norms are bundled. Clinical scales are entered by the clinician, never derived from video.",
+      "Clinical Studio supports professional assessment: diagnosis, treatment decisions and clinical scales stay with the clinician, and it is not a medical device. Joint angles are measured in the camera plane; paediatric validation and reference norms are outside the current release.",
     highlights: [
       "Pose estimation and joint angles",
       "Gait-cycle, cadence and asymmetry",
@@ -284,7 +284,7 @@ export const portfolioApplications: PortfolioApplication[] = [
       "Tamper-evident, hash-chained audit trail",
     ],
     scope:
-      "A similarity score is not an identity probability: different people can score highly. Results support a trained examiner's assessment and are never an identification or exclusion on their own. Use is limited to lawful, authorised casework under the deploying organisation's governance.",
+      "Similarity measures support a trained examiner's assessment. They are not identity probabilities and never identify or exclude a person on their own. For lawful, authorised casework under the deploying organisation's governance.",
     highlights: [
       "Silhouettes and gait energy images",
       "Deep gait embeddings",
@@ -335,7 +335,7 @@ export const portfolioApplications: PortfolioApplication[] = [
       "Gallery enrolment under pseudonyms",
     ],
     scope:
-      "Candidates are investigative leads for trained review, never identifications. The application does not make accept or reject decisions or exclude unknown persons, and it searches an enrolled gallery rather than video archives. Lawful authorisation, governance and human review are required.",
+      "Ranked candidates are investigative leads for trained review; every decision stays with the examiner. Searches run against an enrolled gallery under lawful authorisation and organisational governance.",
     highlights: [
       "Ranked gait candidates",
       "Pseudonymised gallery",
@@ -379,7 +379,7 @@ export const portfolioApplications: PortfolioApplication[] = [
     ],
     deployment: ["Web", "Android"],
     scope:
-      "GaitAI Care organises health information. It is not a medical device and does not diagnose, prescribe or recommend treatment.",
+      "GaitAI Care organises health information; diagnosis and treatment decisions remain with healthcare professionals. It is not a medical device.",
     highlights: [
       "Family health records",
       "Encrypted documents",

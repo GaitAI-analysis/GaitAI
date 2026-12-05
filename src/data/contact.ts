@@ -183,7 +183,7 @@ export const meetingTypes = [
     id: "30min",
     calLink: `${CAL_USERNAME}/30min`,
     minutes: 30,
-    title: "Product Demo & Technical Discussion",
+    title: "Product & Technical Consultation",
     description: "Discuss MobilityCare, SecureVision, MotionSense and Clinical Studio requirements, integration and deployment.",
   },
 ] as const;

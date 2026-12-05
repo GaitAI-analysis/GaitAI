@@ -91,19 +91,19 @@ export interface ModuleEvidence {
  */
 const PRODUCT_VALIDATION: Omit<EvidenceRow, "state"> = {
   id: "product-validation",
-  label: "Product-specific validation",
+  label: "Product validation and benchmarks",
   detail:
-    "No study in the published record evaluates this module's output for a particular intended use.",
+    "Validation and benchmark results are reported per module, population and intended use. None are published for this module yet; engineering verification of an implementation is reported separately.",
   sources: [{ label: "Published evidence inventory", href: "/research/evidence/", kind: "context" }],
-  applicability: "Validation must match the module, population and intended decision.",
-  limitation: "A product description or related research paper does not establish validated performance.",
+  applicability: "A benchmark needs a defined dataset, sample count, environment, hardware and evaluation method, matched to the intended decision.",
+  limitation: "Accuracy, sensitivity, specificity, latency and FPS are not inferred from a product description or a related paper.",
 };
 
 const CASE_STUDY: Omit<EvidenceRow, "state"> = {
   id: "case-study",
   label: "Deployment case studies",
   detail:
-    "No named deployment result or customer outcome is published.",
+    "Deployment outcomes are published only with the customer's authorisation; none are published yet.",
   sources: [{ label: "Trust Center", href: "/trust/", kind: "context" }],
   applicability: "Deployment evidence is assessed separately from research.",
   limitation: "Use-case journeys describe intended workflows, not customer results.",
@@ -220,22 +220,13 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       applicability: "An engineered application that runs this module's workflow.",
       limitation: "An implementation is engineering evidence, not clinical or operational validation.",
     },
-    {
-      id: "benchmark-validation",
-      label: "Benchmark validation",
-      state: "not-published",
-      detail: "Validation pending publication. No product benchmark numbers are supplied.",
-      sources: [{ label: "Research evidence inventory", href: "/research/evidence/", kind: "context" }],
-      applicability: "A benchmark needs a defined dataset, sample count, environment, hardware and evaluation method.",
-      limitation: "Accuracy, sensitivity, specificity, latency and FPS cannot be inferred from a product description.",
-    },
     { ...PRODUCT_VALIDATION, state: "not-published" },
     { ...CASE_STUDY, state: "not-published" },
     {
       id: "clinical-validation",
       label: "Product-specific clinical validation",
       state: "not-published",
-      detail: "No product-specific clinical validation study is published in this library.",
+      detail: "Clinical performance is established through intended-use studies; none are published for this module yet.",
       sources: [{ label: "Responsible use and intended context", href: "/legal/responsible-ai/", kind: "context" }],
       applicability: "Clinical applicability depends on the intended use; safety modules are not presented as clinical tools.",
       limitation: "No output replaces clinician judgement or establishes a diagnosis.",
@@ -244,7 +235,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
       id: "regulatory-status",
       label: "Regulatory clearance",
       state: "not-claimed",
-      detail: "No medical-device clearance, regulatory approval or compliance status is claimed.",
+      detail: "Medical-device clearance and regulatory approval are not claimed.",
       sources: [{ label: "What GaitAI does not claim", href: "/trust/#not-claimed", kind: "context" }],
       applicability: "Regulatory applicability depends on the intended use and deployment jurisdiction.",
       limitation: "Research publications, patents and engineering builds are not regulatory clearances.",

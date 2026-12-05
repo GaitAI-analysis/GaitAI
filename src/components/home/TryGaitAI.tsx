@@ -251,7 +251,7 @@ export function TryGaitAI() {
               </header>
 
               <div className={styles.entryActions}>
-                <Link href="/movement-lab?demo=mobility-walk#analyze" onClick={close}>Use demo walk <span aria-hidden="true">→</span></Link>
+                <Link href="/movement-lab?demo=mobility-walk#analyze" onClick={close}>Use sample walk <span aria-hidden="true">→</span></Link>
                 <Link href="/movement-lab?source=upload#analyze" onClick={close}>Upload walking video <span aria-hidden="true">→</span></Link>
                 <p>Or explore the illustrative pipeline below.</p>
               </div>

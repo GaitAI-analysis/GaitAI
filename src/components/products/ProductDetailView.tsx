@@ -329,7 +329,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   const sectionIndex = useCallback(
     (id: string) => {
       const position = navItems.findIndex((item) => item.id === id);
-      return position < 0 ? "" : String(position).padStart(2, "0");
+      return position < 0 ? "" : String(position + 1).padStart(2, "0");
     },
     [navItems]
   );

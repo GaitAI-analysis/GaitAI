@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutMission } from "@/components/sections/about/AboutMission";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "GaitAI's origin, the collaborations we're looking for, and the stage we're raising for. Human Movement Intelligence built on a peer-reviewed gait research record and a granted Indian patent.",
   alternates: { canonical: "/investors" },
+  ...socialCard({ title: "Investors & collaboration | GaitAI", description: "GaitAI's origin, the collaborations we're looking for, and the stage we're raising for. Human Movement Intelligence built on a peer-reviewed gait research record and a granted Indian patent.", path: "/investors/" }),
 };
 
 /**

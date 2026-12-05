@@ -4,7 +4,7 @@ import { secureProductDetails } from "@/data/product-details-secure";
 import { productDetailBySlug, productValueProp } from "@/data/product-details";
 import { productById } from "@/data/products";
 import { ProductDetailView } from "@/components/products/ProductDetailView";
-import { SITE_URL, SOCIAL_IMAGES, searchTitle, socialCard } from "@/lib/seo";
+import { SITE_URL, SOCIAL_IMAGES, fitDescription, fitTitle, searchTitle, socialCard } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -26,13 +26,15 @@ export function generateMetadata({
   }
   /* The headline ends a sentence on the page; in a <title> that full stop
      would land before " | GaitAI". */
-  const title = `${product.name} — ${searchTitle(productValueProp(product.id))}`;
+  /* The full value proposition when it fits a search result, else the family. */
+  const title = fitTitle(`${product.name} — ${searchTitle(productValueProp(product.id))}`, `${product.name} — SecureVision module`);
+  const description = fitDescription(detail.overview);
   const path = `/securevision/${detail.slug}/`;
   return {
     title,
-    description: detail.overview,
+    description,
     alternates: { canonical: path },
-    ...socialCard({ title, description: detail.overview, path, image: SOCIAL_IMAGES.securevision }),
+    ...socialCard({ title, description, path, image: SOCIAL_IMAGES.securevision }),
   };
 }
 

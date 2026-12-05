@@ -4,7 +4,7 @@ import { productDetails, productDetailBySlug, productValueProp } from "@/data/pr
 import { productById } from "@/data/products";
 import { ProductDetailView } from "@/components/products/ProductDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_URL, SOCIAL_IMAGES, searchTitle, socialCard } from "@/lib/seo";
+import { SITE_URL, SOCIAL_IMAGES, fitDescription, fitTitle, searchTitle, socialCard } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -22,13 +22,15 @@ export function generateMetadata({
   if (!detail || !product) return { title: "Product not found" };
   /* The headline ends a sentence on the page; in a <title> that full stop
      would land before " | GaitAI". */
-  const title = `${product.name} — ${searchTitle(productValueProp(product.id))}`;
+  /* The full value proposition when it fits a search result, else the family. */
+  const title = fitTitle(`${product.name} — ${searchTitle(productValueProp(product.id))}`, `${product.name} — MobilityCare module`);
+  const description = fitDescription(detail.overview);
   const path = `/mobilitycare/${detail.slug}/`;
   return {
     title,
-    description: detail.overview,
+    description,
     alternates: { canonical: path },
-    ...socialCard({ title, description: detail.overview, path, image: SOCIAL_IMAGES.mobilitycare }),
+    ...socialCard({ title, description, path, image: SOCIAL_IMAGES.mobilitycare }),
   };
 }
 

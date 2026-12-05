@@ -87,6 +87,39 @@ export function searchTitle(title: string): string {
   return title.replace(/[.。]\s*$/, "").trim();
 }
 
+/** Longest <title> before the layout's " | GaitAI" suffix (70 characters in all). */
+const TITLE_BUDGET = 70 - " | GaitAI".length;
+
+/**
+ * The first candidate that fits a search result's title budget. Candidates run
+ * from most to least descriptive; the last one is shortened at a word boundary
+ * if even it is too long, so a page never ships a title that search engines cut.
+ */
+export function fitTitle(...candidates: string[]): string {
+  for (const candidate of candidates) if (candidate.length <= TITLE_BUDGET) return candidate;
+  const last = candidates[candidates.length - 1] ?? "";
+  const cut = last.slice(0, TITLE_BUDGET - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,:;—–-]+$/, "")}…`;
+}
+
+/** A meta description within 300 characters, ended at a sentence where possible. */
+export function fitDescription(text: string, max = 300): string {
+  if (text.length <= max) return text;
+  const window = text.slice(0, max);
+  const stop = Math.max(window.lastIndexOf(". "), window.lastIndexOf("? "));
+  if (stop >= 80) return window.slice(0, stop + 1);
+  return `${window.slice(0, window.lastIndexOf(" ")).replace(/[\s,:;—–-]+$/, "")}…`;
+}
+
+/** The part of a headline before its first colon or question mark, kept with the "?". */
+export function headlineLead(title: string): string {
+  const q = title.indexOf("?");
+  const c = title.indexOf(":");
+  if (q > 0 && (c < 0 || q < c)) return title.slice(0, q + 1).trim();
+  if (c > 0) return title.slice(0, c).trim();
+  return title;
+}
+
 export function socialCard({
   title,
   description,

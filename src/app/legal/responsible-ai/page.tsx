@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import { IDENTITY_GUARDRAIL, DEFENCE_GUARDRAIL, INSURANCE_GUARDRAIL, CHILDREN_GUARDRAIL } from "@/data/responsible-use";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Responsible AI",
   description:
     "How GaitAI governs movement intelligence: privacy-aware capabilities by default, lawful authority for biometric and watchlist use, explainable outputs and no overclaiming.",
+  ...socialCard({ title: "Responsible AI | GaitAI", description: "How GaitAI governs movement intelligence: privacy-aware capabilities by default, lawful authority for biometric and watchlist use, explainable outputs and no overclaiming.", path: "/legal/responsible-ai/" }),
 };
 
 export default function ResponsibleAIPage() {

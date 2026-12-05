@@ -1455,8 +1455,7 @@ async function main() {
       url: "/trust",
       title: "Product development, engineering verification, research and deployment at GaitAI",
       category: "Trust",
-      summary:
-        "How GaitAI distinguishes developed products, commercial availability, internal engineering verification, published research and customer deployment.",
+      summary: `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications — ${portfolio.portfolioApplications.map((app) => app.name).join(", ")} — offered commercially through product enquiry. Internal engineering verification, published research and customer deployment are reported separately: product-specific validation and named deployments are not yet published, which does not mean the products have not been developed.`,
       content: block(
         para(
           "Product development",
@@ -1481,7 +1480,7 @@ async function main() {
           "Named customer deployments and product-specific clinical or benchmark validation results are published only when they are complete and authorised; none are published yet. The absence of a published product study means validation results are not yet public. It does not mean the product has not been developed.",
         ),
       ),
-      keywords: ["developed", "built", "real product", "working product", "is it real", "engineering verification", "tests", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
+      keywords: ["developed", "built", "built products", "developed products", "actually built", "real product", "working product", "is it real", "engineering verification", "tests", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
     },
     {
       url: "/",

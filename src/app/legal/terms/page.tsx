@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, mailto, CONTACT_FORM_HREF } from "@/data/contact";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Terms of use",
   description:
     "Terms covering use of the GaitAI website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.",
+  ...socialCard({ title: "Terms of use | GaitAI", description: "Terms covering use of the GaitAI website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.", path: "/legal/terms/" }),
 };
 
 /**

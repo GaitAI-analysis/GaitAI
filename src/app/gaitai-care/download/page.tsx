@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CareBrand } from "@/components/care/Care";
 import styles from "@/components/care/care.module.css";
+import { socialCard } from "@/lib/seo";
 import { gaitaiCare as care } from "@/data/gaitai-care";
 
-export const metadata: Metadata = { title: "GaitAI Care for Android — Early Access", description: "Android Early Access release information, download status, installation guidance and SHA-256 integrity details for GaitAI Care.", alternates: { canonical: care.download } };
+export const metadata: Metadata = { title: "GaitAI Care for Android — Early Access", description: "Android Early Access release information, download status, installation guidance and SHA-256 integrity details for GaitAI Care.", alternates: { canonical: care.download }, ...socialCard({ title: "GaitAI Care for Android — Early Access | GaitAI", description: "Android Early Access release information, download status, installation guidance and SHA-256 integrity details for GaitAI Care.", path: care.download }) };
 
 export default function CareDownloadPage() {
   const released = Boolean(care.release.apk);
@@ -15,7 +16,7 @@ export default function CareDownloadPage() {
       <div className={styles.downloadGrid}>
         <section className={styles.releaseCard} aria-labelledby="release-title">
           <h2 id="release-title">{released ? "Get GaitAI Care 1.0.0" : "Download not yet available"}</h2>
-          {released ? <p>Download the signed APK directly from gaitai.in. This release is distributed outside Google Play.</p> : <p>The signed build has passed local signature checks. Public download is on hold while its checksum is checked against the approved release report. You can use the web app in the meantime.</p>}
+          {released ? <p>Download the signed APK directly from gaitai.in. This release is distributed outside Google Play.</p> : <p>The signed build has passed local signature checks. Public download is on hold while its checksum is checked against the approved release report. Web access can be requested in the meantime.</p>}
           <div className={styles.actions}>{care.release.apk && <a href={care.release.apk} download className={styles.primary}>Download APK · 4.39 MiB</a>}<a className={released ? styles.secondary : styles.primary} href={care.access}>Request access <span aria-hidden="true">→</span></a></div>
           <dl><dt>Version</dt><dd>{care.release.version}</dd><dt>Release channel</dt><dd>Early Access</dd><dt>Requires</dt><dd>Android 7.0 or later</dd><dt>File size</dt><dd>4.39 MiB</dd><dt>Exact size</dt><dd>4,602,976 bytes</dd><dt>Package</dt><dd>in.gaitai.care</dd></dl>
           <p><strong>SHA-256 · {released ? "Published APK" : "Inspected local APK"}</strong></p><code className={styles.checksum}>{care.release.sha256}</code>

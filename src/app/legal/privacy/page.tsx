@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, mailto, CONTACT_FORM_HREF } from "@/data/contact";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "What this website collects and who processes it, and how GaitAI's products handle movement data — written from what the site actually does.",
+  ...socialCard({ title: "Privacy Policy | GaitAI", description: "What this website collects and who processes it, and how GaitAI's products handle movement data — written from what the site actually does.", path: "/legal/privacy/" }),
 };
 
 /**

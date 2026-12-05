@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   title: "Full evidence record — every paper mapped to every capability",
   description: `The complete evidence record behind GaitAI: ${papers.length} surfaced academic papers and granted Indian patent ${patent.patentNumber}, each mapped to the capabilities it informs and the product modules built on them, filterable by year and record type.`,
   alternates: { canonical: "/research/evidence" },
+  ...socialCard({ title: "Full evidence record — every paper mapped to every capability | GaitAI", description: `The complete evidence record behind GaitAI: ${papers.length} surfaced academic papers and granted Indian patent ${patent.patentNumber}, each mapped to the capabilities it informs and the product modules built on them, filterable by year and record type.`, path: "/research/evidence/" }),
 };
 
 /**

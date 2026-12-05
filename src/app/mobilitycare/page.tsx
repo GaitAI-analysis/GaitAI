@@ -28,7 +28,7 @@ import { SITE_URL, SOCIAL_IMAGES, organizationRef, socialCard } from "@/lib/seo"
 /* Named for the searches a physiotherapist, geriatrician or care-home lead
    actually makes — "AI gait analysis", "clinical mobility assessment",
    "fall-risk screening" — rather than the platform's own phrase. */
-const MOBILITY_TITLE = "MobilityCare — AI Gait Analysis & Clinical Mobility Assessment";
+const MOBILITY_TITLE = "MobilityCare — AI Gait Analysis & Mobility Assessment";
 const MOBILITY_DESCRIPTION = `Video-based AI gait analysis for physiotherapy and rehabilitation, elderly mobility monitoring and fall-risk screening, with clinician-ready reports — ${mobilityProducts.length} MobilityCare modules from GaitAI, no markers or gait lab required.`;
 
 export const metadata: Metadata = {

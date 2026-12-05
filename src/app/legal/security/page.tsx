@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notClaimed, privacyControls } from "@/data/trust";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Security & privacy controls",
   description:
     "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.",
+  ...socialCard({ title: "Security & privacy controls | GaitAI", description: "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.", path: "/legal/security/" }),
 };
 
 /**

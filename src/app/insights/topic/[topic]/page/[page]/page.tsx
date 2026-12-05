@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/seo";
 import Link from "next/link";
 import { PublicationBrowser } from "@/components/insights/PublicationBrowser";
 import { readPublicationStories } from "@/lib/publication-store";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: { params: { topic: string; pa
     title: `${topicLabel(params.topic)} — Page ${page}`,
     description: `${topicDescription(params.topic)} Page ${page}.`,
     alternates: { canonical: `/insights/topic/${params.topic}/page/${page}` },
+    ...socialCard({ title: `${topicLabel(params.topic)} — Page ${page} | GaitAI`, description: `${topicDescription(params.topic)} Page ${page}.`, path: `/insights/topic/${params.topic}/page/${page}/` }),
   };
 }
 

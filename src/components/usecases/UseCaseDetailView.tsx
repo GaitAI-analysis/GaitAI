@@ -71,7 +71,7 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
         { id: "outcome", label: "Expected outputs" },
         { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related use cases" },
-        { id: "pilot", label: "Enquiry" },
+        { id: "pilot", label: "Pilot" },
       ];
     }
     return [
@@ -82,7 +82,7 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
       { id: "deployment", label: "Deployment configuration" },
       { id: "privacy", label: "Privacy" },
       { id: "related", label: "Related use cases" },
-      { id: "pilot", label: "Enquiry" },
+      { id: "pilot", label: "Pilot" },
     ];
   }, [view]);
 
@@ -179,7 +179,7 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/#contact" className="btn-primary">
-              Discuss deployment
+              Request a pilot
               <ArrowRight className="h-4 w-4" />
             </Link>
             <button
@@ -457,12 +457,12 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
                     GaitAI · {base.industry}
                   </span>
                   <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-                    Discuss this deployment with GaitAI.
+                    Pilot this deployment with your team.
                   </h2>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Link href="/#contact" className="btn-primary">
-                    Discuss deployment
+                    Request a pilot
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link href="/use-cases/" className="btn-ghost">

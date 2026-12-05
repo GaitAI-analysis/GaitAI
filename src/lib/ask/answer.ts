@@ -65,33 +65,7 @@ export function cleanModelAnswer(raw: string): string {
      Real routes ("the /research/ page") are untouched. */
   text = dropSentencesWithUnknownPaths(text);
 
-  /* 6 · a refusal that the answer itself contradicts. The small model opens
-     yes/no questions with "The available GaitAI information does not
-     establish that. However, <a grounded answer>". The refusal is then false
-     and only the grounded part is kept. A refusal NOT followed by "However"
-     is a real refusal and stays; a repeated refusal collapses to one. */
-  text = dropContradictedRefusal(text);
-
   return text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-
-const REFUSAL = "The available GaitAI information does not establish (?:that|this|it)\\.";
-
-export function dropContradictedRefusal(text: string): string {
-  /* "X. X." — the same refusal twice — is one refusal. */
-  let out = text.replace(new RegExp(`^\\s*(${REFUSAL})(?:\\s+${REFUSAL})+`, "i"), "$1");
-  /* Only the product-existence case: the grounded part must itself assert
-     that GaitAI has built or developed something. A refusal about customers,
-     validation or figures followed by "However, …" is true and is kept. */
-  const contradicted = new RegExp(
-    `^\\s*${REFUSAL}\\s+(?:However,|But,?|That said,|The available GaitAI information does establish that)\\s*(?:the\\s+(?:GaitAI\\s+)?records?\\s+(?:documents?|states?|shows?)\\s+that\\s+)?(?=GaitAI\\s+has\\s+(?:built|developed)\\b)`,
-    "i",
-  );
-  if (contradicted.test(out)) {
-    out = out.replace(contradicted, "");
-    out = out.charAt(0).toUpperCase() + out.slice(1);
-  }
-  return out;
 }
 
 /**

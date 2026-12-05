@@ -1,4 +1,3 @@
-import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, mailto, CONTACT_FORM_HREF } from "@/data/contact";
@@ -8,7 +7,6 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "What this website collects and who processes it, and how GaitAI's products handle movement data — written from what the site actually does.",
-  ...socialCard({ title: "Privacy Policy | GaitAI", description: "What this website collects and who processes it, and how GaitAI's products handle movement data — written from what the site actually does.", path: "/legal/privacy/" }),
 };
 
 /**
@@ -80,7 +78,7 @@ export default function PrivacyPage() {
       <dl className="mt-6 border-t border-white/[0.08]">
         <div className="border-b border-white/[0.08] py-5">
           <dt className="text-sm font-semibold text-soft-white">
-            Product enquiries and contact requests
+            Demo and contact requests
           </dt>
           <dd className="mt-1.5 text-[13.5px] leading-relaxed text-soft-gray">
             The form asks for your area of interest, name, work email,

@@ -1,4 +1,3 @@
-import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import siteFacts from "@/data/generated/site-facts.json";
 import Link from "next/link";
@@ -30,7 +29,6 @@ export const metadata: Metadata = {
   title: "Research — The evidence behind GaitAI movement intelligence",
   description: `A traceable research foundation: ${papers.length} surfaced academic papers and granted Indian patent ${patent.patentNumber} across gait biometrics, pose-based movement analysis, privacy-aware gait data and edge intelligence — mapped to the capabilities and products each one informs.`,
   alternates: { canonical: "/research" },
-  ...socialCard({ title: "Research — The evidence behind GaitAI movement intelligence | GaitAI", description: `A traceable research foundation: ${papers.length} surfaced academic papers and granted Indian patent ${patent.patentNumber} across gait biometrics, pose-based movement analysis, privacy-aware gait data and edge intelligence — mapped to the capabilities and products each one informs.`, path: "/research/" }),
 };
 
 /**

@@ -74,7 +74,7 @@ export function VisitorIntent() {
             </h2>
           </div>
           <p className={styles.lead}>
-            Choose a starting point. The modules, lab, evidence and research
+            Choose a starting point. The modules, demo, evidence and research
             shown come from documented product relationships, not a fit score.
             Your choice is remembered only in this browser.
           </p>
@@ -142,7 +142,7 @@ export function VisitorIntent() {
 
             <dl className={styles.links}>
               <div>
-                <dt>Explore</dt>
+                <dt>Demo</dt>
                 <dd><Link href={selected.demo.href}>{selected.demo.label}</Link></dd>
               </div>
               <div>

@@ -14,14 +14,14 @@ import styles from "@/components/booking/booking.module.css";
  * booking backend here, and every Cal.com URL comes from `data/contact.ts`.
  */
 export const metadata: Metadata = {
-  title: "Schedule a Product Consultation · GaitAI",
+  title: "Book a Demo · GaitAI",
   description:
-    "Schedule a 15-minute introduction or a 30-minute product and technical consultation with GaitAI to discuss requirements, integration and deployment.",
+    "Book a 15-minute Quick Introduction or a 30-minute Product Demo & Technical Discussion with GaitAI Research Labs.",
   alternates: { canonical: "/book-demo/" },
   openGraph: { images: [SOCIAL_IMAGES.default],
-    title: "Schedule a Product Consultation · GaitAI",
+    title: "Book a Demo · GaitAI",
     description:
-      "Schedule a 15-minute introduction or a 30-minute product and technical consultation with GaitAI to discuss requirements, integration and deployment.",
+      "Book a 15-minute Quick Introduction or a 30-minute Product Demo & Technical Discussion with GaitAI Research Labs.",
     url: "/book-demo/",
   },
 };
@@ -40,9 +40,9 @@ export default function BookDemoPage() {
             <span className={styles.titleAccent}>Together</span>
           </h1>
           <p className={`mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${styles.lead}`}>
-            Talk to GaitAI about product requirements, integration,
-            deployment and commercial licensing — or about research
-            collaboration — at a time that suits you.
+            Connect with GaitAI Research Labs to explore our AI-powered
+            solutions, discuss research collaborations, or discover how
+            movement intelligence can support your organization.
           </p>
         </header>
 

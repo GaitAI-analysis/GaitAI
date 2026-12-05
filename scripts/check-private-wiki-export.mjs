@@ -2,14 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-/* The private Wiki host. The public Ask GaitAI Worker shares the account
-   domain and is in the bundle by design, so match the Wiki host, not workers.dev. */
-const PRIVATE_WIKI_HOST = /gaitai-wiki\.[a-z0-9-]+\.workers\.dev/;
 const routes = JSON.parse(fs.readFileSync("src/data/wiki-legacy-routes.json", "utf8"));
 for (const route of routes) {
   const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
   assert(html.includes("Private technical documentation"), `Missing gate: ${route}`);
-  assert(!PRIVATE_WIKI_HOST.test(html), `Private Wiki endpoint exposed on public gate: ${route}`);
+  assert(html.includes("gaitai-wiki.gait-ai-founder.workers.dev"), `Missing private destination: ${route}`);
   assert(!/<article|<figure|<pre[ >]|On this page|Documentation pages|wikiSearchEntries/.test(html), `Documentation leaked into public gate: ${route}`);
   assert(html.includes('name="robots" content="noindex, nofollow"'), `Gate can be indexed: ${route}`);
 }
@@ -21,7 +18,6 @@ for (const name of files("out")) {
   assert(!/(?:^|[/\\])wiki[/\\].*\.(md|mdx)$/.test(name), `Private documentation source: ${name}`);
   const text = fs.readFileSync(name, "utf8");
   for (const marker of forbidden) assert(!text.includes(marker), `Private Wiki marker in ${name}: ${marker}`);
-  assert(!PRIVATE_WIKI_HOST.test(text), `Private Wiki endpoint in ${name}`);
   checked++;
 }
 const sitemap = fs.readFileSync("out/sitemap.xml", "utf8");

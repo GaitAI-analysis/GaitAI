@@ -59,8 +59,7 @@ function Signal({
     <g>
       <path className={styles.gRule} d={`M${x} ${y} L${x + w} ${y}`} />
       {Array.from({ length: n }, (_, i) => {
-        /* n = 1 is a single centred tick; (i * w) / (n - 1) would be 0/0. */
-        const cx = n > 1 ? x + (i * w) / (n - 1) : x + w / 2;
+        const cx = x + (i * w) / (n - 1);
         const h = 1.6 + amp * Math.abs(Math.sin(i * 1.15));
         return (
           <path

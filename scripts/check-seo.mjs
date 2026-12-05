@@ -51,9 +51,6 @@ const NOINDEX_ALLOWED = [
   /^\/admin-controlpanel\//,
   /^\/insights\/wiki\//,
   /^\/insights\/unsubscribe\//,
-  /* Where the Android apps' "Manage on the web" link lands: a utility page,
-     not a search destination. */
-  /^\/account\/$/,
   /^\/insights\/series\//,
   /* Pagination pages beyond the last real one render "No older stories"
      with noindex — generated for the route table, pointed at by nothing. */

@@ -190,8 +190,8 @@ export const experiments: ExperimentRecord[] = [
     strap: "Human view / AI view of the same walk",
     body:
       "Switch between the body a person sees and the channels a model reads off it — landmarks, ground contact, joint trajectories and temporal traces. Both views draw the same stride data, so it is provably one walk read two ways.",
-    href: "/movement-lab/#analyze",
-    home: "In the Movement Intelligence Lab analyzer",
+    href: "/mobilitycare/#x-ray",
+    home: "Inside MobilityCare and SecureVision",
     basis: "illustrative",
   },
   {
@@ -215,6 +215,17 @@ export const experiments: ExperimentRecord[] = [
     href: "/movement-lab/#fusion",
     home: "Inside the Movement Intelligence Lab",
     basis: "real-relationships",
+  },
+  {
+    id: "time-machine",
+    kind: "route",
+    name: "Mobility Time Machine",
+    strap: "One walk is a snapshot. Five is a trajectory.",
+    body:
+      "Scrub five illustrative sessions and watch symmetry, cadence and movement variability change — including the interval where one signal stalls while another keeps moving, which is the whole reason a repeated record is read signal by signal.",
+    href: "/mobilitycare/#time-machine",
+    home: "Inside MobilityCare",
+    basis: "illustrative",
   },
 ];
 

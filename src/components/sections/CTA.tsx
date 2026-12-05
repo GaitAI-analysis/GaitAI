@@ -33,22 +33,8 @@ const interestGroups = [
     ],
   },
   {
-    label: "Applications",
-    options: [
-      "MotionSense embedded sensing",
-      "Clinical Studio — Pediatric",
-      "GaitCompare & ForensicSearch",
-      "GaitAI Care",
-    ],
-  },
-  {
-    label: "Commercial & Research",
-    options: [
-      "Commercial licensing",
-      "Integration & deployment",
-      "Research collaboration",
-      "Investment / partnership",
-    ],
+    label: "Research & Growth",
+    options: ["Research collaboration", "Investment / partnership"],
   },
 ];
 

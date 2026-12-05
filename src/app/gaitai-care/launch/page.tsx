@@ -74,11 +74,11 @@ const capabilities: Array<[string, string]> = [
 /* The announcement's own actions. "Download for Android" appears only when a
    verified public release exists (care.release.apk); until then the Android
    link is labelled for what it is — early access, with the release status
-   page behind it. Web access is arranged by request. */
+   page behind it. The web app opens in a new tab. */
 function LaunchActions() {
   return <div className={styles.actions}>
     <Link className={styles.primary} href={care.href}>Explore GaitAI Care <span aria-hidden="true">→</span></Link>
-    <a className={styles.secondary} href={care.access}>Request access <span aria-hidden="true">→</span></a>
+    <a className={styles.secondary} href={care.web} target="_blank" rel="noopener noreferrer">Try Web App <span aria-hidden="true">↗</span></a>
     {care.release.apk
       ? <Link className={styles.secondary} href={care.download}>Download for Android <span aria-hidden="true">↓</span></Link>
       : <Link className={styles.textLink} href={care.download}>Android early access <span aria-hidden="true">→</span></Link>}
@@ -116,7 +116,7 @@ export default function CareLaunchPage() {
 
         <h2 id="launch-platforms">Available on Web and Android</h2>
         <p>GaitAI Care has been developed for browser-based use and Android devices, using a shared backend so that account records remain consistent across supported platforms.</p>
-        <p>The web application is in service today, and access is arranged by <a href={care.access}>request to GaitAI</a>. The Android application is being introduced through an <strong>early-access release</strong>; it is not yet available as a public download, and its release status and installation guidance are published on the <Link href={care.download}>Android early-access page</Link>.</p>
+        <p>The web application is available today at <a href={care.web} target="_blank" rel="noopener noreferrer">care.gaitai.in</a>. The Android application is being introduced through an <strong>early-access release</strong>; it is not yet available as a public download, and its release status and installation guidance are published on the <Link href={care.download}>Android early-access page</Link>.</p>
 
         <h2 id="launch-privacy">Designed with privacy in mind</h2>
         <p>Personal medical information requires careful handling. GaitAI Care incorporates account verification, authenticated access, and protected record storage as part of its architecture.</p>
@@ -127,7 +127,7 @@ export default function CareLaunchPage() {
         <LaunchActions />
 
         <p className={styles.signoff}><strong>GaitAI Research Labs</strong><br /><em>Technology designed to make information more useful, accessible, and meaningful.</em><br />Official launch date: <time dateTime={care.launchDate}>13 October 2026</time><br />Published: <time dateTime={story.date}>13 October 2026</time> · Updated: <time dateTime={story.updated}>13 October 2026</time></p>
-        <div className={styles.legalLinks}><a href={care.privacy}>Product privacy notice</a><Link href={care.download}>Android early access</Link><Link href="/insights/archive/">Blog archive</Link></div>
+        <div className={styles.legalLinks}><a href={care.privacy}>Product privacy notice</a><Link href={care.download}>Android early access</Link><Link href={care.documentation}>Technical documentation</Link><Link href="/insights/archive/">Blog archive</Link></div>
       </article>
     </div>
   </div>;

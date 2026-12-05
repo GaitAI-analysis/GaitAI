@@ -1,19 +1,19 @@
-import Link from "next/link";
+"use client";
 
-/**
- * Former public Wiki addresses. The documentation now lives in a private,
- * sign-in-protected service that authorised team members reach directly; the
- * public site keeps these routes only so old links land on an explanation.
- * The private service's address is deliberately never written here.
- */
-export function WikiAccessGate({ path: _path }: { path: string }) {
+import { useEffect } from "react";
+
+const privateOrigin = "https://gaitai-wiki.gait-ai-founder.workers.dev";
+
+/** Public entry point only. Documentation and its search data live privately. */
+export function WikiAccessGate({ path }: { path: string }) {
+  const destination = `${privateOrigin}${path}`;
+  useEffect(() => {
+    window.location.replace(destination + window.location.search + window.location.hash);
+  }, [destination]);
   return <section aria-labelledby="private-wiki-heading" className="mx-auto min-h-[60vh] max-w-3xl px-6 py-24">
     <p className="text-sm font-medium uppercase tracking-widest text-soft-gray">GaitAI Wiki</p>
     <h1 id="private-wiki-heading" className="mt-4 text-3xl font-semibold text-soft-white">Private technical documentation</h1>
-    <p className="mt-5 text-base leading-relaxed text-soft-gray">GaitAI&rsquo;s technical documentation is available to authorised team members through their private access link. For product information, explore the product portfolio or contact GaitAI.</p>
-    <div className="mt-8 flex flex-wrap gap-3">
-      <Link href="/products/" className="btn-primary">Explore products</Link>
-      <Link href="/#contact" className="btn-ghost">Contact GaitAI</Link>
-    </div>
+    <p className="mt-5 text-base leading-relaxed text-soft-gray">The Wiki requires sign-in with the approved GitHub account.</p>
+    <a href={destination} className="mt-8 inline-flex min-h-12 items-center rounded-lg border border-current px-5 py-3 font-medium text-soft-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Open private Wiki</a>
   </section>;
 }

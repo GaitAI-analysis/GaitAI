@@ -68,7 +68,7 @@ export function InsightFeatureStory({ story, views }: { story: PublicationStory;
       <div className={`${journal.cardMedia} ${styles.featureMedia}`}>
         {film && (
           <div className="absolute inset-0 z-[6] grid content-center">
-            <InsightFilmPlayer film={film} playLabel="Play the flagship film" preload="none" />
+            <InsightFilmPlayer film={film} playLabel="Play the flagship demo" preload="none" />
           </div>
         )}
         {!film && artwork.kind === "concept" && (

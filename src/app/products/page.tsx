@@ -10,10 +10,6 @@ import { ProductAnalytics } from "@/components/analytics/ProductAnalytics";
 import { CoverageMatrix } from "@/components/analytics/CoverageMatrix";
 import { CareFeature } from "@/components/care/Care";
 import { ctas } from "@/data/content";
-import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
-import { CoreEngine } from "@/components/portfolio/CoreEngine";
-import { CommercialEnquiry } from "@/components/portfolio/CommercialEnquiry";
-import { applicationCount } from "@/data/portfolio";
 import {
   type GaitProduct,
   mobilityProducts,
@@ -22,8 +18,8 @@ import {
 } from "@/data/products";
 import { SOCIAL_IMAGES, socialCard } from "@/lib/seo";
 
-const PRODUCTS_TITLE = "Products — Movement Intelligence Modules & Applications";
-const PRODUCTS_DESCRIPTION = `GaitAI's ${productCount} MobilityCare and SecureVision modules, ${applicationCount} engineered applications — MotionSense, Clinical Studio, GaitCompare, ForensicSearch and GaitAI Care — and the shared GaitAI Core Engine.`;
+const PRODUCTS_TITLE = "Products — AI Gait Analysis, Video Analytics & Health Records";
+const PRODUCTS_DESCRIPTION = `Compare GaitAI's ${productCount} movement-intelligence modules — MobilityCare for clinical gait analysis and fall-risk screening, SecureVision for privacy-aware CCTV video analytics — and GaitAI Care for personal health records.`;
 
 export const metadata: Metadata = {
   title: PRODUCTS_TITLE,
@@ -94,7 +90,7 @@ export default function ProductsPage() {
                 signals to see the best-fit modules.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-soft-gray">Looking for personal or family health records? <Link href="/gaitai-care/" className="underline underline-offset-4">Explore GaitAI Care</Link>, our standalone health-record organiser.</p>
-              <p className="mt-2 text-sm leading-relaxed text-soft-gray">MobilityCare and SecureVision also run as native Android apps with on-device analysis: see the <Link href="/mobilitycare/#app" className="underline underline-offset-4">MobilityCare app</Link> and the <Link href="/securevision/#app" className="underline underline-offset-4">SecureVision app</Link>.</p>
+              <p className="mt-2 text-sm leading-relaxed text-soft-gray">MobilityCare and SecureVision also run as native Android apps, in internal testing today: see the <Link href="/mobilitycare/#app" className="underline underline-offset-4">MobilityCare app</Link> and the <Link href="/securevision/#app" className="underline underline-offset-4">SecureVision app</Link>.</p>
             </div>
 
             <HeroMotionField />
@@ -164,55 +160,35 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* APPLICATIONS — the engineered applications, then the shared engine */}
-      <section id="applications" className="section site-anchor-offset border-t border-white/[0.07]">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="Applications"
-            title={
-              <>
-                {applicationCount} engineered applications{" "}
-                <span className="text-gradient">across four product families.</span>
-              </>
-            }
-            description="Embedded and sensor intelligence, clinical and mobility intelligence, security and forensic intelligence, and personal and family healthcare. An application that implements a catalogue module is shown with that module and is not counted as an extra one."
-            align="left"
-          />
-          <PortfolioGrid />
-        </div>
-      </section>
-
-      <section id="core-engine" className="section site-anchor-offset border-t border-white/[0.07] bg-obsidian-300/25">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="GaitAI Core Engine"
-            title={
-              <>
-                One engine{" "}
-                <span className="text-gradient">behind every product.</span>
-              </>
-            }
-            description="The shared technology the GaitAI applications are built on. Each capability names the applications that run it; a capability that is part of the platform design rather than a running implementation is marked as platform architecture."
-            align="left"
-          />
-          <CoreEngine />
-        </div>
-      </section>
-
       {/* DEPLOYMENT / BUYER READINESS */}
       <DeployGaitAI />
 
-      {/* COMMERCIAL ENQUIRY */}
+      {/* CTA */}
       <section className="section">
         <div className="container-wide">
-          <CommercialEnquiry
-            product="GaitAI products"
-            eyebrow="Enterprise solutions"
-            title="Discuss your requirements with GaitAI."
-            text="Tell us about your environment, the outcomes you need and the systems GaitAI must integrate with. We will recommend the modules and applications that fit, and the deployment approach for your organisation."
-            backHref="/use-cases"
-            backLabel="Browse use cases"
-          />
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/8 bg-gradient-to-b from-white/[0.04] to-transparent p-10 sm:p-14">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-radial-cyan opacity-40 blur-3xl" />
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+              <div>
+                <span className="eyebrow">
+                  <span className="h-1 w-6 rounded-full bg-gradient-brand" />
+                  {ctas.pilot.label}
+                </span>
+                <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
+                  Not sure which products fit? We&apos;ll help you scope a pilot.
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/#contact" className="btn-primary">
+                  {ctas.demo.label}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/use-cases" className="btn-ghost">
+                  Browse use cases
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>

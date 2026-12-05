@@ -106,7 +106,7 @@ function finish(
   const sources = result.lowConfidence ? [] : selectSources(clean, result.docs);
   const suggestions = suggestFollowUps(result.docs, question);
   const cta = shouldOfferDemo(result.docs, turnIndex)
-    ? { label: "Product enquiry", href: demoHref() }
+    ? { label: "Request a demo", href: demoHref() }
     : undefined;
 
   return {

@@ -22,9 +22,8 @@ import { ProductHeroImage } from "@/components/products/ProductImagery";
 import { ProductEvidence } from "@/components/products/ProductEvidence";
 import { EvidenceStatus } from "@/components/analytics/EvidenceStatus";
 import { ContextLimitations } from "@/components/trust/ContextLimitations";
-import { CommercialEnquiry } from "@/components/portfolio/CommercialEnquiry";
-import { ApplicationOnModule } from "@/components/portfolio/ApplicationDetail";
-import { applicationForModule } from "@/data/portfolio";
+import { SampleOutputViewer } from "@/components/analytics/SampleOutputViewer";
+import { hasSampleOutput } from "@/data/sample-outputs";
 import { cn } from "@/lib/utils";
 import { trackInsightEvent } from "@/lib/insight-events";
 
@@ -256,18 +255,21 @@ export function ProductDetailView({ slug }: { slug: string }) {
   // basis" section; the rest render none rather than a vague gesture.
   const hasEvidence = evidenceForProduct(slug).length > 0;
 
-  /* The engineered application that implements this module, if any — the
-     ForensicSearch application, Clinical Studio for PediatricMotion. Shown
-     as a section of the module, never as an extra product. */
-  const application = applicationForModule(slug);
+  /**
+   * A sample output exists for eight of the modules. The rest render
+   * no viewer rather than an empty offer — and evidence-status.ts reads the
+   * same absence, so the "Interactive demo" row and this section can never
+   * disagree.
+   */
+  const hasSample = hasSampleOutput(slug);
 
   const navItems = useMemo<NavItem[]>(() => {
     if (!detail) return [];
     const evidenceItem: NavItem[] = hasEvidence
       ? [{ id: "evidence", label: "Research basis" }]
       : [];
-    const applicationItem: NavItem[] = application
-      ? [{ id: "application", label: "Application" }]
+    const sampleItem: NavItem[] = hasSample
+      ? [{ id: "sample", label: "Sample output" }]
       : [];
     /* Only the module that actually has configurations gets the section, so
        the other twenty-three pages are unchanged. */
@@ -281,19 +283,17 @@ export function ProductDetailView({ slug }: { slug: string }) {
         { id: "problem", label: "Problem" },
         { id: "solution", label: "What GaitAI does" },
         ...modesItem,
-        { id: "capabilities", label: "Capabilities" },
-        { id: "technology", label: "Technology" },
-        { id: "who", label: "Industry applications" },
+        { id: "who", label: "Who it's for" },
         { id: "outputs", label: "Outputs" },
         { id: "why", label: "Why it matters" },
         { id: "workflow", label: "Workflow" },
-        { id: "deployment", label: "Integration & deployment" },
-        ...applicationItem,
+        { id: "deployment", label: "Deployment" },
         ...evidenceItem,
         { id: "evidence-status", label: "Evidence status" },
+        ...sampleItem,
         { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related products" },
-        { id: "enquiry", label: "Enquiry" },
+        { id: "pilot", label: "Pilot" },
       ];
     }
     const items: NavItem[] = [
@@ -309,17 +309,17 @@ export function ProductDetailView({ slug }: { slug: string }) {
       items.push({ id: "longitudinal", label: "Longitudinal" });
     items.push(
       { id: "quality", label: "Quality checks" },
-      ...applicationItem,
       ...evidenceItem,
       { id: "evidence-status", label: "Evidence status" },
+      ...sampleItem,
       { id: "privacy", label: "Privacy" },
       { id: "integration", label: "Integration" },
       { id: "limitations", label: "Limitations" },
       { id: "related", label: "Related products" },
-      { id: "enquiry", label: "Enquiry" }
+      { id: "pilot", label: "Pilot" }
     );
     return items;
-  }, [detail, view, hasEvidence, application]);
+  }, [detail, view, hasEvidence, hasSample]);
 
   /**
    * Section numbers are derived from the contents order rather than hardcoded,
@@ -329,7 +329,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   const sectionIndex = useCallback(
     (id: string) => {
       const position = navItems.findIndex((item) => item.id === id);
-      return position < 0 ? "" : String(position + 1).padStart(2, "0");
+      return position < 0 ? "" : String(position).padStart(2, "0");
     },
     [navItems]
   );
@@ -455,8 +455,8 @@ export function ProductDetailView({ slug }: { slug: string }) {
               )}
 
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="#enquiry" className="btn-primary" onClick={() => trackInsightEvent("product_demo_clicked", { product: product.id, placement: "hero" })}>
-                  Product enquiry
+                <Link href="/#contact" className="btn-primary" onClick={() => trackInsightEvent("product_demo_clicked", { product: product.id, placement: "hero" })}>
+                  Request a pilot
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button
@@ -659,30 +659,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                   </SectionBlock>
                 )}
 
-                <SectionBlock
-                  id="capabilities"
-                  index={sectionIndex("capabilities")}
-                  title="Capabilities"
-                >
-                  <BulletList items={detail.tech.features} dot={a.dot} />
-                </SectionBlock>
-
-                <SectionBlock
-                  id="technology"
-                  index={sectionIndex("technology")}
-                  title="Underlying technology"
-                >
-                  <BulletList items={detail.tech.models} dot={a.dot} />
-                  <p className="mt-4 text-sm leading-relaxed text-soft-gray">
-                    Built on the shared{" "}
-                    <Link href="/products/#core-engine" className={cn("underline underline-offset-4", a.text)}>
-                      GaitAI Core Engine
-                    </Link>
-                    .
-                  </p>
-                </SectionBlock>
-
-                <SectionBlock id="who" index={sectionIndex("who")} title="Industry applications">
+                <SectionBlock id="who" index={sectionIndex("who")} title="Who uses it">
                   <BulletList items={detail.whoFor} dot={a.dot} />
                 </SectionBlock>
 
@@ -704,6 +681,30 @@ export function ProductDetailView({ slug }: { slug: string }) {
                       </span>
                     ))}
                   </div>
+                  <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {detail.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5"
+                      >
+                        <div
+                          className={cn(
+                            "font-display text-lg font-semibold",
+                            a.text
+                          )}
+                        >
+                          {m.value}
+                        </div>
+                        <div className="mt-1 text-[10.5px] leading-snug text-soft-mute">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[11px] text-soft-mute">
+                    Example report values — illustrative, not measured
+                    performance claims.
+                  </p>
                   <p className="mt-4 text-sm leading-relaxed text-soft-gray">
                     {detail.interpretation}
                   </p>
@@ -730,15 +731,9 @@ export function ProductDetailView({ slug }: { slug: string }) {
                 <SectionBlock
                   id="deployment"
                   index={sectionIndex("deployment")}
-                  title="Integration & deployment"
+                  title="Deployment"
                 >
                   <BulletList items={detail.deployment} dot={a.dot} />
-                  <h3 className="mt-6 text-xs font-semibold uppercase tracking-[0.15em] text-soft-white">
-                    Integration
-                  </h3>
-                  <div className="mt-3">
-                    <BulletList items={detail.tech.integration} dot={a.dot} />
-                  </div>
                 </SectionBlock>
               </>
             ) : (
@@ -848,18 +843,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
               </>
             )}
 
-            {/* Shared: the engineered application that implements this
-                module — present only where one exists. */}
-            {application && (
-              <SectionBlock
-                id="application"
-                index={sectionIndex("application")}
-                title={`Application · ${application.name}`}
-              >
-                <ApplicationOnModule app={application} />
-              </SectionBlock>
-            )}
-
             {/* Shared: research basis — only where published work backs the
                 capabilities this product is built on. */}
             {hasEvidence && (
@@ -883,6 +866,18 @@ export function ProductDetailView({ slug }: { slug: string }) {
             >
               <EvidenceStatus productId={slug} />
             </SectionBlock>
+
+            {/* Shared: the module's own output, with example values. Collapsed
+                by default; the viewer always renders its own label. */}
+            {hasSample && (
+              <SectionBlock
+                id="sample"
+                index={sectionIndex("sample")}
+                title="Sample output"
+              >
+                <SampleOutputViewer productId={slug} family={product.vertical} />
+              </SectionBlock>
+            )}
 
             {/* Shared: privacy */}
             <SectionBlock
@@ -1016,15 +1011,39 @@ export function ProductDetailView({ slug }: { slug: string }) {
           </section>
         </Reveal>
 
-        {/* ------------------------------ Commercial enquiry */}
+        {/* ------------------------------ CTA */}
         <Reveal>
-          <div className="mt-20">
-            <CommercialEnquiry
-              product={product.name}
-              backHref={family.path}
-              backLabel={`Back to ${family.label}`}
-            />
-          </div>
+          <section id="pilot" className="site-anchor-offset mt-20">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/8 bg-gradient-to-b from-white/[0.04] to-transparent p-10 sm:p-14">
+              <div
+                className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full opacity-40 blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(closest-side, rgba(79,209,255,0.22), transparent 70%)",
+                }}
+              />
+              <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+                <div>
+                  <span className="eyebrow">
+                    <span className="h-1 w-6 rounded-full bg-gradient-brand" />
+                    GaitAI · {product.short}
+                  </span>
+                  <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
+                    {detail.ctaLabel} with your team.
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/#contact" className="btn-primary" onClick={() => trackInsightEvent("product_demo_clicked", { product: product.id, placement: "pilot" })}>
+                    {detail.ctaLabel}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href={family.path} className="btn-ghost">
+                    Back to {family.label}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
         </Reveal>
       </div>
     </article>

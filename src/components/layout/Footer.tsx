@@ -1,7 +1,7 @@
 import siteFacts from "@/data/generated/site-facts.json";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
-import { Instagram, Linkedin, Mail, Youtube } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, Youtube } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { FooterGroup } from "./FooterGroup";
 import { ctas } from "@/data/content";
@@ -20,9 +20,6 @@ const footerLinks = [
     heading: "Products",
     items: [
       { label: "Product overview", href: "/products" },
-      { label: "MotionSense", href: "/products/motionsense/" },
-      { label: "Clinical Studio", href: "/products/clinical-studio/" },
-      { label: "GaitCompare", href: "/products/gaitcompare/" },
       { label: "GaitAI Care", href: "/gaitai-care/" },
       { label: "MobilityCare", href: "/mobilitycare" },
       { label: "SecureVision", href: "/securevision" },
@@ -51,15 +48,14 @@ const footerLinks = [
       { label: "Publications", href: "/publications" },
       { label: "Talks & presentations", href: "/research/talks" },
       { label: "Blog", href: "/insights" },
+      { label: "Wiki", href: "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki" },
       { label: "Responsible AI", href: "/legal/responsible-ai" },
     ],
   },
   {
     heading: "Engage",
     items: [
-      { label: ctas.demo.label, href: ctas.demo.href },
       { label: ctas.pilot.label, href: ctas.pilot.href },
-      { label: ctas.licensing.label, href: ctas.licensing.href },
       { label: "How deployment works", href: "/products#deploy" },
       { label: "Trust Center", href: "/trust" },
       { label: "Security & privacy controls", href: "/legal/security" },
@@ -130,6 +126,9 @@ const socials: Array<{
   /* The second feed, beside the first. lucide's `Instagram` is the plain
      rounded-square glyph, which sits at the same weight as its neighbours. */
   { icon: Instagram, href: socialProfiles.instagram, label: "GaitAI on Instagram" },
+  /* Was `github.com/gaitai` — a stranger's account. See the note on
+     `socialProfiles` for what it is now and why. */
+  { icon: Github, href: socialProfiles.github, label: "GaitAI on GitHub" },
 ];
 
 const legal = [
@@ -155,10 +154,11 @@ export function Footer() {
           <div>
             <Logo variant="wordmark" size="lg" className="footer-logo" />
             <p className="mt-4 hidden max-w-md text-sm leading-relaxed text-soft-mute sm:block">
-              GaitAI is intelligence in motion — a human movement intelligence
-              technology company bringing together AI, computer vision, gait
-              analytics and embedded sensing for healthcare, rehabilitation,
-              sports, forensic investigation, industrial safety and enterprise.
+              GaitAI is intelligence in motion — a Human Movement Intelligence
+              Platform that turns walking videos, wearable signals and crowd
+              movement into healthcare, sports, elderly-care and safety
+              insight. Informed by academic research in
+              gait and human movement.
             </p>
             {/* The same statement at footer length for a phone: what the
                 platform does and what it stands on, in two lines rather than

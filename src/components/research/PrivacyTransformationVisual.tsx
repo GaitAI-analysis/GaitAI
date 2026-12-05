@@ -6,7 +6,7 @@ import styles from "./labs.module.css";
 // The approved four-stage composition, with a signal from the actual source
 // sequence. No invented stride is inferred from a single photograph.
 const STAGES = [
-  { label: "CAPTURED FRAME", note: "RECORDED CLIP", view: "source" },
+  { label: "CAPTURED FRAME", note: "RECORDED DEMO", view: "source" },
   { label: "APPEARANCE REDUCED", note: "SEGMENTATION MASK", view: "mask" },
   { label: "POSE SKELETON", note: "ESTIMATED KEYPOINTS", view: "pose" },
   { label: "MOVEMENT SIGNAL", note: "SEQUENCE · ANKLE HEIGHT", view: null },

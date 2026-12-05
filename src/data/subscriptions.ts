@@ -20,7 +20,7 @@ export const SUBSCRIPTION_NOTE =
 /** Live collection switch, mirrored from the billing Worker. Flip only after the founder activates Razorpay live mode. */
 export const payments = {
   live: false,
-  statusLine: "In-app subscriptions are being enabled. Until payments open, you can install the app, create your account and see the subscription details inside it; analysis stays locked.",
+  statusLine: "Subscriptions coming soon. Until in-app payments open, you can install the app, create your account and see the subscription details inside it; analysis stays locked.",
 } as const;
 
 export const downloadHref = (product: ProductAppId) => `/${product}/download/`;

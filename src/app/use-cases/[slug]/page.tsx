@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { useCaseDetails, getUseCaseDetail } from "@/data/usecase-details";
 import { industryUseCases } from "@/data/products";
 import { UseCaseDetailView } from "@/components/usecases/UseCaseDetailView";
-import { SOCIAL_IMAGES, fitDescription, fitTitle, searchTitle, socialCard } from "@/lib/seo";
+import { SOCIAL_IMAGES, searchTitle, socialCard } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -25,16 +25,15 @@ export function generateMetadata({
      ends a sentence on the page, so its full stop is dropped from the
      <title>. */
   const family = detail.family === "mobilitycare" ? "MobilityCare" : "SecureVision";
-  const title = fitTitle(`${base.industry} — ${searchTitle(detail.valueProp)} · ${family}`, `${base.industry} — ${family} use case`);
-  const description = fitDescription(detail.overview);
+  const title = `${base.industry} — ${searchTitle(detail.valueProp)} · ${family}`;
   const path = `/use-cases/${detail.slug}/`;
   return {
     title,
-    description,
+    description: detail.overview,
     alternates: { canonical: path },
     ...socialCard({
       title: `${base.industry} — GaitAI ${family} deployment`,
-      description,
+      description: detail.overview,
       path,
       image: detail.family === "mobilitycare" ? SOCIAL_IMAGES.mobilitycare : SOCIAL_IMAGES.securevision,
     }),

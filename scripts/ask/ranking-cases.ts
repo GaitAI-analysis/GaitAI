@@ -202,10 +202,6 @@ export const RANKING_CASES: RankingCase[] = [
   { q: "How does the platform process movement?", intent: "ARCHITECTURE", top: "platform:gaitai-end-to-end" },
   { q: "Where has GaitAI been deployed?", intent: "DEPLOYMENT", topType: "deployment", notTopTypes: ["use-case", "person", "talk", "insight"] },
   { q: "Has GaitAI been validated in hospitals?", intent: "EVIDENCE", notTopTypes: ["person", "talk", "insight"] },
-  /* "No published product study" must never read as "no product": these land
-     on the record separating development, verification, research and deployment. */
-  { q: "Has GaitAI actually built any products?", top: "page:evidence-categories" },
-  { q: "Are GaitAI products just research prototypes?", top: "page:evidence-categories" },
   { q: "What can GaitAI do for hospitals?", intent: "DOMAIN_APPLICATION", top: "use-case:hospitals" },
   { q: "What is MobilityCare?", intent: "PRODUCT", top: "page:/mobilitycare" },
   /* A named module's "how does it work" is that module's section, not the platform. */

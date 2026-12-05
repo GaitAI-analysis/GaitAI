@@ -38,7 +38,7 @@ export type Crop = readonly [x0: number, y0: number, width: number];
 
 export const HERO_MOBILE = {
   /** The caption's one-line support, for a 2-3 second read on a phone. */
-  support: "Movement intelligence for healthcare, sports, forensic investigation and industrial safety.",
+  support: "One engine that reads human movement — for clinical care and safer public spaces.",
   /** Shown until the visitor has opened a scene once. */
   hint: "Tap a scene to explore",
   /** Scene tiles: 4:5, both themes. */
@@ -56,7 +56,7 @@ export const HERO_MOBILE = {
     dark: { x0: 1352, x1: 1642, y0: 230, shift: 40, mirror: true },
   },
   ctas: {
-    primary: { href: "/#contact", label: "Product enquiry" },
+    primary: { href: "/#contact", label: "Request a demo" },
     secondary: { href: "/products", label: "Explore products" },
   },
 } as const;

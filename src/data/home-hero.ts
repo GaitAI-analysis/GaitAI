@@ -243,10 +243,10 @@ export const HERO_SCENE = {
   narrowSrc: "/images/hero/home-hero-gaitai-1200.webp",
   width: 1672,
   height: 941,
-  title: "Intelligence in Motion.",
-  accent: "Technology Built for the Real World.",
+  title: "One movement intelligence platform.",
+  accent: "For health, safety and identity.",
   support:
-    "AI, computer vision, gait analytics and embedded sensing — movement intelligence for healthcare, sports, forensic investigation and industrial safety.",
+    "Turning human movement into meaningful insight — from clinical mobility to safer public spaces.",
   /**
    * DARK (2026-09-24): the founder's own night artwork, used as supplied
    * (`Downloads/7d3b8da5-79b7-4b98-975c-ddb25a864fa0.png`, 1759x894 — not
@@ -262,8 +262,8 @@ export const HERO_SCENE = {
     height: 894,
     eyebrow: "Human movement intelligence",
     support: [
-      "Artificial intelligence, computer vision, gait analytics and embedded sensing",
-      "for healthcare, rehabilitation, sports, forensic investigation, industrial safety and enterprise.",
+      "Turning human movement into meaningful insight",
+      "for healthier lives, safer communities and a more open world.",
     ],
   },
 } as const;

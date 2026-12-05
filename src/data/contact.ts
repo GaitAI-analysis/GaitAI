@@ -14,8 +14,7 @@
  * and the company provisioned three role mailboxes for the public:
  *
  *   contact@gaitai.in   general enquiries, and every policy/legal purpose below
- *   demo@gaitai.in      provisioned; no longer published (commercial
- *                       enquiries go to contact@, the official channel)
+ *   demo@gaitai.in      demo, pilot and commercial conversations
  *   support@gaitai.in   technical and customer support
  *
  * Earlier this file published a personal Gmail inbox because the domain had no
@@ -39,10 +38,7 @@
 
 /** General enquiries. The address Organization structured data publishes. */
 export const PUBLIC_CONTACT_EMAIL = "contact@gaitai.in";
-/**
- * Provisioned role mailbox, kept for reference only. Commercial enquiries are
- * published on contact@gaitai.in, the company's official channel.
- */
+/** Demo, pilot and commercial conversations. */
 export const DEMO_EMAIL = "demo@gaitai.in";
 /** Technical and customer support. */
 export const SUPPORT_EMAIL = "support@gaitai.in";
@@ -50,13 +46,13 @@ export const SUPPORT_EMAIL = "support@gaitai.in";
 export const contact = {
   /** General enquiries. */
   general: PUBLIC_CONTACT_EMAIL,
-  /** Product enquiries, deployment and commercial licensing. */
-  demo: PUBLIC_CONTACT_EMAIL,
+  /** Demo requests, pilots and commercial terms. */
+  demo: DEMO_EMAIL,
   /** Technical and customer support. */
   support: SUPPORT_EMAIL,
   /** Privacy questions and data-subject requests. */
   privacy: PUBLIC_CONTACT_EMAIL,
-  /** Terms, IP and the agreement that would govern a deployment. */
+  /** Terms, IP and the agreement that would govern a pilot. */
   legal: PUBLIC_CONTACT_EMAIL,
   /** Security disclosure and procurement review. */
   security: PUBLIC_CONTACT_EMAIL,
@@ -72,7 +68,7 @@ export const contact = {
  */
 export const mailSubjects = {
   general: "GaitAI Enquiry",
-  demo: "GaitAI Product Enquiry",
+  demo: "GaitAI Demo Request",
   support: "GaitAI Support Request",
 } as const;
 
@@ -83,7 +79,7 @@ export const mailSubjects = {
  */
 export const directEmails = [
   { key: "general", label: "Contact", address: PUBLIC_CONTACT_EMAIL, subject: mailSubjects.general },
-  { key: "demo", label: "Product Enquiry", address: PUBLIC_CONTACT_EMAIL, subject: mailSubjects.demo },
+  { key: "demo", label: "Book a Demo", address: DEMO_EMAIL, subject: mailSubjects.demo },
   { key: "support", label: "Support", address: SUPPORT_EMAIL, subject: mailSubjects.support },
 ] as const;
 
@@ -122,8 +118,7 @@ export const socialProfiles = {
      as official. A brand account, not a person's — see NEVER PUBLISH A
      PERSON'S MAILBOX above; the same rule applies to profiles. */
   instagram: "https://www.instagram.com/gait.analysis/",
-  /* The GitHub organisation is deliberately NOT published (2026-12-05): the
-     corporate site links no source repositories or code hosting. */
+  github: "https://github.com/GaitAI-analysis",
 } as const;
 
 /**
@@ -183,8 +178,8 @@ export const meetingTypes = [
     id: "30min",
     calLink: `${CAL_USERNAME}/30min`,
     minutes: 30,
-    title: "Product & Technical Consultation",
-    description: "Discuss MobilityCare, SecureVision, MotionSense and Clinical Studio requirements, integration and deployment.",
+    title: "Product Demo & Technical Discussion",
+    description: "Explore MobilityCare, SecureVision, Pose Analysis, technical capabilities, and potential collaborations.",
   },
 ] as const;
 

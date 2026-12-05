@@ -155,7 +155,7 @@ export default function MovementLabPage() {
               <p className={`${styles.note} mt-2`}>
                 The browser analyzer runs a pose model on the clip you choose
                 and reports measured landmark and motion signals. The guided
-                walkthroughs use example values and carry an Illustrative example
+                walkthroughs use example values and carry an Illustrative Demo
                 label. Neither provides a clinical assessment or demonstrates
                 validation of a GaitAI product.
               </p>
@@ -197,7 +197,7 @@ export default function MovementLabPage() {
             <span className="text-gradient">clip apart.</span>
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-soft-gray">
-            Start with the prepared sample, bring your own video, or record a
+            Start with the prepared demo, bring your own video, or record a
             short walk — a real pose model runs on it in your browser, finding
             33 body landmarks per sampled instant, joint trajectories, the
             body&apos;s path through the frame, and the temporal channels that

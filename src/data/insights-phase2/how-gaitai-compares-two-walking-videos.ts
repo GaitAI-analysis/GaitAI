@@ -111,7 +111,7 @@ export const howGaitaiComparesTwoWalkingVideos: InsightArticle = {
   closing: [
     { type: "p", text: "The [technical walkthrough](/insights/inside-a-gait-comparison-what-the-footage-can-support/) shows how the two walks are aligned and how a series of outlines becomes a gait energy image." },
   ],
-  cta: { label: "Product Enquiry", href: CONTACT_FORM_HREF },
+  cta: { label: "Request a Demo", href: CONTACT_FORM_HREF },
   related: [
     "inside-a-gait-comparison-what-the-footage-can-support",
     "what-can-a-walk-reveal",

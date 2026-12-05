@@ -31,7 +31,7 @@ export function AndroidDownload({ product }: { product: ProductAppId }) {
           <span aria-current="page">Download</span>
         </nav>
         <header className={styles.downloadHero}>
-          <span className={styles.badge}>ANDROID · {released ? `VERSION ${r.version}` : "AVAILABLE ON REQUEST"}</span>
+          <span className={styles.badge}>ANDROID · {released ? `VERSION ${r.version}` : "RELEASE PENDING"}</span>
           <h1>
             {short} for Android.
             <br />
@@ -41,7 +41,7 @@ export function AndroidDownload({ product }: { product: ProductAppId }) {
         </header>
         <div className={styles.downloadGrid}>
           <section className={`${styles.releaseCard} ${dl.card}`} aria-labelledby={`${product}-release-title`}>
-            <h2 id={`${product}-release-title`}>{released ? app.name : `${app.name} · available on request`}</h2>
+            <h2 id={`${product}-release-title`}>{released ? app.name : "Download not yet available"}</h2>
             <p className={dl.lede}>{released ? "Free download, directly from GaitAI." : r.detail}</p>
             <div className={dl.cta}>
               {r.publicApk ? (
@@ -77,11 +77,10 @@ export function AndroidDownload({ product }: { product: ProductAppId }) {
                 Signed GaitAI release
               </p>
             ) : null}
-            {released && r.sha256 ? <VerifyDownload sha256={r.sha256} packageId={app.package} product={product} /> : null}
+            {r.sha256 ? <VerifyDownload sha256={r.sha256} packageId={app.package} product={product} /> : null}
           </section>
           <section className={styles.instructions} aria-labelledby={`${product}-install-title`}>
-            <h2 id={`${product}-install-title`}>{released ? "Installing" : "Requesting access"}</h2>
-            {released ? (
+            <h2 id={`${product}-install-title`}>Installing</h2>
             <ol>
               <li>Download the APK from this page on your Android device. Keep Android and your browser up to date.</li>
               <li>Check that the version and size match the ones shown here. To go further, open Verify download and compare the checksum.</li>
@@ -89,14 +88,7 @@ export function AndroidDownload({ product }: { product: ProductAppId }) {
               <li>Keep Play Protect enabled. If Android reports that the app is unsafe or blocks installation, stop and contact support; do not bypass the warning.</li>
               <li>Open the app and create your GaitAI account or sign in. Subscription details are shown inside the app.</li>
             </ol>
-            ) : (
-            <ol>
-              <li>Send a product enquiry with your organisation, intended use and number of devices.</li>
-              <li>GaitAI confirms licensing and deployment terms for your organisation.</li>
-              <li>You receive the signed release and installation guidance directly from GaitAI.</li>
-            </ol>
-            )}
-            {released && !payments.live ? <p className={styles.small}>{payments.statusLine}</p> : null}
+            {!payments.live ? <p className={styles.small}>{payments.statusLine}</p> : null}
             <div className={styles.legalLinks}>
               <Link href={app.productHref}>About {short}</Link>
               <Link href="/legal/privacy/">Privacy policy</Link>

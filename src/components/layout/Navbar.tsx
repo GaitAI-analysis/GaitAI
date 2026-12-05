@@ -565,7 +565,7 @@ export function Navbar() {
                 onClick={goToContact}
                 className="site-header__demo inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/5 px-3.5 py-2 text-[13px] font-medium text-soft-white ring-1 ring-white/10 transition-all hover:bg-white/10 hover:ring-white/20 sm:px-4 sm:text-sm"
               >
-                Product Enquiry
+                Request a Demo
                 <ArrowUpRight className="hidden h-3.5 w-3.5 sm:block" />
               </Link>
               {/* The one control that has to be reachable one-handed: 36px on
@@ -792,7 +792,7 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="mnav__demo"
                 >
-                  Product Enquiry
+                  Request a Demo
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>

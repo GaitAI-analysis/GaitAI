@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./trust.module.css";
 
 /**
- * One of the Trust Center's sections.
+ * One of the Trust Center's four pillars.
  *
  * A pillar is a claim plus its evidence rows plus where to verify it — never
  * a claim on its own. Every row's value is passed in from derived data or from
@@ -13,14 +13,12 @@ import styles from "./trust.module.css";
  * for a page whose whole point is not overstating.
  */
 export function TrustPillar({
-  id,
   index,
   title,
   lead,
   rows,
   links,
 }: {
-  id?: string;
   index: string;
   title: string;
   lead: string;
@@ -28,7 +26,7 @@ export function TrustPillar({
   links?: { href: string; label: string }[];
 }) {
   return (
-    <article id={id} className={`site-anchor-offset ${styles.pillar}`}>
+    <article className={styles.pillar}>
       <header className={styles.pillarHead}>
         <span aria-hidden="true" className={styles.pillarIndex}>
           {index}

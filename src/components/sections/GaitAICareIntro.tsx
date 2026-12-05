@@ -24,8 +24,6 @@ import {
  */
 
 const CARE_URL = "https://care.gaitai.in";
-/** Access requests go to GaitAI; the corporate site does not link the running application. */
-const CARE_ACCESS = "mailto:contact@gaitai.in?subject=GaitAI%20Care%20%C2%B7%20Access%20request";
 
 /**
  * Flip to true only after care.gaitai.in is deployed, verified and the owner has
@@ -64,13 +62,11 @@ const privacy = [
   "Export or delete any time",
 ];
 
-/* The record types GaitAI Care keeps — what each one holds, not example
-   entries with invented values. */
 const illustrative = [
-  { icon: FileText, kind: "Lab results", title: "Tracked as a series", meta: "Extracted from the original report, confirmed by you" },
-  { icon: Pill, kind: "Medicines", title: "Courses and doses given", meta: "With in-app and phone reminders" },
-  { icon: BedDouble, kind: "Hospital visits", title: "Admissions and discharges", meta: "Documents attached to the visit" },
-  { icon: Syringe, kind: "Vaccinations", title: "Against reference schedules", meta: "Due doses surfaced on the timeline" },
+  { icon: FileText, kind: "Lab report", title: "Complete blood count", meta: "Reviewed · 3 values on the trend" },
+  { icon: Pill, kind: "Medicine course", title: "Antibiotic, 5 days", meta: "Prescribed · 5 of 5 doses recorded" },
+  { icon: BedDouble, kind: "Hospital stay", title: "Admission and discharge", meta: "Discharge summary attached" },
+  { icon: Syringe, kind: "Vaccination", title: "Booster dose", meta: "Given · next dose reminder set" },
 ];
 
 export function GaitAICareIntro() {
@@ -148,11 +144,13 @@ export function GaitAICareIntro() {
               {CARE_IS_LIVE ? (
                 <>
                   <a
-                    href={CARE_ACCESS}
+                    href={CARE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     /* GaitAI Care brand: navy on paper, gold at night; never the site's electric-blue primary. */
                     className="inline-flex items-center gap-2 rounded-full bg-[#0b1739] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#16264f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 dark:bg-[#c9a44c] dark:text-[#0b1739] dark:hover:bg-[#d8b765]"
                   >
-                    Request access
+                    Access GaitAI Care
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>
                   <a
@@ -192,7 +190,7 @@ export function GaitAICareIntro() {
                   </div>
                 </div>
                 <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-soft-mute">
-                  Record types
+                  Illustrative
                 </span>
               </div>
 

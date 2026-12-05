@@ -26,9 +26,9 @@ try {
     await page.evaluate(() => document.fonts.ready);
     check(await page.evaluate(theme => document.documentElement.classList.contains(theme), theme), `${label}: theme applied`);
     const buttons = page.locator('main').getByRole('link');
-    const web = buttons.filter({ hasText: /^Request access/ }).first();
+    const web = buttons.filter({ hasText: /^Try Web App/ }).first();
     const android = buttons.filter({ hasText: /^Download for Android/ }).first();
-    for (const [link, name, href] of [[web, 'access', 'mailto:contact@gaitai.in?subject=GaitAI%20Care%20%C2%B7%20Access%20request'], [android, 'android', '/gaitai-care/download/']]) {
+    for (const [link, name, href] of [[web, 'web', 'https://care.gaitai.in/'], [android, 'android', '/gaitai-care/download/']]) {
       const box = await link.boundingBox();
       check(box && box.y >= 0 && box.y + box.height <= height && box.x >= 0 && box.x + box.width <= width, `${label}: ${name} CTA above fold`);
       check(await link.getAttribute('href') === href, `${label}: ${name} CTA destination`);

@@ -26,7 +26,7 @@ export function DeployGaitAI() {
           eyebrow="Deploy GaitAI"
           title={
             <>
-              From environment to deployment,{" "}
+              From environment to pilot,{" "}
               <span className="text-gradient">in five steps.</span>
             </>
           }

@@ -120,7 +120,7 @@ export const insideAGaitComparison: InsightArticle = {
   closing: [
     { type: "p", text: "For the short version, watch [How GaitAI Compares Two Walking Videos](/insights/how-gaitai-compares-two-walking-videos/). The [ForensicSearch overview](/securevision/forensicsearch/) describes the broader footage review workflow." },
   ],
-  cta: { label: "Product Enquiry", href: CONTACT_FORM_HREF },
+  cta: { label: "Request a Demo", href: CONTACT_FORM_HREF },
   related: [
     "how-gaitai-compares-two-walking-videos",
     "what-can-a-walk-reveal",

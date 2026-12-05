@@ -1,4 +1,3 @@
-import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutMission } from "@/components/sections/about/AboutMission";
@@ -7,14 +6,12 @@ import { Investors } from "@/components/sections/about/Investors";
 import { productCount } from "@/data/products";
 import { papers } from "@/data/publications";
 import { ctas } from "@/data/content";
-import { applicationCount } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Investors & collaboration",
   description:
     "GaitAI's origin, the collaborations we're looking for, and the stage we're raising for. Human Movement Intelligence built on a peer-reviewed gait research record and a granted Indian patent.",
   alternates: { canonical: "/investors" },
-  ...socialCard({ title: "Investors & collaboration | GaitAI", description: "GaitAI's origin, the collaborations we're looking for, and the stage we're raising for. Human Movement Intelligence built on a peer-reviewed gait research record and a granted Indian patent.", path: "/investors/" }),
 };
 
 /**
@@ -43,16 +40,14 @@ export default function InvestorsPage() {
               Investors &amp; collaboration
             </span>
             <h1 className="mt-6 font-display text-display-2xl text-balance text-soft-white">
-              Research-founded.{" "}
-              <span className="text-gradient">Product-engineered.</span>
+              A research vision becoming a{" "}
+              <span className="text-gradient">movement platform.</span>
             </h1>
             <p className="mt-6 text-base leading-relaxed text-soft-gray sm:text-lg">
               GaitAI draws on academic research into what walking reveals
               about health, identity and safety. That work — {papers.length}{" "}
-              surfaced academic papers and a granted Indian patent — underpins
-              {" "}{productCount} product modules across two families,{" "}
-              {applicationCount} engineered applications and the shared GaitAI
-              Core Engine.
+              surfaced academic papers and a granted Indian patent — now underpins
+              two verticals and {productCount} product modules.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link href="/research" className="btn-primary">

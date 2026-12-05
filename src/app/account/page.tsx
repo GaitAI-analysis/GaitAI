@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/account/" },
-  /* A landing page for the apps' "Manage on the web" link, not a search destination. */
-  robots: { index: false, follow: true },
   ...socialCard({ title: TITLE, description: DESCRIPTION, path: "/account/", image: SOCIAL_IMAGES.default }),
 };
 

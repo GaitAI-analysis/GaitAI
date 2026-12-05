@@ -3,7 +3,7 @@ import { assetPath } from "@/lib/paths";
 
 export const sequenceFrames = sequence.frames;
 export const SEQUENCE_PROVENANCE = sequence.provenance;
-export const SEQUENCE_CAPTION = "Recorded walking sequence · SHVETS production / Pexels. Pose and segmentation are extracted from these same frames; phase labels are illustrative. No clinical or safety conclusion, product endorsement or validation result is shown.";
+export const SEQUENCE_CAPTION = "Recorded demo sequence · SHVETS production / Pexels. Pose and segmentation are extracted from these same frames; phase labels are illustrative. No clinical or safety conclusion, product endorsement or validation result is shown.";
 export const POSE_CONNECTIONS = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[29,31],[28,30],[30,32]] as const;
 const JOINTS = [0,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
 

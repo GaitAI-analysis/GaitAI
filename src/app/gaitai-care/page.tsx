@@ -9,7 +9,7 @@ import { SITE_URL, SOCIAL_IMAGES, organizationRef, socialCard } from "@/lib/seo"
 /* Named for what people search for — "personal health record app",
    "family medical records" — with the product name first, because the
    product is new and the category is not. */
-const CARE_TITLE = "GaitAI Care — Personal & Family Health Record App";
+const CARE_TITLE = "GaitAI Care — Personal Health Record App for You and Your Family";
 const CARE_DESCRIPTION =
   "Organise family medical records in one private place: medical reports, prescriptions, medication and vaccination history, illness timelines and daily care notes. Web app and Android Early Access.";
 
@@ -38,6 +38,7 @@ const CARE_JSON_LD = {
   operatingSystem: "Web, Android 7.0 or later",
   softwareVersion: care.release.version,
   releaseNotes: `${SITE_URL}${care.download}`,
+  installUrl: care.web,
   screenshot: `${SITE_URL}${SOCIAL_IMAGES.care.url}`,
   featureList: [
     "Separate profiles for family members and people in your care",
@@ -136,7 +137,7 @@ export default function GaitAICarePage() {
         <details><summary>Can I manage records for my family?</summary><p>Yes. Create separate profiles for people whose health information you are authorised to manage, including children or parents. A child does not need a separate account.</p></details>
         <details><summary>Do the web and Android apps share my records?</summary><p>Yes. They use the same account and service. Internet access is needed to access server records. The Android build is labelled Early Access while physical-device testing remains pending.</p></details>
         <details><summary>What happens when I create an account?</summary><p>Read the product privacy notice, enter your email and password, and confirm your email address using the verification link. Records stay locked until verification. The hosting service may take a short while to wake up.</p></details>
-        <details><summary>Where can I read about how it works?</summary><p>Technical documentation covering the web app, Android client, authentication, storage, extraction and release evidence is available to customers and partners on request through a <Link href="/#contact">product enquiry</Link>.</p></details>
+        <details><summary>Where can I read about how it works?</summary><p>The <Link href={care.documentation}>Technical Documentation</Link> explains the web app, Android client, authentication, storage, extraction and release evidence.</p></details>
       </div>
     </section>
     <section className={styles.closing}><div className={styles.container}><div><p className={styles.eyebrow}>YOUR NEXT CHAPTER</p><h2>A little more organised.<br />A little better prepared.</h2><p>Start bringing your health history together.</p></div><CareActions /></div></section>

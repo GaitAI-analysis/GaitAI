@@ -67,6 +67,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Operator timeline and alert routing",
       "PrivacyGuard controls apply platform-wide",
     ],
+    metrics: [
+      { value: "Movement-first", label: "Detection basis" },
+      { value: "5", label: "Event types (example config)" },
+      { value: "Per-zone", label: "Rule configuration" },
+      { value: "Timeline", label: "Evidence format" },
+    ],
     interpretation:
       "Alerts are indicators for a trained operator to review — an anomaly is a deviation from configured movement norms, not an accusation. Escalation remains a human decision.",
     tech: {
@@ -174,6 +180,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Live operations dashboard",
       "Aggregate-only analytics by default",
       "EventShield extends this for high-density events",
+    ],
+    metrics: [
+      { value: "Aggregate", label: "Analytics level" },
+      { value: "Per-zone", label: "Density scoring" },
+      { value: "Live", label: "Ops dashboard" },
+      { value: "Heatmap", label: "Spatial view" },
     ],
     interpretation:
       "Outputs describe crowd state — where density is building, where flow is stalling — so operational decisions (opening gates, redirecting queues) are grounded in current movement rather than guesswork.",
@@ -284,6 +296,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Evacuation-mode summaries for drills and incidents",
       "PrivacyGuard controls for worker privacy",
     ],
+    metrics: [
+      { value: "Per-zone", label: "Safety rules" },
+      { value: "Continuous", label: "Intended monitoring mode" },
+      { value: "Drill-ready", label: "Evacuation summaries" },
+      { value: "Dashboard", label: "EHS reporting" },
+    ],
     interpretation:
       "Alerts are prompts for a safety response — a fall-like event needs a human check, a restricted-zone entry needs follow-up. The dashboard also gives EHS teams recurring-risk visibility by zone.",
     tech: {
@@ -390,6 +408,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Audit-log export for compliance review",
       "Applies across all SecureVision products",
     ],
+    metrics: [
+      { value: "Pipeline-level", label: "Where controls apply" },
+      { value: "Role-based", label: "Access model" },
+      { value: "Logged", label: "Every access" },
+      { value: "Configurable", label: "Retention" },
+    ],
     interpretation:
       "PrivacyGuard is described accurately as privacy-aware, privacy-first architecture — it minimises identifiable data and governs access. It is not a claim of guaranteed anonymity.",
     tech: {
@@ -493,6 +517,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Campus-wide operator timeline",
       "AccessMotion adds entry-consistency signals at controlled doors",
     ],
+    metrics: [
+      { value: "Multi-building", label: "Coverage model" },
+      { value: "Schedule-aware", label: "After-hours rules" },
+      { value: "Timeline", label: "Operator view" },
+      { value: "Privacy-first", label: "Processing mode" },
+    ],
     interpretation:
       "Events are review prompts for campus security. A quiet timeline is the normal state; deviations — an after-hours movement, a fall-like event — are what the team actually needs to see.",
     tech: {
@@ -595,6 +625,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Case-scoped footage handling and retention",
       "Query audit logs per case",
       "Respects lawful purpose, access control and retention policy",
+    ],
+    metrics: [
+      { value: "Case-scoped", label: "Access model" },
+      { value: "Multi-camera", label: "Trail reconstruction" },
+      { value: "Ranked", label: "Candidate review" },
+      { value: "Audited", label: "Every query" },
     ],
     interpretation:
       "Results are candidates for human confirmation — the system narrows where to look; the investigator decides what was found. All use sits inside the organisation's lawful-purpose and retention policies.",
@@ -701,6 +737,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Every match logged for audit",
       "Runs under PrivacyGuard policy gates",
     ],
+    metrics: [
+      { value: "Confidence-scored", label: "Match model" },
+      { value: "Human-confirmed", label: "Final decision" },
+      { value: "Case-scoped", label: "Authorization" },
+      { value: "Audited", label: "Match history" },
+    ],
     interpretation:
       "Results are confidence-based candidate matching, not infallible identity proof. A trail is a hypothesis for an investigator to verify against other evidence.",
     tech: {
@@ -805,6 +847,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Site-configured confidence thresholds",
       "Positioned as an additional factor, not sole authentication",
     ],
+    metrics: [
+      { value: "Second factor", label: "Security role" },
+      { value: "Passive", label: "User friction" },
+      { value: "Consent-based", label: "Enrolment" },
+      { value: "Audited", label: "Every decision" },
+    ],
     interpretation:
       "A low consistency score is a prompt for secondary verification — not a denial by itself. Policy decides what happens at each confidence band; AccessMotion supplies the signal.",
     tech: {
@@ -907,6 +955,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Event-day operations dashboard",
       "Aggregate-only crowd analytics",
       "Post-event review reports",
+    ],
+    metrics: [
+      { value: "Per-gate", label: "Flow tracking" },
+      { value: "Capacity-aware", label: "Density risk" },
+      { value: "Live", label: "Ops indicators" },
+      { value: "Post-event", label: "Review reports" },
     ],
     interpretation:
       "Indicators describe crowd state relative to the venue plan. Operations teams read them alongside radio traffic and stewarding reports — the dashboard informs the decision, people make it.",
@@ -1012,6 +1066,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Aggregate heatmaps for layout planning",
       "PrivacyGuard controls throughout",
     ],
+    metrics: [
+      { value: "Per-zone", label: "Floor configuration" },
+      { value: "Queue-level", label: "Wait analytics" },
+      { value: "Aggregate", label: "Heatmaps" },
+      { value: "Chain-wide", label: "Dashboards" },
+    ],
     interpretation:
       "Operational reads: a queue alert means open a till; a loitering event means send a colleague to assist or check; heatmaps show where the floor actually works. Movement events are prompts, not accusations.",
     tech: {
@@ -1115,6 +1175,12 @@ const secureDetailRecords: ProductDetail[] = [
       "List governance: scoped entries, review cycles, removal process",
       "Mandatory human adjudication of candidates",
       "Audit trail available for oversight bodies",
+    ],
+    metrics: [
+      { value: "Lawful-basis", label: "Deployment gate" },
+      { value: "Candidate-only", label: "Output type" },
+      { value: "Human review", label: "Mandatory step" },
+      { value: "Auditable", label: "Oversight trail" },
     ],
     interpretation:
       "A match is a confidence-scored candidate for adjudication — never an automatic identification or action trigger. Responsible deployment: this product is not offered for monitoring the general public, and outputs must not be treated as unrestricted identification.",
@@ -1229,6 +1295,12 @@ const secureDetailRecords: ProductDetail[] = [
       "Consent-based enrolment wherever an access signal is used",
       "Human review before any indicator becomes an action",
       "Not designed for autonomous targeting or lethal decision-making",
+    ],
+    metrics: [
+      { value: "Movement-first", label: "Detection basis" },
+      { value: "3", label: "Configuration modes" },
+      { value: "Human review", label: "Mandatory step" },
+      { value: "Auditable", label: "Oversight trail" },
     ],
     interpretation:
       "Events are indicators for a trained operator to review, and an access signal supplements existing credentials — it never identifies, admits or denies on its own. Escalation is a human decision under service procedure.",

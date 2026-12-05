@@ -59,7 +59,7 @@ type Demo = {
 
 const MOBILITY_DEMO: Demo = {
   id: "mobility-walk",
-  label: "Walking analysis sample",
+  label: "Walking analysis demo",
   src: "/assets/videos/samples/recorded-walk.mp4",
   poster: "/assets/images/capture/sequence/poster.webp",
   seconds: 1.28,
@@ -76,7 +76,7 @@ function demoFor(view: "mobility" | "secure"): Demo | null {
 type Source = "demo" | "upload" | "camera";
 
 const SOURCES: { id: Source; label: string; hint: string }[] = [
-  { id: "demo", label: "Use sample walk", hint: "Try instantly" },
+  { id: "demo", label: "Use demo walk", hint: "Try instantly" },
   { id: "upload", label: "Upload walking video", hint: "Use your own clip" },
   { id: "camera", label: "Camera", hint: "Record 6 seconds" },
 ];
@@ -725,7 +725,7 @@ export function MovementAnalyzer() {
               page.
             </span>
             <span>
-              <strong>Illustrative example</strong> — the pipeline walkthroughs
+              <strong>Illustrative demo</strong> — the pipeline walkthroughs
               elsewhere on this page, which use example values.
             </span>
             <span>
@@ -742,7 +742,7 @@ export function MovementAnalyzer() {
           <header className={styles.intakeHead}>
             <h3 className={styles.intakeTitle}>Experience Movement Intelligence</h3>
             <p className={styles.intakeLead}>
-              Start instantly with a prepared sample clip, use your own video, or
+              Start instantly with a prepared demo clip, use your own video, or
               record a short walk. All three run the same pipeline in this tab.
             </p>
           </header>
@@ -809,7 +809,7 @@ export function MovementAnalyzer() {
                     />
                     <figcaption className={styles.demoCaption}>
                       <span className={styles.demoKicker}>
-                        Sample walking clip
+                        Demo walking clip
                       </span>
                       <span className={styles.demoMeta}>
                         ~{demo.seconds} sec · recorded studio walk
@@ -825,10 +825,10 @@ export function MovementAnalyzer() {
                       className={styles.demoBtn}
                       onClick={() => runDemo(demo)}
                     >
-                      Use sample walk
+                      Use demo walk
                     </button>
                     <p className={styles.privacy}>
-                      <strong>Built-in sample · local analysis</strong> This
+                      <strong>Built-in demo · local analysis</strong> This
                       sample is analysed in your browser by the same local
                       pipeline as your own clip. Nothing is uploaded.
                     </p>
@@ -839,7 +839,7 @@ export function MovementAnalyzer() {
                    MOBILITY_DEMO for why a crowd clip cannot honestly be one. */
                 <div className={styles.demoNone}>
                   <p className={styles.demoName}>
-                    No built-in sample for the spatial lens
+                    No built-in demo for the spatial lens
                   </p>
                   <p className={styles.demoText}>
                     The built-in clip is prepared for MobilityCare&apos;s
@@ -855,7 +855,7 @@ export function MovementAnalyzer() {
                       className={styles.demoBtn}
                       onClick={() => setMode("mobility")}
                     >
-                      Use the MobilityCare sample
+                      Use the MobilityCare demo
                     </button>
                     <button
                       type="button"

@@ -283,7 +283,7 @@ function composeUnsupported(result: RetrievalResult): string {
     `The available GaitAI information does not establish ${topic ? `"${topic}"` : "that"}.`,
     "",
     commercial
-      ? "Pricing, customers, contracts and commercial terms are not part of the public record. For a commercial or partnership conversation, [send a product enquiry](/#contact)."
+      ? "Pricing, customers, contracts and commercial terms are not part of the public record. For a commercial or partnership conversation, [request a demo](/#contact)."
       : "I answer from GaitAI's own records — modules, environments, capabilities, publications, research and policy pages — and nothing there covers this.",
   ];
   if (nearest.length) {

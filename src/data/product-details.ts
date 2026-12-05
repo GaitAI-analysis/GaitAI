@@ -8,8 +8,8 @@ import { productGuardrails } from "./responsible-use";
 //
 // Wording policy: every string here must describe GaitAI as assessment /
 // screening / monitoring / decision support. No diagnosis, no certification,
-// no accuracy or compliance claims, and no example or synthetic values: a
-// product page lists the measurements a module produces, never sample numbers.
+// no accuracy or compliance claims. Example metrics are illustrative sample-
+// report values, never measured performance claims.
 // ============================================================================
 
 import { productById } from "./products";
@@ -58,6 +58,8 @@ export interface ProductDetail {
   whyItMatters: string;
   workflow: string[];
   deployment: string[];
+  /** Illustrative sample-report values (labelled as such in the UI) */
+  metrics: { value: string; label: string }[];
   /** Clinical / operational interpretation of the outputs */
   interpretation: string;
 
@@ -162,6 +164,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "No wearables or markers required for a basic assessment",
       "Reports export as PDF for existing documentation workflows",
       "Works as a standalone tool or as the capture layer for RehabTrack and FallRisk",
+    ],
+    metrics: [
+      { value: "1.12 m/s", label: "Walking speed" },
+      { value: "108 /min", label: "Cadence" },
+      { value: "94%", label: "Step symmetry" },
+      { value: "82 / 100", label: "Mobility score" },
     ],
     interpretation:
       "The report is read as a structured snapshot of how a person walked during the capture — speed, rhythm, symmetry and posture — so the clinician can compare it against earlier sessions and their own observation. Values support assessment; they are not a diagnosis.",
@@ -279,6 +287,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Caregiver summaries written in plain language",
       "Configurable escalation criteria per facility",
     ],
+    metrics: [
+      { value: "Medium", label: "Risk category" },
+      { value: "3", label: "Named contributors" },
+      { value: "−0.08 m/s", label: "Speed change vs baseline" },
+      { value: "↑ 12%", label: "Stride variability change" },
+    ],
     interpretation:
       "The category is a movement-risk decision-support indicator: it says this person's movement profile has shifted in ways associated with reduced stability, and shows which signals drove that call. It is not a prediction that a specific individual will fall.",
     tech: {
@@ -395,6 +409,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Patient-friendly progress views for engagement and retention",
       "Clinic dashboard across active rehabilitation caseloads",
     ],
+    metrics: [
+      { value: "+18%", label: "Symmetry vs baseline" },
+      { value: "+0.15 m/s", label: "Walking-speed change" },
+      { value: "6", label: "Sessions compared" },
+      { value: "↗", label: "Functional mobility trend" },
+    ],
     interpretation:
       "Session-over-session deltas show where recovery is progressing and where asymmetry persists, so therapy time is spent on what has not yet resolved. Trends support the therapist's clinical reasoning; they do not replace it.",
     tech: {
@@ -506,6 +526,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Squad-level dashboards for academies and performance centres",
       "Integrates with RehabTrack for injury-rehabilitation blocks",
       "Optional wearable signals for training-load context",
+    ],
+    metrics: [
+      { value: "97%", label: "Running symmetry (baseline)" },
+      { value: "89%", label: "Running symmetry (current)" },
+      { value: "172 /min", label: "Cadence" },
+      { value: "↓", label: "Fatigue-related change" },
     ],
     interpretation:
       "A widening left/right gap or fatigue-related drift is read as a movement-risk indicator worth investigating — it informs return-to-play conversations rather than deciding them.",
@@ -620,6 +646,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Family caregiver view plus professional dashboard",
       "Feeds FallRisk and SeniorCare with between-visit evidence",
     ],
+    metrics: [
+      { value: "78 / 100", label: "Daily mobility score" },
+      { value: "−14%", label: "Weekly activity change" },
+      { value: "21 days", label: "Trend window" },
+      { value: "1", label: "Change alert this month" },
+    ],
     interpretation:
       "Trends are read relative to the person's own baseline: a sustained decline in daily movement or cadence is an indicator to check in, not a diagnosis of any condition.",
     tech: {
@@ -733,6 +765,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Longitudinal record per patient",
       "Research-mode export for movement-disorder studies",
     ],
+    metrics: [
+      { value: "0.31 s", label: "Turn-hesitation time" },
+      { value: "91%", label: "Step symmetry" },
+      { value: "−6 /min", label: "Cadence vs baseline" },
+      { value: "8", label: "Sessions on record" },
+    ],
     interpretation:
       "Indicators quantify how movement patterns are changing over time. NeuroMotion does not diagnose neurological conditions — it gives the clinical team a measured record to read alongside their assessment.",
     tech: {
@@ -844,6 +882,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Pre-op / post-op comparison workflow",
       "Works alongside RehabTrack during therapy blocks",
       "PDF recovery evidence for surgical follow-up",
+    ],
+    metrics: [
+      { value: "0.14", label: "Limp index" },
+      { value: "−9%", label: "Loading asymmetry vs last visit" },
+      { value: "+4 cm", label: "Step-length recovery" },
+      { value: "12 wks", label: "Monitoring span" },
     ],
     interpretation:
       "Indicators quantify how the operated or affected side is being used during walking. They support recovery monitoring and follow-up planning; they are not a diagnostic measurement of joint health.",
@@ -958,6 +1002,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Family caregiver summaries",
       "FallRisk escalation for residents whose profile shifts",
     ],
+    metrics: [
+      { value: "81 / 100", label: "Monthly mobility score" },
+      { value: "−4 pts", label: "Change from baseline" },
+      { value: "0.9 m/s", label: "Walking-speed trend" },
+      { value: "Stable", label: "Balance score" },
+    ],
     interpretation:
       "Scores are read against the resident's own baseline: a sustained downward trend is an early indicator to review mobility support, footwear, environment or therapy — not a diagnosis.",
     tech: {
@@ -1066,6 +1116,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Parent-friendly reports alongside clinical views",
       "School / academy screening programs",
     ],
+    metrics: [
+      { value: "Present", label: "Toe-walking indicator" },
+      { value: "88%", label: "Step symmetry" },
+      { value: "5", label: "Sessions on record" },
+      { value: "↗", label: "Pattern-consistency trend" },
+    ],
     interpretation:
       "Outputs are screening and monitoring support: they show whether a pattern like toe-walking or asymmetry is persisting, improving or resolving over time. They are not a developmental or medical diagnosis.",
     tech: {
@@ -1172,6 +1228,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Configuration metadata attached to each session",
       "Longitudinal record across fitting and rehabilitation",
       "Research mode for device studies",
+    ],
+    metrics: [
+      { value: "+7%", label: "Symmetry after adjustment" },
+      { value: "−11%", label: "Loading asymmetry proxy" },
+      { value: "+0.06 m/s", label: "Walking-speed change" },
+      { value: "3", label: "Configurations compared" },
     ],
     interpretation:
       "Comparisons show how each configuration changed symmetry, loading proxies and speed for this person. They inform the fitting decision alongside comfort and clinical judgement.",
@@ -1281,6 +1343,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Clinician dashboard with per-patient timelines",
       "Configurable change-alert criteria",
       "Works as the remote arm of WalkScan / RehabTrack programs",
+    ],
+    metrics: [
+      { value: "76 / 100", label: "Mobility score" },
+      { value: "+3 pts", label: "Change since last assessment" },
+      { value: "94%", label: "Captures passing QC" },
+      { value: "14 days", label: "Assessment interval" },
     ],
     interpretation:
       "Remote reports are read like in-clinic WalkScan reports, with extra attention to the quality flags: the dashboard makes between-visit change visible so follow-ups can be scheduled when movement shifts.",
@@ -1392,6 +1460,12 @@ const mobilityDetailRecords: ProductDetail[] = [
       "Participant / visit identifier scheme per study",
       "Study dashboard with QC visibility",
       "Structured exports for statistical pipelines",
+    ],
+    metrics: [
+      { value: "240", label: "Participants (example cohort)" },
+      { value: "5", label: "Visits per participant" },
+      { value: "96%", label: "Captures passing QC" },
+      { value: "CSV / JSON", label: "Export formats" },
     ],
     interpretation:
       "Outputs are research endpoints — digital movement biomarker candidates collected under a consistent protocol. Their validity as surrogate endpoints is a question for each study's own analysis.",

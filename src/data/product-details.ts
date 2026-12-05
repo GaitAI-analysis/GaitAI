@@ -245,7 +245,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     valueProp:
       "Surface mobility deterioration and fall-risk indicators for earlier review.",
     overview:
-      "FallRisk combines gait, balance, movement variability, posture and longitudinal change into an interpretable mobility-risk profile.",
+      "FallRisk turns gait, balance, movement variability, posture and longitudinal change into one interpretable mobility-risk profile.",
     glance: {
       input: "Assessments + history",
       analysis: "Risk model",
@@ -366,7 +366,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "rehabtrack",
     valueProp: "Make recovery visible from session to session.",
     overview:
-      "RehabTrack compares movement across rehabilitation sessions to quantify how gait, symmetry, mobility and functional movement change during recovery.",
+      "RehabTrack quantifies gait, symmetry and mobility change across rehabilitation sessions; the MobilityCare Android app runs it as a baseline comparison.",
     glance: {
       input: "Session assessments",
       analysis: "Longitudinal comparison",
@@ -484,7 +484,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "sportsmotion",
     valueProp: "Athlete movement measured, compared and tracked.",
     overview:
-      "SportsMotion analyzes walking and running mechanics to surface asymmetry, imbalance, fatigue-related change and recovery trends.",
+      "SportsMotion measures walking and running mechanics to surface asymmetry, imbalance, fatigue-related change and recovery trends.",
     glance: {
       input: "Running video",
       analysis: "Motion AI",
@@ -604,7 +604,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "watchcare",
     valueProp: "Continuous mobility intelligence from everyday wearables.",
     overview:
-      "WatchCare uses smartwatch, phone and compatible wearable signals to track everyday movement between formal assessments.",
+      "WatchCare tracks everyday movement between formal assessments from smartwatch, phone and compatible wearable signals.",
     glance: {
       input: "Wearable signals",
       analysis: "Trend AI",
@@ -723,7 +723,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "neuromotion",
     valueProp: "Quantify neurological movement patterns over time.",
     overview:
-      "NeuroMotion supports objective monitoring of gait patterns associated with neurological movement difficulties — including Parkinsonian gait monitoring, stroke rehabilitation, ataxic gait, multiple-sclerosis-related mobility change and neuropathy-related gait change.",
+      "NeuroMotion provides objective, repeatable monitoring of gait patterns associated with neurological movement difficulties — Parkinsonian gait, stroke rehabilitation, ataxic gait, multiple-sclerosis-related mobility change and neuropathy-related gait change.",
     glance: {
       input: "Walk + turn video",
       analysis: "Neuro-gait AI",
@@ -842,7 +842,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "orthomotion",
     valueProp: "Measure how joints, limbs and posture affect walking.",
     overview:
-      "OrthoMotion evaluates movement changes associated with orthopedic, musculoskeletal and post-surgical mobility — knee and hip recovery, foot and ankle mobility, spine and posture, limp assessment and post-surgical gait monitoring.",
+      "OrthoMotion measures movement change after orthopedic, musculoskeletal and surgical events — knee and hip recovery, foot and ankle mobility, spine and posture, limp assessment and post-surgical gait monitoring.",
     glance: {
       input: "Walking video",
       analysis: "Ortho-gait AI",
@@ -959,7 +959,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     valueProp:
       "Surface longitudinal mobility changes and decline indicators for review.",
     overview:
-      "SeniorCare provides periodic movement assessments and longitudinal mobility summaries for older adults.",
+      "SeniorCare delivers periodic movement assessments and longitudinal mobility summaries for older adults.",
     glance: {
       input: "Periodic assessments",
       analysis: "Baseline comparison",
@@ -1189,7 +1189,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "prostheticfit",
     valueProp: "Measure how an assistive device changes the walk.",
     overview:
-      "ProstheticFit compares walking mechanics with different device configurations or across fitting and rehabilitation sessions.",
+      "ProstheticFit measures walking mechanics across device configurations, fitting appointments and rehabilitation sessions.",
     glance: {
       input: "Before / after walks",
       analysis: "Movement comparison",
@@ -1302,7 +1302,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     slug: "remotecare",
     valueProp: "Walk at home. Let your care team review progress remotely.",
     overview:
-      "RemoteCare enables guided movement assessments outside the clinic and delivers structured reports to the clinician.",
+      "RemoteCare runs guided movement assessments outside the clinic and returns structured reports to the clinician.",
     glance: {
       input: "Home walking video",
       analysis: "Gait AI + QC",
@@ -1418,7 +1418,7 @@ const mobilityDetailRecords: ProductDetail[] = [
     valueProp:
       "Structured, repeatable movement-analysis outputs for research, clinical-study and device-evaluation workflows.",
     overview:
-      "ClinicalTrials provides structured gait and movement measurements that can be collected repeatedly across participants and study visits.",
+      "ClinicalTrials delivers structured gait and movement measurements, collected the same way across participants and study visits.",
     glance: {
       input: "Protocol captures",
       analysis: "Gait-measure pipeline",

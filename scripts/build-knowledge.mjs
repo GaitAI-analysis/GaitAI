@@ -1421,6 +1421,18 @@ async function main() {
           `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications: ${portfolio.portfolioApplications.map((a) => `${a.name} (${a.highlights.join("; ")})`).join(", ")}. It also has signed native Android apps for MobilityCare (WalkScan and RehabTrack analyses) and SecureVision (CrowdSense and zone occupancy analyses); and ${products.productCount} documented product modules across MobilityCare and SecureVision.`,
         ),
         para(
+          "What each application does",
+          portfolio.portfolioApplications.map((a) => `${a.name}: ${a.summary}`).join(" "),
+        ),
+        para(
+          "Modules implemented in working products",
+          `${portfolio.portfolioApplications.filter((a) => a.implements).map((a) => `${a.name} implements ${a.implements.moduleIds.map((id) => products.allProducts.find((p) => p.id === id)?.short ?? id).join(" and ")}`).join("; ")}; the MobilityCare Android app runs WalkScan and RehabTrack; the SecureVision Android app runs CrowdSense. The other modules are documented specifications without a published implementation record. Implementation is engineering work, not published validation.`,
+        ),
+        para(
+          "Internal engineering tests",
+          `These are GaitAI's own internal engineering tests, not published scientific or clinical validation and not accuracy results. ${portfolio.portfolioApplications.filter((a) => a.engineering?.length).map((a) => `${a.name}: ${a.engineering.map((e) => `${e.value} ${e.label.toLowerCase()} (${e.conditions.replace(/\.$/, "")})`).join("; ")}`).join(" ")}`,
+        ),
+        para(
           "Commercial availability",
           "Commercial engagement starts with a product enquiry. Availability, deployment, integration and licensing are scoped with each organisation for its intended use, and pricing is provided on request rather than published.",
         ),

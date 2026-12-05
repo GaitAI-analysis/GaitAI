@@ -18,6 +18,9 @@
 //                         i.e. a documented page describing what it does.
 //   interactive demo      DERIVED. True when a sample output exists
 //                         for the module in sample-outputs.ts.
+//   implementation        DERIVED. True when an engineered application
+//                         implements the module (portfolio.ts `implements`) or
+//                         a GaitAI Android app runs it (product-apps.ts).
 //   product validation    ALWAYS "not-published". No study in this repository
 //                         evaluates any module's output for an intended use.
 //   commercial case study ALWAYS "not-published". No customer, pilot or
@@ -40,6 +43,8 @@ import { allProductDetails } from "@/data/product-details";
 import { researchAreas, type ResearchArea } from "@/data/evidence";
 import type { Publication } from "@/data/publications";
 import { hasSampleOutput } from "@/data/sample-outputs";
+import { portfolioApplications } from "@/data/portfolio";
+import { productApps } from "@/data/product-apps";
 
 /**
  * An unclaimed regulatory status is distinct from unpublished evidence.
@@ -108,6 +113,22 @@ const CASE_STUDY: Omit<EvidenceRow, "state"> = {
 
 const detailSlugs = new Set(allProductDetails.map((d) => d.slug));
 
+/** Engineered applications that implement a module; sources link to existing pages only. */
+export function implementationSourcesFor(productId: string): EvidenceSource[] {
+  const product = allProducts.find((item) => item.id === productId);
+  if (!product) return [];
+  const href = `/${product.vertical}/${productId}/`;
+  const sources: EvidenceSource[] = portfolioApplications
+    .filter((app) => app.implements?.moduleIds.includes(productId))
+    .map((app) => ({ label: app.name, href, kind: "context" as const }));
+  for (const app of Object.values(productApps)) {
+    if (app.analyses.some((analysis) => analysis.name === product.short)) {
+      sources.push({ label: `${app.name} Android app`, href: `${app.productHref}#${app.anchor}`, kind: "context" });
+    }
+  }
+  return sources;
+}
+
 /** Distinct publications across a set of research areas, newest first. */
 function publicationsIn(areas: ResearchArea[]): Publication[] {
   const seen = new Map<string, Publication>();
@@ -143,6 +164,7 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
   const hasArchitectural = architecturalPapers.length > 0;
   const hasDetail = detailSlugs.has(productId);
   const hasDemo = hasSampleOutput(productId);
+  const implementation = implementationSourcesFor(productId);
   const product = allProducts.find((item) => item.id === productId);
   const productHref = product ? `/${product.vertical}/${productId}/` : "/products/";
 
@@ -195,9 +217,11 @@ export function evidenceStatusFor(productId: string): ModuleEvidence {
     {
       id: "product-implementation",
       label: "Product implementation evidence",
-      state: "not-published",
-      detail: "No module-specific release or deployment record is published here.",
-      sources: [{ label: "Product and deployment context", href: "/trust/", kind: "context" }],
+      state: implementation.length ? "available" : "not-published",
+      detail: implementation.length
+        ? `Implemented in ${implementation.map((s) => s.label).join(" and ")}. Engineering implementation, not published validation.`
+        : "No module-specific implementation record is published here.",
+      sources: implementation.length ? implementation : [{ label: "Product and deployment context", href: "/trust/", kind: "context" }],
       applicability: "Production implementation is distinct from this website's interactive prototypes.",
       limitation: "The browser pose explorer is not the full clinical or operational product pipeline.",
     },

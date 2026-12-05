@@ -25,7 +25,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "suspiciousmotion",
     overview:
-      "SuspiciousMotion surfaces candidate movement events — loitering, running, restricted-zone entry and tailgating-like patterns — from camera streams for operator review, using movement-first processing that does not require identity recognition.",
+      "SuspiciousMotion flags candidate movement events — loitering, running, restricted-zone entry and tailgating-like patterns — in camera streams for operator review, with movement-first processing that needs no identity recognition.",
     glance: {
       input: "Camera stream",
       analysis: "Behaviour analysis",
@@ -140,7 +140,7 @@ const secureDetailRecords: ProductDetail[] = [
     slug: "crowdsense",
     valueProp: "See crowd flow, bottlenecks and movement risk live.",
     overview:
-      "CrowdSense converts movement trajectories into aggregate flow, density, queue and bottleneck intelligence for operators of busy public and commercial spaces.",
+      "CrowdSense turns movement into flow, density, queue and bottleneck intelligence. The SecureVision Android app already measures counts, density and zone occupancy.",
     glance: {
       input: "Camera streams",
       analysis: "Flow analytics",
@@ -254,7 +254,7 @@ const secureDetailRecords: ProductDetail[] = [
     slug: "industrialsafety",
     valueProp: "Worker safety — measured, monitored, alerted.",
     overview:
-      "IndustrialSafety applies movement analysis to worker-safety events and operational zones — falls, slips, restricted-zone entry, fatigue-like movement and evacuation status across industrial facilities.",
+      "IndustrialSafety applies movement analysis to worker safety across industrial zones — falls, slips, restricted-zone entry, fatigue-like movement and evacuation status.",
     glance: {
       input: "Site cameras",
       analysis: "Safety-event AI",
@@ -367,7 +367,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "privacyguard",
     overview:
-      "PrivacyGuard is the architectural privacy-control layer for SecureVision, designed to support skeleton-only analytics, face blur, privacy-aware aggregated heatmaps, role-based access, audit logs, retention controls and consent/policy logging. What a given site enables is a deployment decision.",
+      "PrivacyGuard is SecureVision's privacy-control layer, designed for skeleton-only analytics, face blur, privacy-aware aggregated heatmaps, role-based access, audit logs, retention controls and consent and policy logging. Each deployment chooses what it enables.",
     glance: {
       input: "Raw streams",
       analysis: "Privacy controls",
@@ -477,7 +477,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "campusshield",
     overview:
-      "CampusShield combines movement-event monitoring across campus spaces — visitor movement timelines, after-hours alerts, fall detection, restricted-zone monitoring and tailgating indicators.",
+      "CampusShield brings movement-event monitoring to campus spaces — visitor movement timelines, after-hours alerts, fall detection, restricted-zone monitoring and tailgating indicators.",
     glance: {
       input: "Campus cameras",
       analysis: "Movement events",
@@ -587,7 +587,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "forensicsearch",
     overview:
-      "ForensicSearch indexes movement and event evidence in recorded footage so authorized investigators can narrow hours of multi-camera video by time, path, movement pattern or tracked subject. It is implemented as ranked gait-candidate search over an enrolled, pseudonymised gallery, with pairwise follow-up in GaitCompare.",
+      "ForensicSearch helps authorized investigators narrow recorded multi-camera footage by ranking gait candidates against an enrolled, pseudonymised gallery, with pairwise follow-up in GaitCompare.",
     glance: {
       input: "Recorded footage",
       analysis: "Movement indexing",
@@ -698,7 +698,7 @@ const secureDetailRecords: ProductDetail[] = [
     slug: "reid",
     valueProp: "Track the same person across cameras — by gait.",
     overview:
-      "ReID estimates cross-camera correspondence using body- and movement-level signatures — for authorized investigation and operational continuity when appearance changes, faces are unavailable or cameras capture people from a distance.",
+      "ReID estimates cross-camera correspondence from body- and movement-level signatures, for authorized investigation and operational continuity when appearance changes, faces are unavailable or people are seen from a distance.",
     glance: {
       input: "Multi-camera views",
       analysis: "Movement signatures",
@@ -808,7 +808,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "accessmotion",
     overview:
-      "AccessMotion uses gait and movement consistency as an additional authentication signal alongside authorized primary methods — a passive second factor for high-security spaces.",
+      "AccessMotion adds gait and movement consistency as a passive second authentication signal beside authorized primary methods in high-security spaces.",
     glance: {
       input: "Approach + entry video",
       analysis: "Consistency check",
@@ -917,7 +917,7 @@ const secureDetailRecords: ProductDetail[] = [
     slug: "eventshield",
     valueProp: "Stadium, concert, conference — crowd-movement indicators for the operations room.",
     overview:
-      "EventShield aggregates crowd movement into operational safety indicators for high-density venues — entry/exit flow, density-risk indicators, bottlenecks, abnormal crowd-motion indicators and evacuation summaries.",
+      "EventShield turns crowd movement into operational safety indicators for high-density venues — entry and exit flow, density risk, bottlenecks, abnormal crowd motion and evacuation summaries.",
     glance: {
       input: "Venue cameras",
       analysis: "Crowd-risk analytics",
@@ -1027,7 +1027,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "retailguard",
     overview:
-      "RetailGuard provides movement-aware operational analytics across retail zones — loitering alerts, queue analytics, emergency flow, staff-safety events and crowd heatmaps.",
+      "RetailGuard delivers movement-aware operational analytics across retail zones — loitering alerts, queue analytics, emergency flow, staff-safety events and crowd heatmaps.",
     glance: {
       input: "Store cameras",
       analysis: "Retail movement analytics",
@@ -1138,7 +1138,7 @@ const secureDetailRecords: ProductDetail[] = [
     slug: "watchlist",
     valueProp: "Lawful, audited, and intended only for authorized deployments.",
     overview:
-      "Watchlist provides policy-governed candidate matching against an authorized watchlist, with confidence scoring, consent/policy logs and auditability. It is restricted to deployments with lawful authority — it is not offered for general-public surveillance.",
+      "Watchlist provides policy-governed candidate matching against an authorized watchlist, with confidence scoring, consent and policy logs and auditability. It is restricted to deployments with lawful authority and is not offered for general-public surveillance.",
     glance: {
       input: "Authorized streams",
       analysis: "Candidate matching",
@@ -1257,7 +1257,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "defencemotion",
     overview:
-      "DefenceMotion configures SecureVision for defence installations: facility movement events for operator review, a gait-consistency signal beside existing credentials at controlled access points, and governed retention and audit across the same camera estate. It ships in Army, Navy and Air Force modes, which differ in the installation they are configured for rather than in what they claim.",
+      "DefenceMotion configures SecureVision for defence installations: facility movement events for operator review, a gait-consistency signal beside existing credentials at controlled access points, and governed retention and audit across one camera estate. Army, Navy and Air Force modes differ in the installation they are configured for, not in what they claim.",
     glance: {
       input: "Installation cameras",
       analysis: "Movement + access",

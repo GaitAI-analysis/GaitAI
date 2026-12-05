@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { allModuleEvidence, EVIDENCE_REVIEWED_AT } from "../src/data/evidence-status";
+import { allModuleEvidence, EVIDENCE_REVIEWED_AT, implementationSourcesFor } from "../src/data/evidence-status";
 import { allProducts } from "../src/data/products";
 import { allPublications } from "../src/data/publications";
 import { allProductDetails } from "../src/data/product-details";
@@ -20,7 +20,8 @@ for (const evidence of allModuleEvidence) {
   assert.equal(evidence.total, evidence.rows.length);
   const row = (id: string) => evidence.rows.find((entry) => entry.id === id);
   assert.equal(row("regulatory-status")?.state, "not-claimed", "No regulatory clearance has been published");
-  for (const id of ["product-implementation", "product-validation", "clinical-validation", "case-study"]) {
+  assert.equal(row("product-implementation")?.state, implementationSourcesFor(evidence.productId).length ? "available" : "not-published", `${evidence.productId}: implementation follows the application records`);
+  for (const id of ["product-validation", "clinical-validation", "case-study"]) {
     assert.equal(row(id)?.state, "not-published", `${evidence.productId}: ${id} has no published record`);
   }
   const direct = row("research-foundation");

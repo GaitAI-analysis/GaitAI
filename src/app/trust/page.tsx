@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { TrustPillar } from "@/components/trust/TrustPillar";
 import { TrustEvidence } from "@/components/trust/TrustEvidence";
+import { portfolioApplications } from "@/data/portfolio";
 import { TrustMatrix } from "@/components/trust/TrustMatrix";
 import { privacyControls, notClaimed } from "@/data/trust";
 import { researchAreas } from "@/data/evidence";
@@ -95,6 +96,7 @@ export default function TrustPage() {
             areas={researchAreas.length}
             modules={productCount}
             withFoundation={evidenceTotals.withResearchFoundation}
+            applications={portfolioApplications.length}
           />
         </div>
       </section>

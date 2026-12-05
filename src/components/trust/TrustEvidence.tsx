@@ -19,6 +19,7 @@ export function TrustEvidence({
   areas,
   modules,
   withFoundation,
+  applications,
 }: {
   records: number;
   papers: number;
@@ -26,6 +27,7 @@ export function TrustEvidence({
   areas: number;
   modules: number;
   withFoundation: number;
+  applications: number;
 }) {
   const cells = [
     {
@@ -42,6 +44,11 @@ export function TrustEvidence({
       value: `${withFoundation}/${modules}`,
       label: "Modules directly informed by research",
       note: "A published record addresses a capability they are built on",
+    },
+    {
+      value: `${applications}`,
+      label: "Engineered applications",
+      note: "Developed on one shared GaitAI engine",
     },
   ];
 

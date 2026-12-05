@@ -299,6 +299,7 @@ async function main() {
   const content = await load("data/content.ts");
   const facets = await load("data/usecase-facets.ts");
   const samples = await load("data/sample-outputs.ts");
+  const portfolio = await load("data/portfolio.ts");
   const experimentsMod = await load("data/experiments.ts");
   const labsMod = await load("data/labs.ts");
   const talks = await load("data/talks.ts");
@@ -1413,11 +1414,11 @@ async function main() {
       /* Plain, separate sentences: a small model read a single list of
          "verification, research and customer deployment" as things that had
          all happened. Each claim stands alone; the negatives are explicit. */
-      summary: `Yes: GaitAI has built real, working products. GaitAI Care is a personal and family health-record web application in service, with an Android early-access release, and GaitAI has signed native Android apps for MobilityCare and SecureVision. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.`,
+      summary: `Yes: GaitAI has built real, working products. It has developed ${portfolio.portfolioApplications.length} engineered applications on one shared engine: ${portfolio.portfolioApplications.map((a) => a.name).join(", ")}. It also has signed native Android apps for MobilityCare and SecureVision. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.`,
       content: block(
         para(
           "Product development",
-          `GaitAI has built working software: GaitAI Care, a personal and family health-record web application in service with an Android early-access release; signed native Android apps for MobilityCare (WalkScan and RehabTrack analyses) and SecureVision (CrowdSense and zone occupancy analyses); and ${products.productCount} documented product modules across MobilityCare and SecureVision.`,
+          `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications: ${portfolio.portfolioApplications.map((a) => `${a.name} (${a.highlights.join("; ")})`).join(", ")}. It also has signed native Android apps for MobilityCare (WalkScan and RehabTrack analyses) and SecureVision (CrowdSense and zone occupancy analyses); and ${products.productCount} documented product modules across MobilityCare and SecureVision.`,
         ),
         para(
           "Commercial availability",

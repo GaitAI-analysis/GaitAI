@@ -587,7 +587,7 @@ const secureDetailRecords: ProductDetail[] = [
   {
     slug: "forensicsearch",
     overview:
-      "ForensicSearch indexes movement and event evidence in recorded footage so authorized investigators can narrow hours of multi-camera video by time, path, movement pattern or tracked subject.",
+      "ForensicSearch indexes movement and event evidence in recorded footage so authorized investigators can narrow hours of multi-camera video by time, path, movement pattern or tracked subject. It is implemented as ranked gait-candidate search over an enrolled, pseudonymised gallery, with pairwise follow-up in GaitCompare, which compares two walks using gait energy images, deep gait embeddings and a verifiable audit trail.",
     glance: {
       input: "Recorded footage",
       analysis: "Movement indexing",

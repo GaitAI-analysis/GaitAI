@@ -1455,7 +1455,7 @@ async function main() {
       url: "/trust",
       title: "Product development, engineering verification, research and deployment at GaitAI",
       category: "Trust",
-      summary: `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications — ${portfolio.portfolioApplications.map((app) => app.name).join(", ")} — offered commercially through product enquiry. Internal engineering verification, published research and customer deployment are reported separately: product-specific validation and named deployments are not yet published, which does not mean the products have not been developed.`,
+      summary: `GaitAI has developed ${portfolio.portfolioApplications.length} engineered applications — ${portfolio.portfolioApplications.map((app) => app.name).join(", ")} — available for discussion through a product enquiry. Internal engineering verification, published research and customer deployment are reported separately: product-specific validation and named deployments are not yet published, which does not mean the products have not been developed.`,
       content: block(
         para(
           "Product development",
@@ -1463,7 +1463,7 @@ async function main() {
         ),
         para(
           "Commercial availability",
-          "GaitAI products are offered commercially through a product enquiry. Deployment, integration and licensing are scoped with each organisation, and pricing is provided on request rather than published.",
+          "Commercial engagement starts with a product enquiry. Availability, deployment, integration and licensing are scoped with each organisation for its intended use, and pricing is provided on request rather than published.",
         ),
         para(
           "Internal engineering verification",

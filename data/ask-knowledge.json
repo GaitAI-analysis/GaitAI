@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-16",
+  "generatedAt": "2026-12-05",
   "counts": {
-    "page": 67,
+    "page": 69,
     "product": 120,
     "use-case": 36,
     "publication": 9,
@@ -211,6 +211,7 @@
   ],
   "routes": [
     "/",
+    "/book-demo/",
     "/gaitscape/",
     "/insights/",
     "/insights/a-good-model-can-still-be-a-bad-system/",
@@ -12955,16 +12956,16 @@
     {
       "id": "deployment-faq:7",
       "type": "deployment",
-      "title": "How is a pilot scoped?",
+      "title": "How is a deployment scoped?",
       "slug": "faq-7",
       "url": "/trust/",
       "family": "platform",
       "category": "Deployment",
-      "summary": "Pilot timelines are defined with the deployment partner based on scope — the environment, the integration required and how many modules are involved. A pilot is normally scoped around a single environment to keep it reviewable.",
-      "content": "Question: How is a pilot scoped?\nAnswer: Pilot timelines are defined with the deployment partner based on scope — the environment, the integration required and how many modules are involved. A pilot is normally scoped around a single environment to keep it reviewable.",
+      "summary": "Timelines are defined with the customer based on scope — the environment, the integration required and how many modules are involved. A first deployment is normally scoped around a single environment and extended from there.",
+      "content": "Question: How is a deployment scoped?\nAnswer: Timelines are defined with the customer based on scope — the environment, the integration required and how many modules are involved. A first deployment is normally scoped around a single environment and extended from there.",
       "keywords": [
-        "how is a pilot scoped?",
-        "pilot timelines are defined with the deployment partner based on scope — the environment, the integration required and how many modules are involved. a pilot is normally scoped around a single environment to keep it reviewable."
+        "how is a deployment scoped?",
+        "timelines are defined with the customer based on scope — the environment, the integration required and how many modules are involved. a first deployment is normally scoped around a single environment and extended from there."
       ],
       "relatedProducts": [],
       "relatedResearch": []
@@ -12978,7 +12979,7 @@
       "family": "platform",
       "category": "Deployment",
       "summary": "The five steps from defining an environment to running a pilot, and how pilot scope is set.",
-      "content": "Deployment steps: Define the environment — Agree the setting and the question it has to answer — a clinic corridor, a ward, an academy, a concourse, a plant floor — and which outcome matters there. · Connect movement input — Point GaitAI at what already exists: a phone or clinic camera, existing CCTV or uploaded footage, or wearable and smartwatch signals. · Configure intelligence modules — Select the modules the environment needs. Products share one underlying movement-processing engine, so a single capture workflow can feed several of them. · Validate with the team — Clinicians or operators review real outputs against their own judgement, and zones, thresholds and report formats are tuned to the site. · Pilot and measure outcomes — Run the workflow in place, review what the movement record shows, and decide together what a wider rollout would need.\nPilot scope: Pilot scope and duration depend on the environment, integration requirements and the modules selected.\nHow to start: Discuss a pilot at /#contact",
+      "content": "Deployment steps: Define the environment — Agree the setting and the question it has to answer — a clinic corridor, a ward, an academy, a concourse, a plant floor — and which outcome matters there. · Connect movement input — Point GaitAI at what already exists: a phone or clinic camera, existing CCTV or uploaded footage, or wearable and smartwatch signals. · Configure intelligence modules — Select the modules the environment needs. Products share one underlying movement-processing engine, so a single capture workflow can feed several of them. · Configure with the team — Clinicians or operators review real outputs against their own judgement, and zones, thresholds and report formats are tuned to the site. · Deploy and review outcomes — Run the workflow in place, review what the movement record shows, and agree how the deployment extends across sites and teams.\nDeployment scope: Deployment scope and timelines depend on the environment, integration requirements and the modules selected.\nHow to start: Discuss deployment at /#contact",
       "keywords": [
         "deployment",
         "pilot",
@@ -12988,8 +12989,8 @@
         "define the environment",
         "connect movement input",
         "configure intelligence modules",
-        "validate with the team",
-        "pilot and measure outcomes"
+        "configure with the team",
+        "deploy and review outcomes"
       ],
       "relatedProducts": [],
       "relatedResearch": []
@@ -13062,7 +13063,7 @@
       "family": "platform",
       "category": "Trust",
       "summary": "What the GaitAI architecture is designed to support, control area by control area — stated as capability, not as a running deployment.",
-      "content": "Processing location: Designed for edge and on-device inference as well as server-side processing; the optimised edge pipeline is the subject of the granted patent. Which mode a given site runs is a deployment decision. (source: Patent 402202 · Edge inference capability)\nIdentity-not-required workflow: The architecture is designed to support task-relevant pose and movement features in workflows that do not require identity matching. Pose, gait and trajectories may still carry identifying information: privacy-aware architecture does not automatically mean anonymity. (source: PrivacyGuard · pipeline stages)\nFace blur: Face blur is designed as an optional pipeline transformation stage that can be applied before analytics rather than after. (source: PrivacyGuard · processing pipeline)\nRaw video handling: The pipeline is designed to transform raw streams into movement features, so analytics operate on those features rather than on raw footage. (source: PrivacyGuard · privacy stack)\nRetention controls: Retention is intended to be configurable per data class, with schedules set per site, so clinical captures need be kept only as long as the care workflow requires. Actual periods are agreed per deployment. (source: PrivacyGuard · deployment · shared clinical privacy note)\nRole-based access: An authorization layer is designed to mediate dashboard views so roles see only permitted data, with policy configured per site and per role. (source: PrivacyGuard · access model)\nAudit logs: The design provides for logging of access and policy-change events, with audit logs exportable for an organisation's own compliance review. (source: PrivacyGuard · audit and policy logs)\nConsent: Clinical assessments are intended to be captured with informed consent, with policy and consent records held alongside the audit log. (source: Shared clinical privacy note · PrivacyGuard output schema)\nData in transit: Captures are intended to be uploaded over encrypted channels. Transport and storage configuration is agreed per deployment. (source: Shared clinical privacy note)\nBiometric and identity processing: Identity-bearing modules (ReID, AccessMotion, Watchlist) are gated behind stricter policy controls and are intended only for deployments with lawful authority, consent, access control and auditability. Where identity-not-required movement workflows is sufficient, that is the intended default. (source: Responsible-deployment policy · Watchlist product record)\nDefence and other high-assurance uses: DefenceMotion is a SecureVision product module, configurable in Army, Navy and Air Force modes; Defence & Armed Forces is the documented deployment environment, which combines it with AccessMotion, PrivacyGuard and SuspiciousMotion for governed, human-supervised facility safety and authorised access. GaitAI is not designed for autonomous targeting or lethal decision-making; an access signal supplements existing credentials and never identifies or denies on its own. Modes are configurations of one module, not separate products. No defence deployment, customer or clearance is documented. (source: DefenceMotion product record · Defence & Armed Forces environment record · Responsible-deployment policy)\nTraining data: Privacy-preserving handling of gait datasets inside deep-learning pipelines is a published research area (IET Biometrics, 2022). (source: Publication: gait dataset privacy protection)\nScope of the controls: These are architectural capabilities of the GaitAI pipeline rather than a description of a running deployment; what a given site enables is agreed with it. Lawful basis, consent management and deployment decisions remain with the deploying organisation, and privacy-aware architecture is not a guarantee of anonymity. (source: PrivacyGuard · documented limitations)\nEXPLICITLY NOT CLAIMED anywhere in the GaitAI record: SOC 2, ISO 27001 or any other security certification · HIPAA, GDPR or DPDP Act compliance certification · A specific guaranteed retention or deletion window · Guaranteed encryption of data at rest · Clinical approval, regulatory clearance or medical-device status · Measured accuracy, latency or performance figures · Replacement for clinician judgement or a standalone diagnosis · Proof of identity from a movement match alone · Guaranteed detection or prevention of safety incidents",
+      "content": "Processing location: Designed for edge and on-device inference as well as server-side processing; the optimised edge pipeline is the subject of the granted patent. Which mode a given site runs is a deployment decision. (source: Patent 402202 · Edge inference capability)\nIdentity-not-required workflow: The architecture is designed to support task-relevant pose and movement features in workflows that do not require identity matching. Pose, gait and trajectories may still carry identifying information: privacy-aware architecture does not automatically mean anonymity. (source: PrivacyGuard · pipeline stages)\nFace blur: Face blur is designed as an optional pipeline transformation stage that can be applied before analytics rather than after. (source: PrivacyGuard · processing pipeline)\nRaw video handling: The pipeline is designed to transform raw streams into movement features, so analytics operate on those features rather than on raw footage. (source: PrivacyGuard · privacy stack)\nRetention controls: Retention is intended to be configurable per data class, with schedules set per site, so clinical captures need be kept only as long as the care workflow requires. Actual periods are agreed per deployment. (source: PrivacyGuard · deployment · shared clinical privacy note)\nRole-based access: An authorization layer is designed to mediate dashboard views so roles see only permitted data, with policy configured per site and per role. (source: PrivacyGuard · access model)\nAudit logs: The design provides for logging of access and policy-change events, with audit logs exportable for an organisation's own compliance review. (source: PrivacyGuard · audit and policy logs)\nConsent: Clinical assessments are intended to be captured with informed consent, with policy and consent records held alongside the audit log. (source: Shared clinical privacy note · PrivacyGuard output schema)\nData in transit: Captures are intended to be uploaded over encrypted channels. Transport and storage configuration is agreed per deployment. (source: Shared clinical privacy note)\nBiometric and identity processing: Identity-bearing modules (ReID, AccessMotion, Watchlist) are gated behind stricter policy controls and are intended only for deployments with lawful authority, consent, access control and auditability. Where identity-not-required movement workflows is sufficient, that is the intended default. (source: Responsible-deployment policy · Watchlist product record)\nDefence and other high-assurance uses: DefenceMotion is a SecureVision product module, configurable in Army, Navy and Air Force modes; Defence & Armed Forces is the documented deployment environment, which combines it with AccessMotion, PrivacyGuard and SuspiciousMotion for governed, human-supervised facility safety and authorised access. GaitAI is not designed for autonomous targeting or lethal decision-making; an access signal supplements existing credentials and never identifies or denies on its own. Modes are configurations of one module, not separate products. No defence deployment, customer or clearance is documented. (source: DefenceMotion product record · Defence & Armed Forces environment record · Responsible-deployment policy)\nTraining data: Privacy-preserving handling of gait datasets inside deep-learning pipelines is a published research area (IET Biometrics, 2022). (source: Publication: gait dataset privacy protection)\nScope of the controls: These are architectural capabilities of the GaitAI pipeline rather than a description of a running deployment; what a given site enables is agreed with it. Lawful basis, consent management and deployment decisions remain with the deploying organisation, and privacy-aware architecture is not a guarantee of anonymity. (source: PrivacyGuard · documented limitations)\nEXPLICITLY NOT CLAIMED anywhere in the GaitAI record: SOC 2, ISO 27001 or any other security certification · HIPAA, GDPR or DPDP Act compliance certification · A specific guaranteed retention or deletion window · Guaranteed encryption of data at rest · Clinical approval, regulatory clearance or medical-device status · Validated accuracy, latency or performance figures for a module's intended use · Replacement for clinician judgement or a standalone diagnosis · Proof of identity from a movement match alone · Guaranteed detection or prevention of safety incidents",
       "keywords": [
         "privacy",
         "security",
@@ -13095,7 +13096,7 @@
         "a specific guaranteed retention or deletion window",
         "guaranteed encryption of data at rest",
         "clinical approval, regulatory clearance or medical-device status",
-        "measured accuracy, latency or performance figures",
+        "validated accuracy, latency or performance figures for a module's intended use",
         "replacement for clinician judgement or a standalone diagnosis",
         "proof of identity from a movement match alone",
         "guaranteed detection or prevention of safety incidents"
@@ -13145,7 +13146,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "What this website collects and who processes it, and how GaitAI's products handle movement data — written from what the site actually does.",
-      "content": "Legal · Privacy Privacy Policy Last updated: 9 September 2026 · gaitai.in This policy explains what gaitai.in collects, why it is processed, the services involved, and how to request help with your data. Product deployment arrangements are described separately below. This website You can browse without creating an account. Pages are delivered as static files, with separate services for contact forms, comments, subscriptions and Ask GaitAI. We use aggregate article and assistant counters, described below. The site does not include advertising pixels, a tag manager or session-recording software. Administrator sign-in uses Firebase Authentication; it is separate from public browsing. Demo and contact requests The form asks for your area of interest, name, work email, organization and message. It is delivered to us by Formspree, a third-party form service, which processes the submission on our behalf. We use those details to respond to your enquiry. No health or clinical information is requested — please don’t include any. Comments Where an article or publication page allows comments, your display name, your message, the article/reply reference and a timestamp are stored in Google Firebase (Firestore) and made public. New comments do not request or attach an email address or sign-in identifier. Earlier versions accepted optional email addresses; contact us about removal of an earlier record. Comments appear when submitted and administrators can hide or delete them. Reports about comments are available to administrators and may include the reporting account’s email if signed in. When configured, the form loads Cloudflare Turnstile for a verification challenge. Do not post private information. Blog subscription What is collected. If you subscribe on the blog, an article page\nSections: This website · Hosting, logs and service providers · Retention and your choices · Security · Children and international visitors · GaitAI products · What we do not claim · Policy changes and contact",
+      "content": "Legal · Privacy Privacy Policy Last updated: 9 September 2026 · gaitai.in This policy explains what gaitai.in collects, why it is processed, the services involved, and how to request help with your data. Product deployment arrangements are described separately below. This website You can browse without creating an account. Pages are delivered as static files, with separate services for contact forms, comments, subscriptions and Ask GaitAI. We use aggregate article and assistant counters, described below. The site does not include advertising pixels, a tag manager or session-recording software. Administrator sign-in uses Firebase Authentication; it is separate from public browsing. Product enquiries and contact requests The form asks for your area of interest, name, work email, organization and message. It is delivered to us by Formspree, a third-party form service, which processes the submission on our behalf. We use those details to respond to your enquiry. No health or clinical information is requested — please don’t include any. Comments Where an article or publication page allows comments, your display name, your message, the article/reply reference and a timestamp are stored in Google Firebase (Firestore) and made public. New comments do not request or attach an email address or sign-in identifier. Earlier versions accepted optional email addresses; contact us about removal of an earlier record. Comments appear when submitted and administrators can hide or delete them. Reports about comments are available to administrators and may include the reporting account’s email if signed in. When configured, the form loads Cloudflare Turnstile for a verification challenge. Do not post private information. Blog subscription What is collected. If you subscribe on the blog, an\nSections: This website · Hosting, logs and service providers · Retention and your choices · Security · Children and international visitors · GaitAI products · What we do not claim · Policy changes and contact",
       "keywords": [
         "privacy policy",
         "what this website collects and who processes it, and how gaitai's products handle movement data — written from what the site actually does.",
@@ -13176,7 +13177,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "You can browse without creating an account. Pages are delivered as static files, with separate services for contact forms, comments, subscriptions and Ask GaitAI. We use aggregate article and assistant counters, described below.",
-      "content": "Page: Privacy Policy\nSection: This website (part 1 of 6)\nYou can browse without creating an account.\nPages are delivered as static files, with separate services for contact forms, comments, subscriptions and Ask GaitAI.\nWe use aggregate article and assistant counters, described below.\nThe site does not include advertising pixels, a tag manager or session-recording software.\nAdministrator sign-in uses Firebase Authentication; it is separate from public browsing.\nDemo and contact requests The form asks for your area of interest, name, work email, organization and message.\nIt is delivered to us by Formspree, a third-party form service, which processes the submission on our behalf.\nWe use those details to respond to your enquiry.\nNo health or clinical information is requested — please don’t include any.\nComments Where an article or publication page allows comments, your display name, your message, the article/reply reference and a timestamp are stored in Google Firebase (Firestore) and made public.\nNew comments do not request or attach an email address or sign-in identifier.\nEarlier versions accepted optional email addresses; contact us about removal of an earlier record.\nComments appear when submitted and administrators can hide or delete them.\nReports about comments are available to administrators and may include the reporting account’s email if signed in.",
+      "content": "Page: Privacy Policy\nSection: This website (part 1 of 6)\nYou can browse without creating an account.\nPages are delivered as static files, with separate services for contact forms, comments, subscriptions and Ask GaitAI.\nWe use aggregate article and assistant counters, described below.\nThe site does not include advertising pixels, a tag manager or session-recording software.\nAdministrator sign-in uses Firebase Authentication; it is separate from public browsing.\nProduct enquiries and contact requests The form asks for your area of interest, name, work email, organization and message.\nIt is delivered to us by Formspree, a third-party form service, which processes the submission on our behalf.\nWe use those details to respond to your enquiry.\nNo health or clinical information is requested — please don’t include any.\nComments Where an article or publication page allows comments, your display name, your message, the article/reply reference and a timestamp are stored in Google Firebase (Firestore) and made public.\nNew comments do not request or attach an email address or sign-in identifier.\nEarlier versions accepted optional email addresses; contact us about removal of an earlier record.\nComments appear when submitted and administrators can hide or delete them.\nReports about comments are available to administrators and may include the reporting account’s email if signed in.",
       "keywords": [
         "privacy policy",
         "this website"
@@ -13487,7 +13488,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.",
-      "content": "Security & privacy controls What the architecture supports GaitAI processes human movement, so privacy and access control are part of the pipeline rather than a layer on top of it. This page documents what the architecture supports, control by control, in the language a security or procurement reviewer needs: what is available, what is configurable, and what remains the deploying organisation’s decision. Evidence, privacy, security and responsible deployment are collected together in the Trust Center . Control areas privacyControls.map((control) => ( Documented in: )) This website Separate from the product controls above, here is what the site itself runs on — verified against the code rather than described in general terms. [ , , , , , , , ].map((item) => ( )) What GaitAI does not claim Stated explicitly so nothing above is read as more than it is. GaitAI does not currently hold or assert: notClaimed.map((item) => ( )) Where a control needs to meet a specific regulatory obligation in your jurisdiction, that is a deployment conversation — the lawful basis, consent management and data-protection assessment stay with the deploying organisation. Related reading PrivacyGuard — where these controls are applied in the SecureVision pipeline. PrivacyGuard technical view — pipeline stages, output schema and documented limitations. Responsible AI — how identity-bearing capabilities are governed. Deploy GaitAI — inputs, outputs, integration and pilot shape. Enterprise deployments receive deployment-specific documentation. For details contact . The contact form is the other way through.\nSections: Control areas · This website · What GaitAI does not claim · Related reading",
+      "content": "Security & privacy controls What the architecture supports GaitAI processes human movement, so privacy and access control are part of the pipeline rather than a layer on top of it. This page documents what the architecture supports, control by control, in the language a security or procurement reviewer needs: what is available, what is configurable, and what remains the deploying organisation’s decision. Evidence, privacy, security and responsible deployment are collected together in the Trust Center . Control areas privacyControls.map((control) => ( Documented in: )) This website Separate from the product controls above, here is what the site itself runs on — verified against the code rather than described in general terms. [ , , , , , , , ].map((item) => ( )) What GaitAI does not claim Stated explicitly so nothing above is read as more than it is. GaitAI does not currently hold or assert: notClaimed.map((item) => ( )) Where a control needs to meet a specific regulatory obligation in your jurisdiction, that is a deployment conversation — the lawful basis, consent management and data-protection assessment stay with the deploying organisation. Related reading PrivacyGuard — where these controls are applied in the SecureVision pipeline. PrivacyGuard technical view — pipeline stages, output schema and documented limitations. Responsible AI — how identity-bearing capabilities are governed. Deploy GaitAI — inputs, outputs, integration and deployment shape. Enterprise deployments receive deployment-specific documentation. For details contact . The contact form is the other way through.\nSections: Control areas · This website · What GaitAI does not claim · Related reading",
       "keywords": [
         "security & privacy controls",
         "what gaitai's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.",
@@ -13586,7 +13587,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "PrivacyGuard — where these controls are applied in the SecureVision pipeline. PrivacyGuard technical view — pipeline stages, output schema and documented limitations. Responsible AI — how identity-bearing capabilities are governed.",
-      "content": "Page: Security & privacy controls\nSection: Related reading\nPrivacyGuard — where these controls are applied in the SecureVision pipeline.\nPrivacyGuard technical view — pipeline stages, output schema and documented limitations.\nResponsible AI — how identity-bearing capabilities are governed.\nDeploy GaitAI — inputs, outputs, integration and pilot shape.\nEnterprise deployments receive deployment-specific documentation.\nFor details contact .\nThe contact form is the other way through.",
+      "content": "Page: Security & privacy controls\nSection: Related reading\nPrivacyGuard — where these controls are applied in the SecureVision pipeline.\nPrivacyGuard technical view — pipeline stages, output schema and documented limitations.\nResponsible AI — how identity-bearing capabilities are governed.\nDeploy GaitAI — inputs, outputs, integration and deployment shape.\nEnterprise deployments receive deployment-specific documentation.\nFor details contact .\nThe contact form is the other way through.",
       "keywords": [
         "security & privacy controls",
         "related reading"
@@ -13609,7 +13610,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "How GaitAI governs movement intelligence: privacy-aware capabilities by default, lawful authority for biometric and watchlist use, explainable outputs and no overclaiming.",
-      "content": "Legal · Responsible AI Responsible AI commitment GaitAI reads human movement, which makes restraint part of the product rather than a caveat attached to it. SecureVision leads with anomaly detection, crowd flow, worker safety and post-event investigation — capabilities that do not require identification. Biometric, re-identification and watchlist capabilities are intended only for lawful, authorized deployments with appropriate governance, access control and auditability. PrivacyGuard, the privacy-preserving analytics layer, is designed to support skeleton-only analytics, optional face blur applied before analytics, role-based access, configurable retention and exportable audit logs, and GaitAI’s intended configuration is to have it on from the start of a SecureVision engagement. Which of those controls a given site actually enables is agreed with that site — this page describes architecture and intent, not the state of any running system. It is privacy-aware architecture — it minimises identifiable data and governs access — and not a guarantee of anonymity. Where the boundaries sit Decision support, not decisions. MobilityCare outputs are assessment and monitoring metrics; they do not diagnose medical conditions and do not replace clinical judgement. SecureVision surfaces movement events for a trained operator to review — it detects patterns, not intent. Explainable by construction. The intended workflow links outputs to named movement features so a reviewer can inspect their basis. Product-specific implementation and validation remain separately documented. No overclaiming. GaitAI claims no compliance certification, clinical approval or measured accuracy figure. Example values shown on product pages are labelled as illustrative report values, and what the research rec\nSections: Where the boundaries sit · Sensitive workflows",
+      "content": "Legal · Responsible AI Responsible AI commitment GaitAI reads human movement, which makes restraint part of the product rather than a caveat attached to it. SecureVision leads with anomaly detection, crowd flow, worker safety and post-event investigation — capabilities that do not require identification. Biometric, re-identification and watchlist capabilities are intended only for lawful, authorized deployments with appropriate governance, access control and auditability. PrivacyGuard, the privacy-preserving analytics layer, is designed to support skeleton-only analytics, optional face blur applied before analytics, role-based access, configurable retention and exportable audit logs, and GaitAI’s intended configuration is to have it on from the start of a SecureVision engagement. Which of those controls a given site actually enables is agreed with that site — this page describes architecture and intent, not the state of any running system. It is privacy-aware architecture — it minimises identifiable data and governs access — and not a guarantee of anonymity. Where the boundaries sit Decision support, not decisions. MobilityCare outputs are assessment and monitoring metrics; they do not diagnose medical conditions and do not replace clinical judgement. SecureVision surfaces movement events for a trained operator to review — it detects patterns, not intent. Explainable by construction. The intended workflow links outputs to named movement features so a reviewer can inspect their basis. Product-specific implementation and validation remain separately documented. No overclaiming. GaitAI claims no compliance certification, clinical approval or measured accuracy figure. Product pages list the measurements a module produces rather than example values, and what the research rec\nSections: Where the boundaries sit · Sensitive workflows",
       "keywords": [
         "responsible ai",
         "how gaitai governs movement intelligence: privacy-aware capabilities by default, lawful authority for biometric and watchlist use, explainable outputs and no overclaiming.",
@@ -13634,7 +13635,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "Decision support, not decisions. MobilityCare outputs are assessment and monitoring metrics; they do not diagnose medical conditions and do not replace clinical judgement.",
-      "content": "Page: Responsible AI\nSection: Where the boundaries sit\nDecision support, not decisions.\nMobilityCare outputs are assessment and monitoring metrics; they do not diagnose medical conditions and do not replace clinical judgement.\nSecureVision surfaces movement events for a trained operator to review — it detects patterns, not intent.\nExplainable by construction.\nThe intended workflow links outputs to named movement features so a reviewer can inspect their basis.\nProduct-specific implementation and validation remain separately documented.\nNo overclaiming.\nGaitAI claims no compliance certification, clinical approval or measured accuracy figure.\nExample values shown on product pages are labelled as illustrative report values, and what the research record does not cover is stated on the research page .\nLawful basis stays with the deployer.\nControls govern the GaitAI pipeline; consent management, lawful basis and data-protection assessment remain the deploying organisation’s responsibility.",
+      "content": "Page: Responsible AI\nSection: Where the boundaries sit\nDecision support, not decisions.\nMobilityCare outputs are assessment and monitoring metrics; they do not diagnose medical conditions and do not replace clinical judgement.\nSecureVision surfaces movement events for a trained operator to review — it detects patterns, not intent.\nExplainable by construction.\nThe intended workflow links outputs to named movement features so a reviewer can inspect their basis.\nProduct-specific implementation and validation remain separately documented.\nNo overclaiming.\nGaitAI claims no compliance certification, clinical approval or measured accuracy figure.\nProduct pages list the measurements a module produces rather than example values, and what the research record does not cover is stated on the research page .\nLawful basis stays with the deployer.\nControls govern the GaitAI pipeline; consent management, lawful basis and data-protection assessment remain the deploying organisation’s responsibility.",
       "keywords": [
         "responsible ai",
         "where the boundaries sit"
@@ -13680,15 +13681,15 @@
       "url": "/legal/terms/",
       "family": "platform",
       "category": "Policy page",
-      "summary": "Terms covering use of the GaitAI website: informational content, demo requests, intellectual property, acceptable use, and the basis on which product information and demo visuals are published.",
-      "content": "Legal · Terms Terms of use These terms cover your use of this website. Commercial engagements — pilots, evaluations and deployments — are governed by a separate written agreement with the contracting entity for that engagement; nothing on this site creates one. Informational use This site exists to explain what GaitAI is and what its products are designed to do. Product pages describe intended capability. They are not a contractual specification, and capabilities may change as the platform develops. Dashboards, reports, consoles and console footage shown on this site use illustrative example values, labelled as such . They are design demonstrations, not measured results, not output from a real assessment, and not data from any real person or organisation. The Movement Lab analyser The Movement Lab lets you run a pose model over a clip of your own. It runs in your browser and uploads nothing — see the Privacy Policy for how the file is handled. What it produces is a movement abstraction and a set of measured, frame-relative descriptors. It is not a gait assessment: it does not calculate cadence, stride length, walking speed, symmetry, a mobility or balance score, or any clinical or risk measure, and nothing it shows may be used for a clinical, safety or employment decision about anyone. Only analyse footage you have the right to analyse. Do not upload video of other people without a lawful basis and their agreement where one is required, and do not upload health, clinical or confidential material. Results depend on what the model can see, so a clip may yield partial readings or none at all; the analyser states which case applies rather than filling the gap with an estimate. No medical or professional advice Nothing on this site is medical, clinical, diagnostic, legal or\nSections: Informational use · The Movement Lab analyser · No medical or professional advice · Demo and contact requests · Intellectual property · Acceptable use · Responsible-use conditions · Third-party links and services · Availability and accuracy · Android app subscriptions, billing and cancellation",
+      "summary": "Terms covering use of the GaitAI website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.",
+      "content": "Legal · Terms Terms of use These terms cover your use of this website. Commercial engagements — pilots, evaluations and deployments — are governed by a separate written agreement with the contracting entity for that engagement; nothing on this site creates one. Informational use This site exists to explain what GaitAI is and what its products are designed to do. Product pages describe intended capability. They are not a contractual specification, and capabilities may change as the platform develops. Where an interactive figure, visualisation or animation on this site shows example values , they are design visualisations, not measured results, not output from a real assessment, and not data from any real person or organisation. The Movement Lab analyser The Movement Lab lets you run a pose model over a clip of your own. It runs in your browser and uploads nothing — see the Privacy Policy for how the file is handled. What it produces is a movement abstraction and a set of measured, frame-relative descriptors. It is not a gait assessment: it does not calculate cadence, stride length, walking speed, symmetry, a mobility or balance score, or any clinical or risk measure, and nothing it shows may be used for a clinical, safety or employment decision about anyone. Only analyse footage you have the right to analyse. Do not upload video of other people without a lawful basis and their agreement where one is required, and do not upload health, clinical or confidential material. Results depend on what the model can see, so a clip may yield partial readings or none at all; the analyser states which case applies rather than filling the gap with an estimate. No medical or professional advice Nothing on this site is medical, clinical, diagnostic, legal or security advice, and no GaitA\nSections: Informational use · The Movement Lab analyser · No medical or professional advice · Product enquiries and contact requests · Intellectual property · Acceptable use · Responsible-use conditions · Third-party links and services · Availability and accuracy · Android app subscriptions, billing and cancellation",
       "keywords": [
         "terms of use",
-        "terms covering use of the gaitai website: informational content, demo requests, intellectual property, acceptable use, and the basis on which product information and demo visuals are published.",
+        "terms covering use of the gaitai website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.",
         "informational use",
         "the movement lab analyser",
         "no medical or professional advice",
-        "demo and contact requests",
+        "product enquiries and contact requests",
         "intellectual property",
         "acceptable use",
         "responsible-use conditions",
@@ -13714,7 +13715,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "This site exists to explain what GaitAI is and what its products are designed to do. Product pages describe intended capability. They are not a contractual specification, and capabilities may change as the platform develops.",
-      "content": "Page: Terms of use\nSection: Informational use\nThis site exists to explain what GaitAI is and what its products are designed to do.\nProduct pages describe intended capability.\nThey are not a contractual specification, and capabilities may change as the platform develops.\nDashboards, reports, consoles and console footage shown on this site use illustrative example values, labelled as such .\nThey are design demonstrations, not measured results, not output from a real assessment, and not data from any real person or organisation.",
+      "content": "Page: Terms of use\nSection: Informational use\nThis site exists to explain what GaitAI is and what its products are designed to do.\nProduct pages describe intended capability.\nThey are not a contractual specification, and capabilities may change as the platform develops.\nWhere an interactive figure, visualisation or animation on this site shows example values , they are design visualisations, not measured results, not output from a real assessment, and not data from any real person or organisation.",
       "keywords": [
         "terms of use",
         "informational use"
@@ -13777,19 +13778,19 @@
       ]
     },
     {
-      "id": "page:/legal/terms#demo-and-contact-requests",
+      "id": "page:/legal/terms#product-enquiries-and-contact-requests",
       "type": "page",
       "title": "Terms of use",
-      "sectionTitle": "Demo and contact requests",
+      "sectionTitle": "Product enquiries and contact requests",
       "slug": "terms",
       "url": "/legal/terms/",
       "family": "platform",
       "category": "Policy page",
       "summary": "Submitting the form is a request to be contacted — it does not create an agreement, reserve capacity or commit either side to a pilot.",
-      "content": "Page: Terms of use\nSection: Demo and contact requests\nSubmitting the form is a request to be contacted — it does not create an agreement, reserve capacity or commit either side to a pilot.\nPlease give accurate details so we can respond, and please do not include health, clinical, personal or confidential information.\nHow the submission is handled is set out in the Privacy Policy .",
+      "content": "Page: Terms of use\nSection: Product enquiries and contact requests\nSubmitting the form is a request to be contacted — it does not create an agreement, reserve capacity or commit either side to a pilot.\nPlease give accurate details so we can respond, and please do not include health, clinical, personal or confidential information.\nHow the submission is handled is set out in the Privacy Policy .",
       "keywords": [
         "terms of use",
-        "demo and contact requests"
+        "product enquiries and contact requests"
       ],
       "relatedProducts": [],
       "relatedResearch": [],
@@ -13881,8 +13882,8 @@
       "url": "/legal/terms/",
       "family": "platform",
       "category": "Policy page",
-      "summary": "This site links to publishers, patent registries and other external sites, and uses third-party services to deliver the demo form, comments and embedded media.",
-      "content": "Page: Terms of use\nSection: Third-party links and services\nThis site links to publishers, patent registries and other external sites, and uses third-party services to deliver the demo form, comments and embedded media.\nThose destinations and providers apply their own terms and privacy practices, which we don’t control.",
+      "summary": "This site links to publishers, patent registries and other external sites, and uses third-party services to deliver the enquiry form, comments and embedded media.",
+      "content": "Page: Terms of use\nSection: Third-party links and services\nThis site links to publishers, patent registries and other external sites, and uses third-party services to deliver the enquiry form, comments and embedded media.\nThose destinations and providers apply their own terms and privacy practices, which we don’t control.",
       "keywords": [
         "terms of use",
         "third-party links and services"
@@ -13953,7 +13954,7 @@
       "family": "platform",
       "category": "Policy page",
       "summary": "How GaitAI states evidence, privacy, security and responsible deployment — the published record, the architectural controls, and what is explicitly not claimed.",
-      "content": "Trust Center Trust through evidence, privacy and responsible deployment. What the published record establishes, how the pipeline is designed to treat identity, which controls the architecture supports — and, just as plainly, what GaitAI does not claim. Registry definitions and evidence scope product-specific validation studies are published in the current evidence registry. Object.entries(siteFacts.terminology).map(([term,definition]) => ) Stated explicitly What GaitAI does not claim. The published record does not establish the following. Product documentation and demonstrations should be read within that context. notClaimed.map((item) => ( — not claimed )) Reviewing GaitAI for an environment of your own? Deployment requirements depend on the applicable environment, organization and jurisdiction. We would rather work through yours than publish a blanket answer. Security & privacy controls Or write directly:\nSections: What GaitAI does not claim. · Reviewing GaitAI for an environment of your own?",
+      "content": "Trust Center Trust through evidence, privacy and responsible deployment. What the published record establishes, how the pipeline is designed to treat identity, which controls the architecture supports — and, just as plainly, what GaitAI does not claim. Registry definitions and evidence scope siteFacts.counts.productValidationStudies === 0 ? \"Product-specific validation studies are not yet published in the current evidence registry.\" : `$ product-specific validation studies are published in the current evidence registry.` Object.entries(siteFacts.terminology).map(([term,definition]) => ) Stated explicitly What GaitAI does not claim. The published record does not establish the following. Product documentation and demonstrations should be read within that context. notClaimed.map((item) => ( — not claimed )) Reviewing GaitAI for an environment of your own? Deployment requirements depend on the applicable environment, organization and jurisdiction. We would rather work through yours than publish a blanket answer. Security & privacy controls Or write directly:\nSections: What GaitAI does not claim. · Reviewing GaitAI for an environment of your own?",
       "keywords": [
         "gaitai trust center",
         "how gaitai states evidence, privacy, security and responsible deployment — the published record, the architectural controls, and what is explicitly not claimed.",
@@ -14017,6 +14018,38 @@
       ]
     },
     {
+      "id": "page:evidence-categories",
+      "type": "page",
+      "title": "Product development, engineering verification, research and deployment at GaitAI",
+      "slug": "evidence-categories",
+      "url": "/trust/",
+      "family": "platform",
+      "category": "Trust",
+      "summary": "Yes: GaitAI has built real, working products. GaitAI Care is a personal and family health-record web application in service, with an Android early-access release, and GaitAI has signed native Android apps for MobilityCare and SecureVision. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.",
+      "content": "Product development: GaitAI has built working software: GaitAI Care, a personal and family health-record web application in service with an Android early-access release; signed native Android apps for MobilityCare (WalkScan and RehabTrack analyses) and SecureVision (CrowdSense and zone occupancy analyses); and 24 documented product modules across MobilityCare and SecureVision.\nCommercial availability: Commercial engagement starts with a product enquiry. Availability, deployment, integration and licensing are scoped with each organisation for its intended use, and pricing is provided on request rather than published.\nPublished research: GaitAI's published papers and granted patent establish the scientific foundation of its methods. They are research evidence, separate from product engineering and from product-specific validation.\nCustomer deployment and validation: Named customer deployments and product-specific clinical or benchmark validation results are published only when they are complete and authorised; none are published yet. The absence of a published product study means validation results are not yet public. It does not mean the product has not been developed.",
+      "keywords": [
+        "developed",
+        "built",
+        "built products",
+        "developed products",
+        "actually built",
+        "real product",
+        "working product",
+        "is it real",
+        "validation",
+        "validated",
+        "deployed",
+        "customers",
+        "commercially available",
+        "available",
+        "research",
+        "evidence",
+        "prototype"
+      ],
+      "relatedProducts": [],
+      "relatedResearch": []
+    },
+    {
       "id": "page:/",
       "type": "page",
       "title": "GaitAI",
@@ -14025,7 +14058,7 @@
       "family": "platform",
       "category": "Home",
       "summary": "GaitAI is a research-led AI platform for movement intelligence, organised into two product families.",
-      "content": "GaitAI turns human movement into structured intelligence across 24 product modules in two families: MobilityCare (12 clinical, sports, wearable and rehab modules) and SecureVision (12 privacy-aware security and safety modules).\n24 product modules on one movement-intelligence platform\nPlatform counters: 24 Product modules · 2 Product families · 8 Surfaced academic papers · 1 Granted patents\nHow movement becomes intelligence: Capture Movement — A short walking video, CCTV feed, or smartwatch signal — captured wherever the person is, contactless. · AI Understands Movement — Pose estimation, gait and activity feature extraction and sensor-fusion models translate motion into measurable signals. · Insight, Report or Dashboard — Movement reports, mobility scores, operator dashboards or safety alerts are generated automatically. · Clinician / Operator Acts — The right person — clinician, therapist, caregiver or security operator — receives the right signal, with the movement evidence behind it.\nRequest a demo, a pilot or a research collaboration: /#contact",
+      "content": "GaitAI turns human movement into structured intelligence across 24 product modules in two families: MobilityCare (12 clinical, sports, wearable and rehab modules) and SecureVision (12 privacy-aware security and safety modules).\n24 product modules on one movement-intelligence platform\nPlatform counters: 24 Product modules · 2 Product families · 8 Surfaced academic papers · 1 Granted patents\nHow movement becomes intelligence: Capture Movement — A short walking video, CCTV feed, or smartwatch signal — captured wherever the person is, contactless. · AI Understands Movement — Pose estimation, gait and activity feature extraction and sensor-fusion models translate motion into measurable signals. · Insight, Report or Dashboard — Movement reports, mobility scores, operator dashboards or safety alerts are generated automatically. · Clinician / Operator Acts — The right person — clinician, therapist, caregiver or security operator — receives the right signal, with the movement evidence behind it.\nProduct enquiries, deployment, commercial licensing or research collaboration: /#contact",
       "keywords": [
         "gaitai",
         "what is gaitai",
@@ -14711,19 +14744,47 @@
       "relatedResearch": []
     },
     {
+      "id": "page:/book-demo",
+      "type": "page",
+      "title": "Schedule a product consultation",
+      "slug": "book-demo",
+      "url": "/book-demo/",
+      "family": "platform",
+      "category": "Contact",
+      "summary": "Book a 15-minute introduction or a 30-minute product and technical consultation with GaitAI.",
+      "content": "Meetings are booked in the page through Cal.com: a 15-minute introduction for initial conversations, and a 30-minute product and technical consultation covering requirements, integration and deployment.\nThe contact form at /#contact and contact@gaitai.in remain available as written routes.",
+      "keywords": [
+        "demo",
+        "book a demo",
+        "meeting",
+        "book a meeting",
+        "consultation",
+        "schedule",
+        "call",
+        "product walkthrough"
+      ],
+      "relatedProducts": [],
+      "relatedResearch": []
+    },
+    {
       "id": "page:/#contact",
       "type": "page",
-      "title": "Contact, demo and pilot requests",
+      "title": "Product enquiries, deployment and licensing",
       "slug": "contact",
       "url": "/#contact",
       "family": "platform",
       "category": "Contact",
-      "summary": "The single contact form for demo, pilot, research and investor enquiries.",
-      "content": "Calls to action: Request a demo → /#contact · Discuss a pilot → /#contact · Research collaboration → /#contact · Investor enquiries → /#contact\nAll four routes lead to the contact form at /#contact.",
+      "summary": "The single contact form for product enquiries, deployment and integration, commercial licensing, research and investor enquiries. The official contact channel is contact@gaitai.in.",
+      "content": "Calls to action: Product enquiry → /#contact · Discuss deployment → /#contact · Research collaboration → /#contact · Investor enquiries → /#contact\nEvery route leads to the contact form at /#contact; the official email channel is contact@gaitai.in.",
       "keywords": [
         "demo",
         "contact",
-        "request a demo",
+        "product enquiry",
+        "enquiry",
+        "sales",
+        "licensing",
+        "commercial",
+        "deployment",
         "book",
         "trial",
         "get in touch",

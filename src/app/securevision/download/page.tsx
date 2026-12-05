@@ -5,8 +5,8 @@ import { SITE_URL, SOCIAL_IMAGES, socialCard } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const app = productApps.securevision;
-const TITLE = "GaitAI SecureVision for Android — Download the APK";
-const DESCRIPTION = "Download the GaitAI SecureVision Android app free: CrowdSense counts, zone occupancy and dwell from video, analysed on the device. Version, file size and SHA-256 of the signed APK.";
+const TITLE = "GaitAI SecureVision for Android — Release Information";
+const DESCRIPTION = "The GaitAI SecureVision Android app: CrowdSense counts, zone occupancy and dwell from video, analysed on the device. Release details and how customers and partners request access.";
 
 export const metadata: Metadata = {
   title: TITLE,

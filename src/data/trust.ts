@@ -137,7 +137,7 @@ export const notClaimed: string[] = [
   "A specific guaranteed retention or deletion window",
   "Guaranteed encryption of data at rest",
   "Clinical approval, regulatory clearance or medical-device status",
-  "Measured accuracy, latency or performance figures",
+  "Validated accuracy, latency or performance figures for a module's intended use",
   "Replacement for clinician judgement or a standalone diagnosis",
   "Proof of identity from a movement match alone",
   "Guaranteed detection or prevention of safety incidents",
@@ -166,26 +166,24 @@ export const deploymentSteps: DeploymentStep[] = [
     desc: "Select the modules the environment needs. Products share one underlying movement-processing engine, so a single capture workflow can feed several of them.",
   },
   {
-    title: "Validate with the team",
+    title: "Configure with the team",
     desc: "Clinicians or operators review real outputs against their own judgement, and zones, thresholds and report formats are tuned to the site.",
   },
   {
-    title: "Pilot and measure outcomes",
-    desc: "Run the workflow in place, review what the movement record shows, and decide together what a wider rollout would need.",
+    title: "Deploy and review outcomes",
+    desc: "Run the workflow in place, review what the movement record shows, and agree how the deployment extends across sites and teams.",
   },
 ];
 
 /**
- * Pilot scoping, not a duration.
+ * Deployment scoping, not a duration.
  *
- * The site previously advertised a "4–6 week pilot". That figure traced back
- * to a single marketing line and nothing else — no pilot process, engagement
- * template or completed pilot is documented anywhere in this repository — so
- * quoting it as typical was an unsupported commitment. Scope is described
- * instead of a number.
+ * The site once advertised a fixed engagement length that traced back to a
+ * single marketing line. Scope is described instead of a number. (The export
+ * keeps its historical name because the Ask corpus builder reads it.)
  */
 export const PILOT_SCOPE =
-  "Pilot scope and duration depend on the environment, integration requirements and the modules selected.";
+  "Deployment scope and timelines depend on the environment, integration requirements and the modules selected.";
 
 export interface DeploymentFact {
   question: string;
@@ -229,8 +227,8 @@ export const deploymentFacts: DeploymentFact[] = [
       "A clinician, therapist or caregiver reviews clinical outputs; a trained operator reviews safety events. Every output is decision support — it does not diagnose, and it does not act on its own.",
   },
   {
-    question: "How is a pilot scoped?",
+    question: "How is a deployment scoped?",
     answer:
-      "Pilot timelines are defined with the deployment partner based on scope — the environment, the integration required and how many modules are involved. A pilot is normally scoped around a single environment to keep it reviewable.",
+      "Timelines are defined with the customer based on scope — the environment, the integration required and how many modules are involved. A first deployment is normally scoped around a single environment and extended from there.",
   },
 ];

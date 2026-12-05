@@ -86,7 +86,7 @@ const dimensions: Dimension[] = [
     tone: "royal",
     eyebrow: "02 · Direction",
     title: "What we're building",
-    desc: "Taking the MobilityCare assessment products — WalkScan, FallRisk, RehabTrack and WatchCare — from platform to pilot-backed commercial workflows, alongside privacy-aware SecureVision deployments in campus and public-space environments.",
+    desc: "Taking the MobilityCare assessment products — WalkScan, FallRisk, RehabTrack and WatchCare — from platform to commercial deployment workflows, alongside privacy-aware SecureVision deployments in campus and public-space environments.",
     icon: <IconSystem />,
   },
   {

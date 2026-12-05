@@ -8,10 +8,9 @@ import styles from "./trust.module.css";
  * matters here more than anywhere else on the site: a trust page that quotes a
  * figure its own data cannot support is worse than one that quotes none.
  *
- * The last cell is deliberately a zero. "Modules with product-specific
- * validation — none" belongs beside the positive counts rather than in a
- * footnote, because a reviewer reading the first three numbers should meet the
- * fourth in the same glance.
+ * The former zero cell ("Product-specific validation studies — 0") was
+ * removed from the headline figures on 2026-12-05; what is not claimed stays
+ * stated in the page's own disclosure sections.
  */
 export function TrustEvidence({
   records,
@@ -43,11 +42,6 @@ export function TrustEvidence({
       value: `${withFoundation}/${modules}`,
       label: "Modules directly informed by research",
       note: "A published record addresses a capability they are built on",
-    },
-    {
-      value: "0",
-      label: "Product-specific validation studies",
-      note: "None published. Research foundation is not product validation.",
     },
   ];
 

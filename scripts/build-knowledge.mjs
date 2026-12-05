@@ -1093,7 +1093,7 @@ async function main() {
         "Deployment steps",
         trust.deploymentSteps.map((s) => `${s.title} — ${s.desc}`),
       ),
-      para("Pilot scope", trust.PILOT_SCOPE),
+      para("Deployment scope", trust.PILOT_SCOPE),
       para("How to start", `${content.ctas.pilot.label} at ${route(content.ctas.pilot.href.replace(/\/#.*/, ""))}#contact`),
     ),
     keywords: [
@@ -1400,6 +1400,40 @@ async function main() {
   // Where things live. Derived from navLinks and the canonical counters, so a
   // renamed section renames itself here too.
   const nav = [
+    /* Five kinds of evidence that must never be conflated: a product that has
+       been built, its commercial availability, internal engineering
+       verification, published research and customer deployment. Without this
+       record "no published validation study" was read as "no product". Only
+       products this site presents are named here. */
+    {
+      id: "page:evidence-categories",
+      url: "/trust",
+      title: "Product development, engineering verification, research and deployment at GaitAI",
+      category: "Trust",
+      /* Plain, separate sentences: a small model read a single list of
+         "verification, research and customer deployment" as things that had
+         all happened. Each claim stands alone; the negatives are explicit. */
+      summary: `Yes: GaitAI has built real, working products. GaitAI Care is a personal and family health-record web application in service, with an Android early-access release, and GaitAI has signed native Android apps for MobilityCare and SecureVision. They are not research prototypes or demos. Product-specific validation results are not yet published. Named customer deployments are not yet published.`,
+      content: block(
+        para(
+          "Product development",
+          `GaitAI has built working software: GaitAI Care, a personal and family health-record web application in service with an Android early-access release; signed native Android apps for MobilityCare (WalkScan and RehabTrack analyses) and SecureVision (CrowdSense and zone occupancy analyses); and ${products.productCount} documented product modules across MobilityCare and SecureVision.`,
+        ),
+        para(
+          "Commercial availability",
+          "Commercial engagement starts with a product enquiry. Availability, deployment, integration and licensing are scoped with each organisation for its intended use, and pricing is provided on request rather than published.",
+        ),
+        para(
+          "Published research",
+          "GaitAI's published papers and granted patent establish the scientific foundation of its methods. They are research evidence, separate from product engineering and from product-specific validation.",
+        ),
+        para(
+          "Customer deployment and validation",
+          "Named customer deployments and product-specific clinical or benchmark validation results are published only when they are complete and authorised; none are published yet. The absence of a published product study means validation results are not yet public. It does not mean the product has not been developed.",
+        ),
+      ),
+      keywords: ["developed", "built", "built products", "developed products", "actually built", "real product", "working product", "is it real", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
+    },
     {
       url: "/",
       title: "GaitAI",
@@ -1417,7 +1451,7 @@ async function main() {
           "How movement becomes intelligence",
           products.workflowStages.map((s) => `${s.title} — ${s.desc ?? s.description ?? ""}`),
         ),
-        para("Request a demo, a pilot or a research collaboration", "/#contact"),
+        para("Product enquiries, deployment, commercial licensing or research collaboration", "/#contact"),
       ),
       keywords: ["gaitai", "what is gaitai", "platform", "movement intelligence", "overview", "about"],
       /* The company is an entity too, and it points at its founder — so "who
@@ -1807,18 +1841,29 @@ async function main() {
       keywords: ["investors", "investment", "funding"],
     },
     {
-      url: "/#contact",
-      title: "Contact, demo and pilot requests",
+      url: "/book-demo",
+      title: "Schedule a product consultation",
       category: "Contact",
-      summary: "The single contact form for demo, pilot, research and investor enquiries.",
+      summary: "Book a 15-minute introduction or a 30-minute product and technical consultation with GaitAI.",
+      content: block(
+        "Meetings are booked in the page through Cal.com: a 15-minute introduction for initial conversations, and a 30-minute product and technical consultation covering requirements, integration and deployment.",
+        "The contact form at /#contact and contact@gaitai.in remain available as written routes.",
+      ),
+      keywords: ["demo", "book a demo", "meeting", "book a meeting", "consultation", "schedule", "call", "product walkthrough"],
+    },
+    {
+      url: "/#contact",
+      title: "Product enquiries, deployment and licensing",
+      category: "Contact",
+      summary: "The single contact form for product enquiries, deployment and integration, commercial licensing, research and investor enquiries. The official contact channel is contact@gaitai.in.",
       content: block(
         para(
           "Calls to action",
           Object.values(content.ctas).map((c) => `${c.label} → ${c.href}`),
         ),
-        "All four routes lead to the contact form at /#contact.",
+        "Every route leads to the contact form at /#contact; the official email channel is contact@gaitai.in.",
       ),
-      keywords: ["demo", "contact", "request a demo", "book", "trial", "get in touch", "pilot", "talk to"],
+      keywords: ["demo", "contact", "product enquiry", "enquiry", "sales", "licensing", "commercial", "deployment", "book", "trial", "get in touch", "pilot", "talk to"],
     },
   ];
 

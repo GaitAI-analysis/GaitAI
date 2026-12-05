@@ -49,7 +49,7 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
             <span className={styles.status}>{app.release.status.toUpperCase()} · ANDROID</span>
             <div className={styles.actions}>
               <Link href={app.downloadHref} className={styles.primary}>
-                Download Android App <span aria-hidden="true">↓</span>
+                Release information <span aria-hidden="true">→</span>
               </Link>
               <Link href={ctas.demo.href} className={styles.secondary}>
                 {ctas.demo.label} <span aria-hidden="true">→</span>
@@ -100,14 +100,14 @@ export function AppShowcase({ app: appId }: { app: ProductAppId }) {
             <p>{app.release.detail}</p>
             <div className={styles.actions}>
               <Link href={app.downloadHref} className={styles.primary}>
-                Download Android App
+                Release information
               </Link>
               <Link href={ctas.demo.href} className={styles.secondary}>
                 {ctas.demo.label}
               </Link>
             </div>
             <p className={styles.small}>
-              Version {app.release.version} (build {app.release.build}) · {app.android} · free download.
+              Version {app.release.version} (build {app.release.build}) · {app.android} · signed GaitAI release.
             </p>
           </div>
         </div>

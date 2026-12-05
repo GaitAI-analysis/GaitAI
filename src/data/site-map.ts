@@ -154,7 +154,7 @@ export const siteMap: AtlasNode = {
           route: "/mobilitycare/",
           description: "Clinical movement intelligence",
           family: "mobilitycare",
-          children: [...productLeaves("mobilitycare"), { id: "mobilitycare-download", label: "Android app", route: "/mobilitycare/download/", description: "Download the APK and install", family: "mobilitycare" }],
+          children: [...productLeaves("mobilitycare"), { id: "mobilitycare-download", label: "Android app", route: "/mobilitycare/download/", description: "Release information and access requests", family: "mobilitycare" }],
         },
         {
           id: "securevision",
@@ -162,7 +162,7 @@ export const siteMap: AtlasNode = {
           route: "/securevision/",
           description: "Privacy-aware movement intelligence for public space",
           family: "securevision",
-          children: [...productLeaves("securevision"), { id: "securevision-download", label: "Android app", route: "/securevision/download/", description: "Download the APK and install", family: "securevision" }],
+          children: [...productLeaves("securevision"), { id: "securevision-download", label: "Android app", route: "/securevision/download/", description: "Release information and access requests", family: "securevision" }],
         },
       ],
     },
@@ -306,16 +306,16 @@ export const siteMap: AtlasNode = {
       children: [
         {
           id: "contact",
-          label: "Request a demo",
+          label: "Product enquiry",
           route: "/#contact",
           description: "The one contact form on the site",
           family: "neutral",
         },
         {
           id: "book-demo",
-          label: "Book a demo",
+          label: "Schedule a meeting",
           route: "/book-demo/",
-          description: "A 15- or 30-minute meeting, booked in the page",
+          description: "A 15- or 30-minute product consultation, booked in the page",
           family: "neutral",
         },
         {

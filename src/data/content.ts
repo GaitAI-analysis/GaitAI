@@ -146,7 +146,7 @@ export const navLinks: readonly NavItem[] = [
       },
       {
         label: "Wiki",
-        href: "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki",
+        href: "/insights/wiki",
         description: "Product architecture and technical documentation",
       },
     ],
@@ -196,8 +196,8 @@ export const navLinks: readonly NavItem[] = [
 export type CtaFamily = "demo" | "pilot" | "research" | "investor";
 
 export const ctas: Record<CtaFamily, { label: string; href: string }> = {
-  demo: { label: "Request a demo", href: "/#contact" },
-  pilot: { label: "Discuss a pilot", href: "/#contact" },
+  demo: { label: "Product enquiry", href: "/#contact" },
+  pilot: { label: "Discuss deployment", href: "/#contact" },
   research: { label: "Research collaboration", href: "/#contact" },
   investor: { label: "Investor enquiries", href: "/#contact" },
 };

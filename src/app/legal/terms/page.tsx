@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, mailto, CONTACT_FORM_HREF } from "@/data/contact";
@@ -6,7 +7,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/legal/terms" },
   title: "Terms of use",
   description:
-    "Terms covering use of the GaitAI website: informational content, demo requests, intellectual property, acceptable use, and the basis on which product information and demo visuals are published.",
+    "Terms covering use of the GaitAI website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.",
+  ...socialCard({ title: "Terms of use | GaitAI", description: "Terms covering use of the GaitAI website: informational content, product enquiries, intellectual property, acceptable use, and the basis on which product information and visualisations are published.", path: "/legal/terms/" }),
 };
 
 /**
@@ -50,12 +52,12 @@ export default function TermsPage() {
         develops.
       </p>
       <p className="mt-4 text-soft-gray">
-        Dashboards, reports, consoles and console footage shown on this site
-        use{" "}
+        Where an interactive figure, visualisation or animation on this site
+        shows{" "}
         <span className="text-soft-white">
-          illustrative example values, labelled as such
+          example values
         </span>
-        . They are design demonstrations, not measured results, not output from
+        , they are design visualisations, not measured results, not output from
         a real assessment, and not data from any real person or organisation.
       </p>
 
@@ -99,7 +101,7 @@ export default function TermsPage() {
       </p>
 
       <h2 className="mt-12 font-display text-xl text-soft-white">
-        Demo and contact requests
+        Product enquiries and contact requests
       </h2>
       <p className="mt-4 text-soft-gray">
         Submitting the form is a request to be contacted — it does not create
@@ -181,7 +183,7 @@ export default function TermsPage() {
       </h2>
       <p className="mt-4 text-soft-gray">
         This site links to publishers, patent registries and other external
-        sites, and uses third-party services to deliver the demo form,
+        sites, and uses third-party services to deliver the enquiry form,
         comments and embedded media. Those destinations and providers apply
         their own terms and privacy practices, which we don&apos;t control.
       </p>

@@ -9,7 +9,7 @@ import { SITE_URL, SOCIAL_IMAGES, organizationRef, socialCard } from "@/lib/seo"
 /* Named for what people search for — "personal health record app",
    "family medical records" — with the product name first, because the
    product is new and the category is not. */
-const CARE_TITLE = "GaitAI Care — Personal Health Record App for You and Your Family";
+const CARE_TITLE = "GaitAI Care — Personal & Family Health Record App";
 const CARE_DESCRIPTION =
   "Organise family medical records in one private place: medical reports, prescriptions, medication and vaccination history, illness timelines and daily care notes. Web app and Android Early Access.";
 
@@ -38,7 +38,6 @@ const CARE_JSON_LD = {
   operatingSystem: "Web, Android 7.0 or later",
   softwareVersion: care.release.version,
   releaseNotes: `${SITE_URL}${care.download}`,
-  installUrl: care.web,
   screenshot: `${SITE_URL}${SOCIAL_IMAGES.care.url}`,
   featureList: [
     "Separate profiles for family members and people in your care",

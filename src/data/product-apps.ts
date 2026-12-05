@@ -1,4 +1,4 @@
-import { DEMO_EMAIL } from "./contact";
+import { PUBLIC_CONTACT_EMAIL } from "./contact";
 
 /**
  * THE TWO ANDROID APPS — MobilityCare and SecureVision — as the website
@@ -108,13 +108,13 @@ export function appScreenSrc(app: ProductAppId, screen: string, theme: "light" |
   return `/images/apps/${app}/${screen}-${theme}-${width}.webp`;
 }
 
-/** Pre-filled access request — the mailbox is the public demo address. */
+/** Pre-filled access request — the official contact address. */
 export function androidAccessMailto(app: ProductApp) {
   const subject = encodeURIComponent(`${app.name} Android app — access request`);
   const body = encodeURIComponent(
     `Hello GaitAI,\n\nI would like early access to the ${app.name} Android app.\n\nOrganisation:\nRole:\nAndroid device and version:\nWhat I would like to analyse:\n`,
   );
-  return `mailto:${DEMO_EMAIL}?subject=${subject}&body=${body}`;
+  return `mailto:${PUBLIC_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 const SHARED_PRIVACY = [
@@ -224,10 +224,11 @@ export const productApps: Record<ProductAppId, ProductApp> = {
       note: "A browser demonstration of pose tracking on this site — not the app.",
     },
     release: {
-      status: "Public release · subscription required",
+      status: "Available on request",
       detail:
-        "Version 0.2.0 (build 3) is a public release, free to download and signed with the GaitAI release key. Sign in with a GaitAI account inside the app; analysis, history and reports unlock with an active subscription, chosen and paid for in the app.",
-      publicApk: "https://github.com/GaitAI-analysis/GaitAI/releases/download/android-v0.2.0/GaitAI-MobilityCare-0.2.0-build3.apk",
+        "Version 0.2.0 (build 3) is a signed GaitAI release, provided to customers and partners on request. Contact GaitAI for access, licensing and deployment information.",
+      /* Not published: the corporate site carries no executable download links (2026-12-05). */
+      publicApk: null,
       version: "0.2.0",
       build: 3,
       bytes: 96573864,
@@ -332,10 +333,11 @@ export const productApps: Record<ProductAppId, ProductApp> = {
       },
     ],
     release: {
-      status: "Public release · subscription required",
+      status: "Available on request",
       detail:
-        "Version 0.2.0 (build 3) is a public release, free to download and signed with the GaitAI release key. Sign in with a GaitAI account inside the app; analysis, history and reports unlock with an active subscription, chosen and paid for in the app.",
-      publicApk: "https://github.com/GaitAI-analysis/GaitAI/releases/download/android-v0.2.0/GaitAI-SecureVision-0.2.0-build3.apk",
+        "Version 0.2.0 (build 3) is a signed GaitAI release, provided to customers and partners on request. Contact GaitAI for access, licensing and deployment information.",
+      /* Not published: the corporate site carries no executable download links (2026-12-05). */
+      publicApk: null,
       version: "0.2.0",
       build: 3,
       bytes: 96610520,

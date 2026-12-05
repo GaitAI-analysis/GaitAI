@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/seo";
 import Link from "next/link";
 import { PublicationBrowser } from "@/components/insights/PublicationBrowser";
 import { InsightsDiscovery } from "@/components/insights/InsightsDiscovery";
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: { params: { page: string } })
     title: `GaitAI Insights — Page ${page}`,
     description: `Older ideas, research, product stories and updates from GaitAI. Page ${page}.`,
     alternates: { canonical: `/insights/page/${page}` },
+    ...socialCard({ title: `GaitAI Insights — Page ${page} | GaitAI`, description: `Older ideas, research, product stories and updates from GaitAI. Page ${page}.`, path: `/insights/page/${page}/` }),
   };
 }
 

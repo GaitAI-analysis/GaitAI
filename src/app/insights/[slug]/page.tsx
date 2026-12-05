@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import type { Metadata } from "next";
+import { fitTitle, headlineLead } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -69,8 +70,10 @@ export function generateMetadata({
     alt: article.hero.alt,
   };
 
+  const searchResultTitle = fitTitle(article.seo.title, headlineLead(article.seo.title));
+
   return {
-    title: article.seo.title,
+    title: searchResultTitle,
     description: article.seo.description,
     keywords: article.tags,
     authors: [{ name: INSIGHTS_AUTHOR }],

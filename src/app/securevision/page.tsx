@@ -25,7 +25,7 @@ import { SITE_URL, SOCIAL_IMAGES, organizationRef, socialCard } from "@/lib/seo"
    "anomaly detection" — because that is what a security or operations
    manager types before they have heard of SecureVision. The page's own
    vocabulary (privacy-aware movement intelligence) stays in the hero. */
-const SECURE_TITLE = "SecureVision — AI CCTV Video Analytics for Security Monitoring";
+const SECURE_TITLE = "SecureVision — AI Video Analytics for Security Monitoring";
 const SECURE_DESCRIPTION = `Privacy-aware AI video analytics for existing CCTV: anomaly detection, crowd analytics, worker-safety and campus monitoring, plus authorised forensic gait analysis — ${secureProducts.length} SecureVision modules from GaitAI.`;
 
 export const metadata: Metadata = {

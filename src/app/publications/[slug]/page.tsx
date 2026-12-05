@@ -18,7 +18,7 @@ import { DiscussionMount } from "@/components/comments/DiscussionMount";
 import { ctas } from "@/data/content";
 import { postToPublicationStory, readPublicationStories } from "@/lib/publication-store";
 import { assetPath } from "@/lib/paths";
-import { socialCard } from "@/lib/seo";
+import { fitDescription, fitTitle, headlineLead, socialCard } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -46,8 +46,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const publication = allPublications.find((p) => p.id === params.slug);
   if (publication) {
-    const title = `${publication.title} — GaitAI Research`;
-    const description = `${publication.venue} · ${publication.publisher} · ${publication.year}. ${publication.abstract ?? ""}`.trim();
+    const title = fitTitle(`${publication.title} — GaitAI Research`, publication.title, headlineLead(publication.title));
+    const description = fitDescription(`${publication.venue} · ${publication.publisher} · ${publication.year}. ${publication.abstract ?? ""}`.trim());
     return {
       title,
       description,

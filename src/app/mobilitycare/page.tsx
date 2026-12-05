@@ -31,7 +31,7 @@ import { SITE_URL, SOCIAL_IMAGES, organizationRef, socialCard } from "@/lib/seo"
 /* Named for the searches a physiotherapist, geriatrician or care-home lead
    actually makes — "AI gait analysis", "clinical mobility assessment",
    "fall-risk screening" — rather than the platform's own phrase. */
-const MOBILITY_TITLE = "MobilityCare — AI Gait Analysis & Clinical Mobility Assessment";
+const MOBILITY_TITLE = "MobilityCare — AI Gait Analysis & Mobility Assessment";
 const MOBILITY_DESCRIPTION = `Video-based AI gait analysis for physiotherapy and rehabilitation, elderly mobility monitoring and fall-risk screening, with clinician-ready reports — ${mobilityProducts.length} MobilityCare modules from GaitAI, no markers or gait lab required.`;
 
 export const metadata: Metadata = {
@@ -250,7 +250,7 @@ export default function MobilityCarePage() {
                   href="/#contact"
                   className="mt-8 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-300 transition-colors hover:text-teal-200"
                 >
-                  Pilot WalkScan in your clinic
+                  Discuss WalkScan for your clinic
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -561,7 +561,7 @@ export default function MobilityCarePage() {
                   MobilityCare for your clinic, hospital, academy or care home
                 </span>
                 <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-                  Pilot GaitAI with your team.
+                  Bring MobilityCare to your organisation.
                 </h2>
               </div>
               <div className="flex gap-3">
@@ -570,7 +570,7 @@ export default function MobilityCarePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/products#deploy" className="btn-ghost">
-                  How a pilot runs
+                  How deployment works
                 </Link>
               </div>
             </div>

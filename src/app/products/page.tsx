@@ -175,7 +175,7 @@ export default function ProductsPage() {
                   {ctas.pilot.label}
                 </span>
                 <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-                  Not sure which products fit? We&apos;ll help you scope a pilot.
+                  Not sure which products fit? We&apos;ll help you scope a deployment.
                 </h2>
               </div>
               <div className="flex flex-wrap gap-3">

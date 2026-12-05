@@ -293,7 +293,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
         ...sampleItem,
         { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related products" },
-        { id: "pilot", label: "Pilot" },
+        { id: "pilot", label: "Enquiry" },
       ];
     }
     const items: NavItem[] = [
@@ -316,7 +316,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
       { id: "integration", label: "Integration" },
       { id: "limitations", label: "Limitations" },
       { id: "related", label: "Related products" },
-      { id: "pilot", label: "Pilot" }
+      { id: "pilot", label: "Enquiry" }
     );
     return items;
   }, [detail, view, hasEvidence, hasSample]);
@@ -456,7 +456,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
 
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/#contact" className="btn-primary" onClick={() => trackInsightEvent("product_demo_clicked", { product: product.id, placement: "hero" })}>
-                  Request a pilot
+                  Product enquiry
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button

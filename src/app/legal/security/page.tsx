@@ -1,3 +1,4 @@
+import { socialCard } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notClaimed, privacyControls } from "@/data/trust";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: "Security & privacy controls",
   description:
     "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.",
+  ...socialCard({ title: "Security & privacy controls | GaitAI", description: "What GaitAI's architecture supports, control by control: processing location, identity-not-required workflows, face blur, retention, role-based access, audit logs, consent and biometric governance — and what is explicitly not claimed.", path: "/legal/security/" }),
 };
 
 /**
@@ -89,7 +91,7 @@ export default function SecurityPage() {
           {
             topic: "Form submissions",
             detail:
-              "Demo and contact requests are delivered by Formspree, a third-party form processor. Fields are interest, name, work email, organization and message — no health or clinical data is requested.",
+              "Product enquiries and contact requests are delivered by Formspree, a third-party form processor. Fields are interest, name, work email, organization and message — no health or clinical data is requested.",
           },
           {
             topic: "Comments",
@@ -189,7 +191,7 @@ export default function SecurityPage() {
           >
             Deploy GaitAI
           </Link>{" "}
-          — inputs, outputs, integration and pilot shape.
+          — inputs, outputs, integration and deployment shape.
         </li>
       </ul>
 

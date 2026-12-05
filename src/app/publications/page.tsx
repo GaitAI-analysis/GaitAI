@@ -277,7 +277,7 @@ export default function PublicationsPage() {
                   Research · Collaborate
                 </span>
                 <h2 className="mt-5 font-display text-display-md text-balance text-soft-white">
-                  Want to collaborate on a paper, pilot or research programme?
+                  Want to collaborate on a paper, clinical study or research programme?
                 </h2>
               </div>
               <Link href="/#contact" className="btn-primary shrink-0">

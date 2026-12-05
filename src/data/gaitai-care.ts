@@ -4,13 +4,15 @@ export const gaitaiCare = {
   tagline: "Your health records. Your history. Your insights.",
   description: "A personal and family health-record organiser. Keep medical documents, medicines and everyday care together, with a history you can return to.",
   href: "/gaitai-care/",
-  web: "https://care.gaitai.in/",
+  /** Access is arranged through GaitAI; the corporate site never links the running application. */
+  access: "mailto:contact@gaitai.in?subject=GaitAI%20Care%20%C2%B7%20Access%20request",
   download: "/gaitai-care/download/",
   /** The launch announcement of 13 October 2026, at a permanent address. */
   launch: "/gaitai-care/launch/",
   launchDate: "2026-10-13",
   privacy: "https://care.gaitai.in/privacy.html",
-  documentation: "https://gaitai-wiki.gait-ai-founder.workers.dev/insights/wiki/gaitai-care/",
+  /** The public explanation page for the private technical documentation. */
+  documentation: "/insights/wiki/gaitai-care/",
   release: {
     version: "1.0.0",
     bytes: 4602976,

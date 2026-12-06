@@ -124,7 +124,7 @@ export function VisitorIntent() {
               ) : (
                 <p className={styles.noStack}>
                   {selected.environmentId || selected.objectiveId
-                    ? "No module is documented for this combination yet. The product finder shows the closest documented mixes."
+                    ? "No single module covers this combination yet. The product finder shows the closest matches."
                     : "This path is about the platform as a whole rather than one module mix, so it opens the pages below instead of a stack."}
                 </p>
               )}

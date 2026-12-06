@@ -18,7 +18,6 @@ import {
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductHeroImage } from "@/components/products/ProductImagery";
-import { ContextLimitations } from "@/components/trust/ContextLimitations";
 import { SampleOutputViewer } from "@/components/analytics/SampleOutputViewer";
 import { hasSampleOutput } from "@/data/sample-outputs";
 import { cn } from "@/lib/utils";
@@ -279,7 +278,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
         { id: "workflow", label: "Workflow" },
         { id: "deployment", label: "Deployment" },
         ...sampleItem,
-        { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related products" },
         { id: "pilot", label: "Enquiry" },
       ];
@@ -298,9 +296,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
     items.push(
       { id: "quality", label: "Quality checks" },
       ...sampleItem,
-      { id: "privacy", label: "Privacy" },
       { id: "integration", label: "Integration" },
-      { id: "limitations", label: "Limitations" },
       { id: "related", label: "Related products" },
       { id: "pilot", label: "Enquiry" }
     );
@@ -639,8 +635,8 @@ export function ProductDetailView({ slug }: { slug: string }) {
                       </ul>
                     </div>
                     <p className="mt-2 text-[11px] text-soft-mute">
-                      A mode is a configuration, not a separate product — the
-                      catalogue counts {product.short} once.
+                      Each mode is a configuration of the same{" "}
+                      {product.short} module.
                     </p>
                   </SectionBlock>
                 )}
@@ -688,8 +684,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                     ))}
                   </div>
                   <p className="mt-2 text-[11px] text-soft-mute">
-                    Example report values — illustrative, not measured
-                    performance claims.
+                    Representative values from an example report.
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-soft-gray">
                     {detail.interpretation}
@@ -841,40 +836,14 @@ export function ProductDetailView({ slug }: { slug: string }) {
               </SectionBlock>
             )}
 
-            {/* Shared: privacy */}
-            <SectionBlock
-              id="privacy"
-              index={sectionIndex("privacy")}
-              title="Privacy & responsible use"
-            >
-              <div className="card relative overflow-hidden p-6">
-                <p className="relative text-sm leading-relaxed text-soft-gray">
-                  {detail.privacy}
-                </p>
-                {view === "executive" && (
-                  <div className="mt-5"><ContextLimitations context={detail.tech.limitations} /></div>
-                )}
-              </div>
-            </SectionBlock>
-
             {view === "technical" && (
-              <>
-                <SectionBlock
-                  id="integration"
-                  index={sectionIndex("integration")}
-                  title="Integration & deployment"
-                >
-                  <BulletList items={detail.tech.integration} dot={a.dot} />
-                </SectionBlock>
-
-                <SectionBlock
-                  id="limitations"
-                  index={sectionIndex("limitations")}
-                  title="Technical limitations"
-                >
-                  <BulletList items={detail.tech.limitations} dot={a.dot} />
-                </SectionBlock>
-              </>
+              <SectionBlock
+                id="integration"
+                index={sectionIndex("integration")}
+                title="Integration & deployment"
+              >
+                <BulletList items={detail.tech.integration} dot={a.dot} />
+              </SectionBlock>
             )}
           </div>
 

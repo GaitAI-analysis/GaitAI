@@ -106,7 +106,7 @@ export const privacyStages: PrivacyStage[] = [
 
 /** Stated on the instrument, every time it renders. Not optional. */
 export const PRIVACY_LENS_BOUNDARY =
-  "An illustrative architecture diagram, not a product specification or a measurement. It shows minimisation and transformation — not anonymity: pose and gait can themselves carry identifying information, which is why GaitAI researches the question rather than claiming it away.";
+  "An illustrative architecture diagram showing data minimisation and transformation. Pose and gait can still carry identifying information, so minimisation is not presented as anonymity.";
 
 /**
  * The scope line. This is the single most important sentence on the

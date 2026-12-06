@@ -51,7 +51,7 @@ export function PublicationTraceability({ publication }: { publication: Publicat
           {area.boundary && <p className="mt-4 max-w-3xl text-xs leading-relaxed text-soft-mute">{area.boundary.note}</p>}
         </div>
       ))}
-      <Link href="/research/evidence/" className="mt-6 inline-block text-xs font-semibold text-cyan-300 underline underline-offset-4">Inspect the evidence index →</Link>
+      <Link href="/research/evidence/" className="mt-6 inline-block text-xs font-semibold text-cyan-300 underline underline-offset-4">Explore research and evidence →</Link>
     </section>
   );
 }

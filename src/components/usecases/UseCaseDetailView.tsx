@@ -69,7 +69,6 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
         { id: "mix", label: "Product mix" },
         { id: "workflow", label: "Example workflow" },
         { id: "outcome", label: "Expected outputs" },
-        { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related use cases" },
         { id: "pilot", label: "Enquiry" },
       ];
@@ -80,7 +79,6 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
       { id: "pipeline", label: "Combined pipeline" },
       { id: "signals", label: "Signals & outputs" },
       { id: "deployment", label: "Deployment configuration" },
-      { id: "privacy", label: "Privacy" },
       { id: "related", label: "Related use cases" },
       { id: "pilot", label: "Enquiry" },
     ];
@@ -304,33 +302,6 @@ export function UseCaseDetailView({ slug }: { slug: string }) {
               </>
             )}
 
-            <SectionBlock
-              id="privacy"
-              index={view === "executive" ? "06" : "05"}
-              title="Privacy & responsible use"
-            >
-              <div className="card relative overflow-hidden p-6">
-                <p className="relative text-sm leading-relaxed text-soft-gray">
-                  {detail.privacy}
-                </p>
-                <div className="relative mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/[0.06] pt-4">
-                  <Link
-                    href="/legal/security"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300 transition-colors hover:text-emerald-200"
-                  >
-                    Privacy &amp; security controls
-                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    href="/research/#evidence-map"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300 transition-colors hover:text-cyan-200"
-                  >
-                    Research basis
-                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </SectionBlock>
           </div>
 
           {/* Contents navigator */}

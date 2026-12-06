@@ -105,18 +105,12 @@ export default function TrustPage() {
       <section className="section border-t border-white/[0.07]">
         <div className="container-wide">
           <TrustMatrix />
-          <details className="mb-8 rounded-xl border border-white/10 p-5 text-sm text-soft-gray">
-            <summary className="cursor-pointer font-semibold text-soft-white">Registry definitions and evidence scope</summary>
-            <p className="mt-4">{siteFacts.academicReferences.scope}</p>
-            <p className="mt-3">{siteFacts.counts.productValidationStudies === 0 ? "Product-specific validation is reported separately from the research record." : `${siteFacts.counts.productValidationStudies} product-specific validation studies are published in the current evidence registry.`}</p>
-            <dl className="mt-4 space-y-3">{Object.entries(siteFacts.terminology).map(([term,definition]) => <div key={term}><dt className="font-semibold text-soft-white">{term.replace(/([A-Z])/g, " $1").toLowerCase()}</dt><dd>{definition}</dd></div>)}</dl>
-          </details>
           <div className={styles.pillars}>
             <Reveal>
               <TrustPillar
                 index="01"
                 title="Evidence"
-                lead="Research establishes the methodological foundation. Product-specific validation establishes fitness for a particular use. The two are stated separately everywhere on this site."
+                lead="Research establishes the methodological foundation; product-specific validation establishes fitness for a particular use."
                 rows={[
                   {
                     label: "Published record",
@@ -128,7 +122,7 @@ export default function TrustPage() {
                   },
                   {
                     label: "Modules with a research foundation",
-                    value: `${evidenceTotals.withResearchFoundation} of ${evidenceTotals.modules} are directly informed: a published record addresses a capability they are built on. ${evidenceTotals.withArchitecturalResearch} more reach research only through shared platform capabilities, listed separately on each module page.`,
+                    value: `${evidenceTotals.withResearchFoundation} of ${evidenceTotals.modules} are directly informed: a published record addresses a capability they are built on. ${evidenceTotals.withArchitecturalResearch} more draw on research through shared platform capabilities.`,
                   },
                   {
                     label: "Product-specific validation",
@@ -168,7 +162,7 @@ export default function TrustPage() {
                   {
                     label: "Anonymity",
                     value:
-                      "Not guaranteed. Privacy-aware architecture is not a guarantee of anonymity, and the site does not claim one.",
+                      "Not guaranteed. Privacy-aware architecture minimises identifiable data rather than guaranteeing anonymity.",
                   },
                 ]}
                 links={[
@@ -185,7 +179,7 @@ export default function TrustPage() {
               <TrustPillar
                 index="03"
                 title="Security"
-                lead="These are architectural capabilities of the GaitAI pipeline rather than a description of a running deployment. What a given site enables is agreed with it."
+                lead="Architectural capabilities of the GaitAI pipeline. What a given site enables is agreed with that organisation."
                 rows={securityRows}
                 links={[
                   {
@@ -210,7 +204,7 @@ export default function TrustPage() {
                   {
                     label: "Explainability",
                     value:
-                      "An indicator surfaces the named signals that drove it rather than a confidence score, so a reviewer can sanity-check the call.",
+                      "An indicator surfaces the named signals that drove it rather than a confidence score, so reviewers can see what drove it.",
                   },
                   {
                     label: "Identity capabilities",

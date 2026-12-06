@@ -471,7 +471,7 @@ export default function MobilityCarePage() {
                 <span className="text-gradient">Five is a trajectory.</span>
               </>
             }
-            description="Scrub five illustrative sessions and watch the readings change. Nothing here is measured — the point is the shape a repeated record has, and what a single assessment cannot show."
+            description="Scrub five sample sessions and watch the readings change — the shape a repeated record has, and what a single assessment cannot show."
             align="left"
           />
           <div className="mt-12">

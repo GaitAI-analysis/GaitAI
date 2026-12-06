@@ -141,7 +141,7 @@ export const MOBILITY_EXPLAIN = {
     "A substitute for clinical judgement",
   ],
   footnote:
-    "Directions only. GaitAI outputs are AI-generated movement metrics intended as decision support — the contribution of each factor is not presented as a weight, because this demonstration has no measured model behind it.",
+    "Each factor is shown as a direction of influence rather than a weight. GaitAI outputs are AI-generated movement metrics intended as decision support.",
 };
 
 // ============================================================================

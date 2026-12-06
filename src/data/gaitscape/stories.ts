@@ -43,7 +43,7 @@ export const gaitscapeStories: readonly GaitscapeStory[] = [
   {
     id: "research",
     title: "How research informs a GaitAI capability",
-    context: "Research provenance, not product validation. Directly informed and architectural connections remain distinct in the evidence index.",
+    context: "How published research connects to the capabilities a GaitAI product is built on.",
     steps: [
       { nodeId: "res-pose-gait", explanation: "The linked IET Biometrics publication studies pose-based gait recognition. Its published subject sets the scope of this connection." },
       { nodeId: "cap-pose", explanation: "Pose estimation is a capability informed by that research area. GaitAI's implementation is a subsequent platform build." },

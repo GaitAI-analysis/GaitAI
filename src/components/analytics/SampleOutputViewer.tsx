@@ -208,11 +208,6 @@ export function SampleOutputViewer({
 
             <TabBody tab={tab} />
 
-            <p className={`${styles.note} ${viewer.footer}`}>
-              Field names and output names come from the module&apos;s
-              documented specification. The values are invented for
-              illustration.
-            </p>
           </Panel>
         )}
       </div>

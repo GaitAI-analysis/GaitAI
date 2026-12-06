@@ -42,7 +42,7 @@ const footerLinks = [
     ],
   },
   {
-    heading: "Evidence",
+    heading: "Research & Resources",
     items: [
       { label: "Research", href: "/research" },
       { label: "Publications", href: "/publications" },

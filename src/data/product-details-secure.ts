@@ -524,7 +524,7 @@ const secureDetailRecords: ProductDetail[] = [
       { value: "Privacy-first", label: "Processing mode" },
     ],
     interpretation:
-      "Events are review prompts for campus security. A quiet timeline is the normal state; deviations — an after-hours movement, a fall-like event — are what the team actually needs to see.",
+      "Events are review prompts for campus security. A quiet timeline is the normal state; deviations — an after-hours movement, a fall-like event — are what the team actually needs to see. Student workflows run with guardian and institutional consent.",
     tech: {
       systemOverview:
         "A multi-site configuration of the SecureVision event pipeline: per-building zones and schedules, shared operator timeline, and campus-level aggregation of movement events.",
@@ -1303,7 +1303,7 @@ const secureDetailRecords: ProductDetail[] = [
       { value: "Auditable", label: "Oversight trail" },
     ],
     interpretation:
-      "Events are indicators for a trained operator to review, and an access signal supplements existing credentials — it never identifies, admits or denies on its own. Escalation is a human decision under service procedure.",
+      "Events are indicators for a trained operator to review, and an access signal supplements existing credentials — it never identifies, admits or denies on its own. Escalation is a human decision under service procedure; it is not designed for autonomous targeting.",
     /*
      * THE THREE MODES. Configurations of this one module: same pipeline, same
      * governance, same outputs — what differs is the installation each is set

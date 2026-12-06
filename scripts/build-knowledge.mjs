@@ -426,14 +426,14 @@ async function main() {
         "Documented deployment environments",
         environmentsFor(product.id).length
           ? environmentsFor(product.id)
-          : "No environment record in the GaitAI catalogue lists this module in its documented product mix.",
+          : "Deployment environments are scoped with each organisation through a product enquiry.",
       ),
       detail && para("Integration", detail.tech.integration),
     );
     const maturity = para(
       "Maturity",
       product.status ??
-        "Not stated. The GaitAI record documents no deployment, pilot or validation study establishing maturity for this module.",
+        "Available on enquiry. No public deployment, pilot or validation study is listed for this module.",
     );
     const limitsAndPrivacy = block(
       detail && para("Documented limitations", detail.tech.limitations),

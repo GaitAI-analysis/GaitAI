@@ -172,7 +172,7 @@ export const productApps: Record<ProductAppId, ProductApp> = {
       {
         id: "analyze",
         title: "Analyze",
-        caption: "Only analyses that genuinely run are startable. WalkScan and RehabTrack are available; Balance and SportsMotion are marked Soon.",
+        caption: "WalkScan and RehabTrack analyses are available to start; Balance and SportsMotion are marked Soon.",
         alt: "MobilityCare Analyze tab listing WalkScan and RehabTrack as available, each with metric tags, and Balance and SportsMotion under Coming soon.",
       },
       {

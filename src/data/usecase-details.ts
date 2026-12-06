@@ -306,7 +306,7 @@ const environmentDetailRecords: UseCaseDetail[] = [
     family: "mobilitycare",
     valueProp: "Developmental movement, observed consistently through growth.",
     overview:
-      "For school environments, GaitAI can pair PediatricMotion developmental screening with SportsMotion for student athletes — structured movement observation across terms and seasons.",
+      "For school environments, GaitAI can pair PediatricMotion developmental screening with SportsMotion for student athletes — structured movement observation across terms and seasons, with guardian and institutional consent.",
     shortfall:
       "Children's developmental movement and sports injury-risk screening are rarely measured early; occasional visual checks can't separate growth variation from patterns worth following up.",
     together:
@@ -374,7 +374,7 @@ const environmentDetailRecords: UseCaseDetail[] = [
     family: "mobilitycare",
     valueProp: "Preventive mobility intelligence across a covered population.",
     overview:
-      "For insurance and wellness programs, GaitAI can combine WatchCare wearable trends, FallRisk stratification and SeniorCare screening to run preventive mobility programs across members or cohorts.",
+      "For insurance and wellness programs, GaitAI can combine WatchCare wearable trends, FallRisk stratification and SeniorCare screening to run preventive mobility programs across members or cohorts — not automated underwriting or eligibility decisions.",
     shortfall:
       "Annual screenings can't see mobility change as it happens; preventive programs need ongoing, low-friction signals rather than yearly snapshots.",
     together:
@@ -514,7 +514,7 @@ const environmentDetailRecords: UseCaseDetail[] = [
     family: "securevision",
     valueProp: "Quiet safety across every building.",
     overview:
-      "For campus environments, GaitAI can layer CampusShield movement-event monitoring, AccessMotion entry-consistency signals at sensitive doors, and SuspiciousMotion anomaly detection across shared spaces.",
+      "For campus environments, GaitAI can layer CampusShield movement-event monitoring, AccessMotion entry-consistency signals at sensitive doors, and SuspiciousMotion anomaly detection across shared spaces. Student workflows run with guardian and institutional consent.",
     shortfall:
       "Campuses span many buildings and after-hours situations that security staff cannot continuously supervise, and identity-first monitoring is unacceptable in work and study spaces.",
     together:
@@ -657,7 +657,7 @@ const environmentDetailRecords: UseCaseDetail[] = [
        and they are different things. The mix here is written from the
        canonical `productIds` in products.ts, not beside it. */
     overview:
-      "For defence organisations, GaitAI configures SecureVision for the installation around DefenceMotion — the module built for defence environments, in Army, Navy and Air Force modes. Alongside it, SuspiciousMotion surfaces restricted-zone entry and perimeter events for operator review, AccessMotion adds a gait-consistency signal beside existing credentials at authorised access points, and PrivacyGuard governs retention, roles and audit across the same camera estate — identity not required by default.",
+      "For defence organisations, GaitAI configures SecureVision for the installation around DefenceMotion — the module built for defence environments, in Army, Navy and Air Force modes. Alongside it, SuspiciousMotion surfaces restricted-zone entry and perimeter events for operator review, AccessMotion adds a gait-consistency signal beside existing credentials at authorised access points, and PrivacyGuard governs retention, roles and audit across the same camera estate — identity not required by default, human-supervised throughout and not designed for autonomous targeting or personnel decisions.",
     shortfall:
       "Safety events on large installations are found after the fact and access relies on credentials alone — while the people being observed are owed a duty of care that identity-first monitoring does not respect.",
     together:

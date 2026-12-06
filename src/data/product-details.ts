@@ -340,7 +340,7 @@ const mobilityDetailRecords: ProductDetail[] = [
         "Risk is always computed against the individual's own baseline, so a naturally slow walker is not misread as high risk and a fast walker's decline is not missed.",
       quality: [
         "A category is only issued when enough valid assessments exist",
-        "Contributors are surfaced so reviewers can sanity-check every call",
+        "Contributing signals are listed so reviewers can see what drove each category",
         "Low-confidence inputs are flagged rather than silently included",
       ],
       integration: [
@@ -653,7 +653,7 @@ const mobilityDetailRecords: ProductDetail[] = [
       { value: "1", label: "Change alert this month" },
     ],
     interpretation:
-      "Trends are read relative to the person's own baseline: a sustained decline in daily movement or cadence is an indicator to check in, not a diagnosis of any condition.",
+      "Trends are read relative to the person's own baseline: a sustained decline in daily movement or cadence is an indicator to check in, not a diagnosis of any condition. It is not used for automated insurance or eligibility decisions.",
     tech: {
       systemOverview:
         "WatchCare is a continuous-signal pipeline: wearable streams are preprocessed, windowed into daily features, compared against a personal baseline and summarised into trends and change alerts.",
@@ -1123,7 +1123,7 @@ const mobilityDetailRecords: ProductDetail[] = [
       { value: "↗", label: "Pattern-consistency trend" },
     ],
     interpretation:
-      "Outputs are screening and monitoring support: they show whether a pattern like toe-walking or asymmetry is persisting, improving or resolving over time. They are not a developmental or medical diagnosis.",
+      "Outputs are screening and monitoring support: they show whether a pattern like toe-walking or asymmetry is persisting, improving or resolving over time. They are not a developmental or medical diagnosis, and child workflows run with guardian and institutional consent.",
     tech: {
       systemOverview:
         "PediatricMotion adapts the gait pipeline to children's movement: capture guidance for shorter attention spans, screening-oriented indicators and growth-aware longitudinal comparison.",

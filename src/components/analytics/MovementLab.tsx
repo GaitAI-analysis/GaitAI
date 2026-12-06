@@ -271,8 +271,8 @@ export function MovementLab() {
             />
             <p className={`${styles.note} mt-3`}>
               {mode === "mobility"
-                ? "Toggles change what the stage draws and which readings are shown. Every reading is illustrative."
-                : "Analytics run on movement, not identity. There is no identification layer in this demonstration to switch on."}
+                ? "Toggles change what the stage draws and which readings are shown, using sample data."
+                : "Analytics run on movement features, not identity, with no identification layer."}
             </p>
           </div>
         </div>

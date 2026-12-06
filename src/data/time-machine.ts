@@ -148,13 +148,13 @@ export const timeMachineSessions: TimeMachineSession[] = [
     label: "Session 05",
     week: 10,
     values: { symmetry: 91, cadence: 112, variability: 8 },
-    note: "Symmetry resumes moving after the flat interval. Which of the two intervals matters more is a clinical question, and not one this demonstration answers.",
+    note: "Symmetry resumes moving after the flat interval. Which of the two intervals matters more is a clinical question.",
   },
 ];
 
 /** The boundary this instrument always carries. */
 export const TIME_MACHINE_BOUNDARY =
-  "Five illustrative sessions with invented readings, shown to demonstrate what a longitudinal record looks like. No assessment, study or patient record is involved, and nothing here is a clinical measure.";
+  "Five sample sessions with representative readings, showing how a longitudinal record develops. Illustrative data, not a clinical measure.";
 
 export const TIME_MACHINE_TITLE = "Mobility Time Machine";
 export const TIME_MACHINE_STRAP = "One walk is a snapshot. Five is a trajectory.";

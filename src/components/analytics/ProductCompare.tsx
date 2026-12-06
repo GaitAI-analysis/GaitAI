@@ -307,7 +307,7 @@ export function ProductCompare({
                           >
                             {has ? "✓" : "—"}
                             <span className="sr-only">
-                              {has ? "yes" : "not documented"}
+                              {has ? "yes" : "not included"}
                             </span>
                           </span>
                         </td>

@@ -85,7 +85,7 @@ const walkscan: SampleOutput = {
   kind: "Movement report",
   illustrative: true,
   boundary:
-    "A structured movement report for clinician review. It does not diagnose, and it does not replace clinical judgement.",
+    "A structured movement report that supports clinician review and clinical judgement.",
   tabs: [
     {
       id: "summary",
@@ -149,7 +149,7 @@ const walkscan: SampleOutput = {
         { label: "Swing share · right", value: "27%" },
       ],
       notes: [
-        "A side difference is a measurement, not a finding. Interpretation stays with the clinician.",
+        "Side-to-side differences are reported for clinician interpretation.",
       ],
     },
     {
@@ -212,7 +212,7 @@ const fallrisk: SampleOutput = {
   kind: "Screening summary",
   illustrative: true,
   boundary:
-    "Screening support for care teams — not a prediction that a specific individual will fall.",
+    "A mobility-risk screening summary that helps care teams prioritise review.",
   tabs: [
     {
       id: "indicator",
@@ -237,7 +237,7 @@ const fallrisk: SampleOutput = {
         },
       ],
       notes: [
-        "The category is a review-prioritisation aid. It is not a probability, and it is not a clinical finding.",
+        "The category prioritises review; it is not a probability or a clinical finding.",
       ],
     },
     {
@@ -252,7 +252,7 @@ const fallrisk: SampleOutput = {
         { label: "Postural stability indicator", value: "Unchanged" },
       ],
       notes: [
-        "Every category shows its drivers, so a reviewer can sanity-check the call rather than trust a number.",
+        "Each category lists the signals behind it, so reviewers can see what drove it.",
       ],
     },
     {
@@ -272,7 +272,7 @@ const fallrisk: SampleOutput = {
         },
       ],
       notes: [
-        "Risk is always computed against the individual's own baseline, so a naturally slow walker is not read as high risk.",
+        "Risk is computed against the individual's own baseline, so a naturally slow walker is read in context.",
       ],
     },
   ],
@@ -284,7 +284,7 @@ const rehabtrack: SampleOutput = {
   kind: "Recovery comparison",
   illustrative: true,
   boundary:
-    "A measured comparison across sessions. Recovery interpretation stays with the therapist.",
+    "A session-by-session recovery comparison for therapist review.",
   tabs: [
     {
       id: "progress",
@@ -328,7 +328,7 @@ const sportsmotion: SampleOutput = {
   kind: "Movement-performance analysis",
   illustrative: true,
   boundary:
-    "Movement-quality measurement for coaching review. Not an injury prediction.",
+    "A movement-quality and performance overview for coaching review.",
   tabs: [
     {
       id: "mechanics",
@@ -358,7 +358,7 @@ const sportsmotion: SampleOutput = {
         },
       ],
       notes: [
-        "Within-session change describes this session under this load. It is not a readiness score.",
+        "Within-session change is reported for this session and training load.",
       ],
     },
   ],
@@ -374,7 +374,7 @@ const crowdsense: SampleOutput = {
   kind: "Crowd-flow dashboard",
   illustrative: true,
   boundary:
-    "Aggregate movement analytics. No individual is identified, and figures are illustrative.",
+    "Aggregate crowd-flow analytics, with no individual identified.",
   tabs: [
     {
       id: "density",
@@ -387,7 +387,7 @@ const crowdsense: SampleOutput = {
         { label: "Bottleneck indicator", value: "Watch", hint: "Whether flow through a zone has slowed against its configured norm." },
       ],
       notes: [
-        "All figures are aggregate. The pipeline is designed to operate on movement features rather than identity.",
+        "All figures are aggregate and derived from movement features rather than identity.",
       ],
     },
     {
@@ -423,7 +423,7 @@ const suspiciousmotion: SampleOutput = {
   kind: "Candidate-event packet",
   illustrative: true,
   boundary:
-    "A candidate movement event for trained operator review. Not a determination that anything occurred.",
+    "Event analysis of a candidate movement event, prepared for trained operator review.",
   tabs: [
     {
       id: "event",
@@ -438,7 +438,7 @@ const suspiciousmotion: SampleOutput = {
         { label: "Operator disposition", value: "Awaiting review" },
       ],
       notes: [
-        "The packet reports observed movement characteristics. Intent is not inferred, and no identity is attached.",
+        "The packet reports observed movement characteristics, without inferring intent or identity.",
       ],
     },
     {
@@ -461,7 +461,7 @@ const industrialsafety: SampleOutput = {
   kind: "Candidate-event packet",
   illustrative: true,
   boundary:
-    "A candidate movement-safety event for EHS operator review. Not an incident record.",
+    "Event analysis of a candidate movement-safety event, prepared for EHS operator review.",
   tabs: [
     {
       id: "event",
@@ -476,7 +476,7 @@ const industrialsafety: SampleOutput = {
         { label: "Operator disposition", value: "Awaiting review" },
       ],
       notes: [
-        "The module flags movement patterns associated with falls and slips. Confirmation is the operator's.",
+        "Movement patterns associated with falls and slips are flagged for operator confirmation.",
       ],
     },
     {
@@ -499,7 +499,7 @@ const forensicsearch: SampleOutput = {
   kind: "Investigation timeline",
   illustrative: true,
   boundary:
-    "Candidate correspondences across cameras for authorized post-event review — never proof of identity.",
+    "Cross-camera candidate correspondences for authorized post-event investigation.",
   tabs: [
     {
       id: "timeline",
@@ -513,7 +513,7 @@ const forensicsearch: SampleOutput = {
         { label: "Camera 04 · north entrance", value: "T+11:30 · candidate" },
       ],
       notes: [
-        "Every row is a candidate correspondence for trained review under lawful authority, not a confirmed match.",
+        "Each row is a candidate correspondence for trained review under lawful authority, not a confirmed identity.",
         "Coverage and camera placement bound what a timeline can assemble.",
       ],
     },

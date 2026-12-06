@@ -25,7 +25,7 @@ const footerLinks = [
       { label: "SecureVision", href: "/securevision" },
       ...siteFacts.products.filter((p) => p.navigation),
       { label: "GaitScape", href: "/gaitscape" },
-      { label: "How it works", href: "/#how" },
+      { label: "How it works", href: "/#technology" },
     ],
   },
   {

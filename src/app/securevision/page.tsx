@@ -480,7 +480,7 @@ export default function SecureVisionPage() {
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </Link>
                   <Link
-                    href="/research#res-privacy"
+                    href="/research/#pillars"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300 transition-colors hover:text-cyan-200"
                   >
                     Research basis

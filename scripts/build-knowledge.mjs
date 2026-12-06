@@ -609,6 +609,7 @@ async function main() {
       ),
       keywords: [
         entry.industry,
+        ...(entry.id === "airports" ? ["public transport", "transit", "train station", "railway"] : []),
         ...modules.flatMap((m) => [m.short, ...m.users]),
         ...(detail ? detail.signals : []),
         ...facets.outputChipsFor(entry.id),

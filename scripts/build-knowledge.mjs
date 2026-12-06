@@ -546,7 +546,7 @@ async function main() {
         anchor: "evidence",
         title: "Signals, capabilities, research and evidence",
         content: evidenceBlock,
-        keywords: ["evidence", "validation", "validated", "accuracy", "research", "papers", "maturity", "signals", "capabilities", "sample output", ...chain.signals.map((s) => s.title), ...chain.capabilities.map((c) => c.title)],
+        keywords: ["evidence", "validation", "validated", "accuracy", "reliable", "reliability", "research", "papers", "maturity", "signals", "capabilities", "sample output", ...chain.signals.map((s) => s.title), ...chain.capabilities.map((c) => c.title)],
       },
     ];
     for (const facet of facetChunks) {
@@ -1437,7 +1437,7 @@ async function main() {
           "Product-specific clinical or benchmark validation results and named customer deployments are published once complete and authorised; none are public yet. GaitAI holds no medical-device clearance or security certification.",
         ),
       ),
-      keywords: ["developed", "built", "built products", "developed products", "actually built", "real product", "working product", "is it real", "validation", "validated", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
+      keywords: ["developed", "built", "built products", "developed products", "actually built", "real product", "working product", "is it real", "validation", "validated", "reliable", "reliability", "deployed", "customers", "commercially available", "available", "research", "evidence", "prototype"],
     },
     {
       url: "/",
@@ -1596,7 +1596,7 @@ async function main() {
           ),
         ),
       ),
-      keywords: ["evidence", "evidence record", "full record", "papers mapped", "research areas", "capabilities"],
+      keywords: ["evidence", "evidence record", "evidence status", "reliable", "reliability", "full record", "papers mapped", "research areas", "capabilities"],
     },
     {
       url: "/insights",

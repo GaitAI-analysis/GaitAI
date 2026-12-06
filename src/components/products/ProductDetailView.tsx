@@ -10,7 +10,6 @@ import {
 import { industryUseCases, productById } from "@/data/products";
 import { productDetailBySlug, productValueProp } from "@/data/product-details";
 import { useCaseDetails } from "@/data/usecase-details";
-import { evidenceForProduct } from "@/data/evidence";
 import {
   comparisonCounterpart,
   comparisonForProduct,
@@ -19,8 +18,6 @@ import {
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductHeroImage } from "@/components/products/ProductImagery";
-import { ProductEvidence } from "@/components/products/ProductEvidence";
-import { EvidenceStatus } from "@/components/analytics/EvidenceStatus";
 import { ContextLimitations } from "@/components/trust/ContextLimitations";
 import { SampleOutputViewer } from "@/components/analytics/SampleOutputViewer";
 import { hasSampleOutput } from "@/data/sample-outputs";
@@ -251,10 +248,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
     [router, pathname]
   );
 
-  // Products whose capabilities have peer-reviewed backing get a "Research
-  // basis" section; the rest render none rather than a vague gesture.
-  const hasEvidence = evidenceForProduct(slug).length > 0;
-
   /**
    * A sample output exists for eight of the modules. The rest render
    * no viewer rather than an empty offer — and evidence-status.ts reads the
@@ -265,9 +258,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
 
   const navItems = useMemo<NavItem[]>(() => {
     if (!detail) return [];
-    const evidenceItem: NavItem[] = hasEvidence
-      ? [{ id: "evidence", label: "Research basis" }]
-      : [];
     const sampleItem: NavItem[] = hasSample
       ? [{ id: "sample", label: "Sample output" }]
       : [];
@@ -288,8 +278,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
         { id: "why", label: "Why it matters" },
         { id: "workflow", label: "Workflow" },
         { id: "deployment", label: "Deployment" },
-        ...evidenceItem,
-        { id: "evidence-status", label: "Evidence status" },
         ...sampleItem,
         { id: "privacy", label: "Privacy" },
         { id: "related", label: "Related products" },
@@ -309,8 +297,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
       items.push({ id: "longitudinal", label: "Longitudinal" });
     items.push(
       { id: "quality", label: "Quality checks" },
-      ...evidenceItem,
-      { id: "evidence-status", label: "Evidence status" },
       ...sampleItem,
       { id: "privacy", label: "Privacy" },
       { id: "integration", label: "Integration" },
@@ -319,7 +305,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
       { id: "pilot", label: "Enquiry" }
     );
     return items;
-  }, [detail, view, hasEvidence, hasSample]);
+  }, [detail, view, hasSample]);
 
   /**
    * Section numbers are derived from the contents order rather than hardcoded,
@@ -842,30 +828,6 @@ export function ProductDetailView({ slug }: { slug: string }) {
                 </SectionBlock>
               </>
             )}
-
-            {/* Shared: research basis — only where published work backs the
-                capabilities this product is built on. */}
-            {hasEvidence && (
-              <SectionBlock
-                id="evidence"
-                index={sectionIndex("evidence")}
-                title="Research basis"
-              >
-                <ProductEvidence productId={slug} accentText={a.text} />
-              </SectionBlock>
-            )}
-
-            {/* Shared: how far the evidence goes. Rendered for EVERY module,
-                including those with no research foundation — the panel's job
-                is to state the position, and "not yet published" is a
-                position. Every row is derived; see data/evidence-status.ts. */}
-            <SectionBlock
-              id="evidence-status"
-              index={sectionIndex("evidence-status")}
-              title="Evidence status"
-            >
-              <EvidenceStatus productId={slug} />
-            </SectionBlock>
 
             {/* Shared: the module's own output, with example values. Collapsed
                 by default; the viewer always renders its own label. */}

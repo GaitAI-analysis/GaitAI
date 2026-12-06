@@ -33,7 +33,7 @@ export function TrustMatrix() {
         <summary>Evidence Index · all {evidenceTotals.modules} modules</summary>
         <p>Each module separates research, specification, prototype, implementation, benchmark, pilot, clinical and regulatory evidence.</p>
         <ul className={styles.moduleLinks}>{allProducts.map((product) => (
-          <li key={product.id}><Link href={`/${product.vertical}/${product.id}/#evidence-status`}>{product.short}<span>{product.vertical === "mobilitycare" ? "MobilityCare" : "SecureVision"}</span></Link></li>
+          <li key={product.id}><Link href={`/${product.vertical}/${product.id}/`}>{product.short}<span>{product.vertical === "mobilitycare" ? "MobilityCare" : "SecureVision"}</span></Link></li>
         ))}</ul>
       </details>
       <details className={styles.inventory}>

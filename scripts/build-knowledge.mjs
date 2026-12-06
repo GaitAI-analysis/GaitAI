@@ -290,7 +290,6 @@ async function main() {
   const useCases = await load("data/usecase-details.ts");
   const publications = await load("data/publications.ts");
   const evidence = await load("data/evidence.ts");
-  const evidenceStatus = await load("data/evidence-status.ts");
   const insights = await load("data/insights.ts");
   const graph = await load("data/gaitscape/graph.ts");
   const trust = await load("data/trust.ts");
@@ -360,7 +359,6 @@ async function main() {
   for (const product of products.allProducts) {
     const detail = detailBySlug.get(product.id);
     const chain = taxonomy.taxonomyChainFor(product.id);
-    const status = evidenceStatus.evidenceStatusFor(product.id);
     const papersFor = evidence.publicationsForProduct(product.id);
     const sample = samples.sampleOutputFor(product.id);
 
@@ -451,13 +449,6 @@ async function main() {
         papersFor.length
           ? papersFor.map((p) => `${p.title} (${p.venue}, ${p.year})`)
           : "No publication in the GaitAI record addresses this module specifically.",
-      ),
-      para(
-        "Evidence status",
-        [
-          ...status.rows.filter((r) => r.state === "available").map((r) => `${r.label} — available`),
-          "Product validation and deployment studies — not yet public",
-        ],
       ),
       sample &&
         para(
